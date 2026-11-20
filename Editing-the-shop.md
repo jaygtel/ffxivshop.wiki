@@ -1,0 +1,66 @@
+Everything on the page comes from **[`shop.toml`][shop.toml]**. Each part is
+commented:
+
+| Section | What it controls |
+| --- | --- |
+| `[site]` | The site address and the copyright notice in the footer |
+| `[shop]` | Name, owner, open/busy/closed status, crafter levels, ordering steps |
+| `[location]` | The house where buyers collect orders: world, district, ward and plot |
+| `[contact]` | `/tell`, friend request, message book, Discord, email, other links (your Discord name and email come from `.env`) |
+| `[[category]]` | The tabs above the item list |
+| `[[item]]` | One per listing: name, category, price in gil, ready time, HQ, notes |
+
+To add a listing and have its details looked up for you, see [Adding items][].
+
+## Ready times and prices
+
+Ready times are written like `"now"`, `"45m"`, `"6h"`, `"2d"`, `"1d 12h"` or
+`"1w"`. Leave out `price` to show "Ask". The order total then shows "Ask" too
+(or, for example, "12,000 + Ask"), so an order never looks free.
+`price_own_mats` adds a cheaper price for buyers who bring the materials.
+
+For example:
+
+```toml
+[[item]]
+name = "Courtly Lover's Rapier"
+category = "arms"
+price = 380_000
+price_own_mats = 90_000
+ready = "2d"
+hq = true
+
+[[item]]
+name = "Semicircular Outdoor Stage"
+category = "housing"
+ready = "1w"
+note = "Price depends on materials; ask me."
+```
+
+The second item has no `price`, so the page shows "Ask" for it.
+
+## Mistakes and going live
+
+If something in `shop.toml` is wrong, the build stops and says exactly what to
+fix. When your own details are in, set `demo = false` to remove the "sample
+shop" notice:
+
+```toml
+[shop]
+# …
+demo = false
+```
+
+## Your Discord name and email
+
+Your Discord name and email aren't written in `shop.toml`. They come from
+`.env` (`SHOP_DISCORD` and `SHOP_EMAIL`), so they stay out of the code and
+GitHub; see [Settings and secrets][]. The page still shows them on its contact
+card, as it has to. If one isn't set, the page shows an example in its place.
+Once you set `demo = false`, the build stops rather than do that, so the live
+site never shows the examples.
+
+[Adding items]: https://github.com/jaygtel/ffxivshop/wiki/Adding-items
+[Settings and secrets]: https://github.com/jaygtel/ffxivshop/wiki/Settings-and-secrets
+
+[shop.toml]: https://github.com/jaygtel/ffxivshop/blob/main/shop.toml
