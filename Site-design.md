@@ -94,11 +94,15 @@ under).
 
 The button is built in [`src/components/back_to_top.rs`][src/components/back_to_top.rs].
 
-## Lettering
+## Lettering and licences
 
 The letterforms in `hero.svg`, `og-card.png` and the intro are drawn from
-Cinzel and Cormorant Garamond (SIL Open Font License; see
-[License and credits][]).
+Cinzel and Cormorant Garamond. The fonts keep their own SIL Open Font License,
+which covers the fonts, not the artwork drawn with them.
+
+The emblem, favicons, hero picture, link preview image, corner pieces and
+divider are © 2026 Jason Telford, all rights reserved: unlike the code that
+draws them, they aren't under the BSD licence. See [License and credits][].
 
 Where all these files live, and where the build puts them, is on [Assets][].
 
