@@ -1,16 +1,72 @@
-The code and site design are © 2026 Jason Telford, released under the
-[BSD 3-Clause License][LICENSE].
+The project holds material under different terms. The code is © 2026 Jason
+Telford, released under the [BSD 3-Clause License][LICENSE]. The logos,
+artwork and branding are © 2026 Jason Telford too, but they are **not** under
+that licence: all rights reserved. The fonts and the FINAL FANTASY XIV material
+belong to others and keep their own terms.
+
+| Material | Terms |
+| --- | --- |
+| Rust application code | BSD 3-Clause License |
+| JavaScript and development tools | BSD 3-Clause License |
+| CSS implementation | BSD 3-Clause License |
+| Original logos and artwork | All rights reserved |
+| Original branding and visual identity | All rights reserved |
+| Third-party fonts | Their own SIL Open Font License 1.1 |
+| Third-party game data and assets | Their respective terms |
+
+[`NOTICE.md`][NOTICE.md] in the repository lists what falls under each.
+
+## The code
+
+Everything in the repository is under the BSD 3-Clause License, apart from the
+material in the sections below. That covers:
+
+- the Rust application code: [`src/`][src/], [`build.rs`][build.rs] and the
+  Cargo files;
+- the JavaScript and development tools:
+  [`assets/js/intro.js`][assets/js/intro.js], shop-tools in [`tools/`][tools/],
+  the [`Dockerfile`][Dockerfile], [`compose.yaml`][compose.yaml],
+  [`deploy/`][deploy/], the build check, the git hook, and the dev container
+  and editor settings;
+- the CSS implementation: [`assets/css/main.css`][assets/css/main.css].
+
+## Logos, artwork and branding
+
+All rights reserved: no one may copy, change or reuse these without Jason
+Telford's written permission.
+
+- the crystal emblem and favicon: [`logo.svg`][assets/img/logo.svg],
+  [`favicon.svg`][assets/img/favicon.svg],
+  [`favicon.ico`][assets/img/favicon.ico] and
+  [`apple-touch-icon.png`][assets/img/apple-touch-icon.png] in
+  [`assets/img/`][assets/img/];
+- the hero picture, [`hero.svg`][assets/img/hero.svg], and the link preview
+  image, [`og-card.png`][assets/img/og-card.png], which is also the
+  [README][README.md]'s banner;
+- the emblem, corner pieces and divider drawn inline in
+  [`src/components/hero.rs`][src/components/hero.rs], and the windows' corner
+  pieces in `main.css`;
+- the Aether & Allure name, and the brand and visual identity made from it and
+  the pieces above.
+
+The code that draws or loads them is still under the BSD licence. If you reuse
+it, put your own name, logo and artwork in their place, and don't present your
+site as Aether & Allure. What each picture is for is on [Site design][].
+
+The lettering in `hero.svg`, `og-card.png` and the intro is drawn from Cinzel
+and Cormorant Garamond. The fonts' licence covers the fonts, not the artwork
+drawn with them.
 
 ## Fonts
 
 Cinzel, Cormorant Garamond and Alegreya Sans, under their own SIL Open Font
-License 1.1 (see [`assets/fonts`][assets/fonts/]):
+License 1.1 rather than the BSD licence (see [`assets/fonts`][assets/fonts/]):
 
-| Font | Licence |
-| --- | --- |
-| Cinzel | [`OFL-Cinzel.txt`][OFL-Cinzel.txt] |
-| Cormorant Garamond | [`OFL-Cormorant-Garamond.txt`][OFL-Cormorant-Garamond.txt] |
-| Alegreya Sans | [`OFL-Alegreya-Sans.txt`][OFL-Alegreya-Sans.txt] |
+| Font | Copyright | Licence |
+| --- | --- | --- |
+| Cinzel | 2020 The Cinzel Project Authors | [`OFL-Cinzel.txt`][OFL-Cinzel.txt] |
+| Cormorant Garamond | 2015 the Cormorant Project Authors | [`OFL-Cormorant-Garamond.txt`][OFL-Cormorant-Garamond.txt] |
+| Alegreya Sans | 2013 The Alegreya Sans Project Authors | [`OFL-Alegreya-Sans.txt`][OFL-Alegreya-Sans.txt] |
 
 Where each font is used is on [Site design][the look].
 
@@ -20,10 +76,72 @@ FINAL FANTASY XIV © SQUARE ENIX CO., LTD. All Rights Reserved. FINAL FANTASY is
 a registered trademark of Square Enix Holdings Co., Ltd. This is an unofficial
 fan site and isn't affiliated with or endorsed by Square Enix.
 
+The game's material belongs to Square Enix. Neither the BSD licence nor Jason
+Telford's copyright covers:
+
+- the item names, and the IDs, icon numbers, item levels and jobs that
+  shop-tools writes into [`shop.toml`][shop.toml];
+- the names of the crafting and gathering jobs, and other game terms;
+- the item icons, which visitors' browsers load from [XIVAPI][XIVAPI] (they
+  aren't kept in the repository);
+- the [Eorzea Database][Eorzea Database] that item names link to, and its
+  tooltips, which load from Square Enix's own servers.
+
+The site uses it under Square Enix's FINAL FANTASY XIV Materials Usage Policy,
+which Square Enix publishes for each region where accounts are registered,
+such as [Europe][policy Europe] and [North America][policy North America].
+How the links, tooltips and icons work is on [Item links and icons][].
+
+## Data shop-tools downloads
+
+shop-tools downloads its item data while it runs and keeps it in Cargo's target
+folder, not in the repository (see [Adding items][]):
+
+| Source | Terms |
+| --- | --- |
+| [FFXIV Teamcraft][FFXIV Teamcraft]'s game-data files | The project is under the MIT License; the game data in it is Square Enix's |
+| [Asvel's Eorzea Database ID list][Asvel] | Public domain, apart from the FINAL FANTASY XIV content, which is Square Enix's |
+
+## Other software
+
+The Rust crates in [`Cargo.lock`][Cargo.lock], and the tools that build and
+serve the site (such as Trunk, wasm-bindgen, Binaryen and nginx, set in the
+`Dockerfile`), keep their own licences.
+
+[Site design]: https://github.com/jaygtel/ffxivshop/wiki/Site-design
 [the look]: https://github.com/jaygtel/ffxivshop/wiki/Site-design#the-look
+[Item links and icons]: https://github.com/jaygtel/ffxivshop/wiki/Item-links-and-icons
+[Adding items]: https://github.com/jaygtel/ffxivshop/wiki/Adding-items
 
 [LICENSE]: https://github.com/jaygtel/ffxivshop/blob/main/LICENSE
+[NOTICE.md]: https://github.com/jaygtel/ffxivshop/blob/main/NOTICE.md
+[README.md]: https://github.com/jaygtel/ffxivshop/blob/main/README.md
+[src/]: https://github.com/jaygtel/ffxivshop/tree/main/src
+[build.rs]: https://github.com/jaygtel/ffxivshop/blob/main/build.rs
+[assets/js/intro.js]: https://github.com/jaygtel/ffxivshop/blob/main/assets/js/intro.js
+[tools/]: https://github.com/jaygtel/ffxivshop/tree/main/tools
+[Dockerfile]: https://github.com/jaygtel/ffxivshop/blob/main/Dockerfile
+[compose.yaml]: https://github.com/jaygtel/ffxivshop/blob/main/compose.yaml
+[deploy/]: https://github.com/jaygtel/ffxivshop/tree/main/deploy
+[assets/css/main.css]: https://github.com/jaygtel/ffxivshop/blob/main/assets/css/main.css
+[assets/img/]: https://github.com/jaygtel/ffxivshop/tree/main/assets/img
+[assets/img/logo.svg]: https://github.com/jaygtel/ffxivshop/blob/main/assets/img/logo.svg
+[assets/img/favicon.svg]: https://github.com/jaygtel/ffxivshop/blob/main/assets/img/favicon.svg
+[assets/img/favicon.ico]: https://github.com/jaygtel/ffxivshop/blob/main/assets/img/favicon.ico
+[assets/img/apple-touch-icon.png]: https://github.com/jaygtel/ffxivshop/blob/main/assets/img/apple-touch-icon.png
+[assets/img/hero.svg]: https://github.com/jaygtel/ffxivshop/blob/main/assets/img/hero.svg
+[assets/img/og-card.png]: https://github.com/jaygtel/ffxivshop/blob/main/assets/img/og-card.png
+[src/components/hero.rs]: https://github.com/jaygtel/ffxivshop/blob/main/src/components/hero.rs
 [assets/fonts/]: https://github.com/jaygtel/ffxivshop/tree/main/assets/fonts
 [OFL-Cinzel.txt]: https://github.com/jaygtel/ffxivshop/blob/main/assets/fonts/OFL-Cinzel.txt
 [OFL-Cormorant-Garamond.txt]: https://github.com/jaygtel/ffxivshop/blob/main/assets/fonts/OFL-Cormorant-Garamond.txt
 [OFL-Alegreya-Sans.txt]: https://github.com/jaygtel/ffxivshop/blob/main/assets/fonts/OFL-Alegreya-Sans.txt
+[shop.toml]: https://github.com/jaygtel/ffxivshop/blob/main/shop.toml
+[Cargo.lock]: https://github.com/jaygtel/ffxivshop/blob/main/Cargo.lock
+
+[XIVAPI]: https://v2.xivapi.com
+[Eorzea Database]: https://eu.finalfantasyxiv.com/lodestone/playguide/db/
+[policy Europe]: https://support.eu.square-enix.com/rule.php?id=5383&la=2&tag=authc
+[policy North America]: https://support.na.square-enix.com/rule.php?id=5382&la=1&tag=authc
+[FFXIV Teamcraft]: https://github.com/ffxiv-teamcraft/ffxiv-teamcraft
+[Asvel]: https://github.com/Asvel/ffxiv-lodestone-item-id
