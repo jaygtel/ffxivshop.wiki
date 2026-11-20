@@ -9,7 +9,10 @@ the built site keeps the same layout. Trunk does the copying, as listed in
 | [`assets/img/`][assets/img/] | [`favicon.svg`][assets/img/favicon.svg], [`favicon.ico`][assets/img/favicon.ico], [`apple-touch-icon.png`][assets/img/apple-touch-icon.png], [`og-card.png`][assets/img/og-card.png], [`logo.svg`][assets/img/logo.svg], [`hero.svg`][assets/img/hero.svg] |
 | [`assets/js/`][assets/js/] | [`intro.js`][assets/js/intro.js] |
 
-What each picture is for is on [Site design][].
+What each picture is for is on [Site design][]. The pictures are Aether &
+Allure's artwork, all rights reserved, and the fonts keep their own licence:
+neither is under the BSD licence that covers the code (see
+[License and credits][]).
 
 ## The built site
 
@@ -38,6 +41,7 @@ assets/
 [Hosting on your server][the container]).
 
 [Site design]: https://github.com/jaygtel/ffxivshop/wiki/Site-design
+[License and credits]: https://github.com/jaygtel/ffxivshop/wiki/License-and-credits
 [day to day]: https://github.com/jaygtel/ffxivshop/wiki/Developing-in-the-dev-container#day-to-day
 [the container]: https://github.com/jaygtel/ffxivshop/wiki/Hosting-on-your-server#the-container
 
