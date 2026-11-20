@@ -1,0 +1,29 @@
+- Item names link to the official **[Eorzea Database][Eorzea Database]** on
+  The Lodestone (`lodestone = "eu"` in [`shop.toml`][shop.toml]; `na`, `fr`,
+  `de` and `jp` also work).
+- Hovering a link shows Square Enix's official Eorzea Database tooltip
+  (`tooltips = false` turns this off).
+- Item icons are loaded from [XIVAPI][XIVAPI] (`icons = false` shows the drawn
+  category symbols instead).
+- [`shop-tools`][tools/] looks items up in [FFXIV Teamcraft][FFXIV Teamcraft]'s
+  game data and [Asvel's Eorzea Database ID list][Asvel].
+
+All three settings are in the `[shop]` part of `shop.toml`:
+
+```toml
+lodestone = "eu"                         # which Lodestone the item links open: na, eu, fr, de or jp
+icons = true                             # item icons, loaded from XIVAPI
+tooltips = true                          # Square Enix's Eorzea Database hover tooltips
+```
+
+To look up new items with shop-tools, see [Adding items][].
+
+[Adding items]: https://github.com/jaygtel/ffxivshop/wiki/Adding-items
+
+[shop.toml]: https://github.com/jaygtel/ffxivshop/blob/main/shop.toml
+[tools/]: https://github.com/jaygtel/ffxivshop/tree/main/tools
+
+[Eorzea Database]: https://eu.finalfantasyxiv.com/lodestone/playguide/db/
+[XIVAPI]: https://v2.xivapi.com
+[FFXIV Teamcraft]: https://github.com/ffxiv-teamcraft/ffxiv-teamcraft
+[Asvel]: https://github.com/Asvel/ffxiv-lodestone-item-id
