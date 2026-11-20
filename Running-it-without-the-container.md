@@ -1,0 +1,37 @@
+You can also work on the site with the tools installed on your own computer,
+rather than in the [dev container][Developing in the dev container].
+
+1. Install Rust from [rustup.rs][rustup.rs]. rustup reads
+   [`rust-toolchain.toml`][rust-toolchain.toml] and installs the right
+   version, components and WebAssembly target the first time you run `cargo`
+   here (or run `rustup toolchain install`).
+2. Install Trunk:
+
+   ```sh
+   cargo install --locked trunk
+   ```
+
+3. Start the site. It opens at http://localhost:8080 and reloads whenever you
+   save [`shop.toml`][shop.toml] or the code:
+
+   ```sh
+   trunk serve --open
+   ```
+
+To run the checks:
+
+```sh
+cargo test --workspace
+```
+
+Make your `.env` too, as described in [Settings and secrets][]. When your
+change is ready, see [Making changes][].
+
+[Developing in the dev container]: https://github.com/jaygtel/ffxivshop/wiki/Developing-in-the-dev-container
+[Settings and secrets]: https://github.com/jaygtel/ffxivshop/wiki/Settings-and-secrets
+[Making changes]: https://github.com/jaygtel/ffxivshop/wiki/Making-changes
+
+[rust-toolchain.toml]: https://github.com/jaygtel/ffxivshop/blob/main/rust-toolchain.toml
+[shop.toml]: https://github.com/jaygtel/ffxivshop/blob/main/shop.toml
+
+[rustup.rs]: https://rustup.rs
