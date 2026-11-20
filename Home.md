@@ -41,7 +41,7 @@ server. Every page is also listed in the sidebar.
 | [Site design][] | The look, fonts, logo, icons, hero, intro and link preview image |
 | [Assets][] | Where the page's files live, and where the build puts them |
 | [Project layout][] | What each file and folder in the repository is for |
-| [License and credits][] | Copyright, the licence, the fonts and Square Enix's notice |
+| [License and credits][] | Which licence covers the code, the art and branding, the fonts and the game material |
 
 [Editing the shop]: https://github.com/jaygtel/ffxivshop/wiki/Editing-the-shop
 [Adding items]: https://github.com/jaygtel/ffxivshop/wiki/Adding-items
