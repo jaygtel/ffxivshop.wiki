@@ -29,7 +29,8 @@ to read more about it.
 | [`src/components/`][src/components/] | the parts of the page | [Site design][] |
 | [`assets/`][assets/] | stylesheet, fonts, images and the intro, by type | [Assets][] |
 | [`tools/`][tools/] | shop-tools, the item lookup helper | [Adding items][] |
-| [`LICENSE`][LICENSE] | BSD 3-Clause License | [License and credits][] |
+| [`LICENSE`][LICENSE] | the BSD 3-Clause License, which covers the code | [License and credits][] |
+| [`NOTICE.md`][NOTICE.md] | what falls under each licence: the code, the artwork and branding, the fonts and the game material | [License and credits][] |
 
 [Editing the shop]: https://github.com/jaygtel/ffxivshop/wiki/Editing-the-shop
 [Adding items]: https://github.com/jaygtel/ffxivshop/wiki/Adding-items
@@ -77,3 +78,4 @@ to read more about it.
 [assets/]: https://github.com/jaygtel/ffxivshop/tree/main/assets
 [tools/]: https://github.com/jaygtel/ffxivshop/tree/main/tools
 [LICENSE]: https://github.com/jaygtel/ffxivshop/blob/main/LICENSE
+[NOTICE.md]: https://github.com/jaygtel/ffxivshop/blob/main/NOTICE.md
