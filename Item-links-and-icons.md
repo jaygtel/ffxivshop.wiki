@@ -18,7 +18,11 @@ tooltips = true                          # Square Enix's Eorzea Database hover t
 
 To look up new items with shop-tools, see [Adding items][].
 
+The item names, data, icons and tooltips are Square Enix's, and the data
+shop-tools downloads comes with its own terms: see [License and credits][].
+
 [Adding items]: https://github.com/jaygtel/ffxivshop/wiki/Adding-items
+[License and credits]: https://github.com/jaygtel/ffxivshop/wiki/License-and-credits
 
 [shop.toml]: https://github.com/jaygtel/ffxivshop/blob/main/shop.toml
 [tools/]: https://github.com/jaygtel/ffxivshop/tree/main/tools
