@@ -1,0 +1,79 @@
+What each file and folder in the [repository][repository] is for, and where
+to read more about it.
+
+| Path | What it's for | More |
+| --- | --- | --- |
+| [`shop.toml`][shop.toml] | the shop's details: edit this | [Editing the shop][] |
+| [`Dockerfile`][Dockerfile] | the dev container and the server image (four stages) | [Developing in the dev container][], [Hosting on your server][] |
+| [`compose.yaml`][compose.yaml] | runs the site on your server | [Hosting on your server][] |
+| [`deploy/nginx.conf`][deploy/nginx.conf] | the web server's settings, inside the container | [The container][the container] |
+| [`deploy/traefik/`][deploy/traefik/] | the Traefik route for aetherandallure.com | [The Traefik config][the traefik config] |
+| [`.env.example`][.env.example] | template for `.env` (your Discord name and email, and any secrets) | [Settings and secrets][] |
+| [`.gitignore`][.gitignore] | keeps `.env` and build output out of git | [Settings and secrets][] |
+| [`.dockerignore`][.dockerignore] | keeps `.env` and other files out of Docker builds | [Settings and secrets][] |
+| [`.devcontainer/`][.devcontainer/] | dev container settings and setup script | [Developing in the dev container][] |
+| [`.zed/`][.zed/] | Zed project settings and tasks | [Day to day][day to day] |
+| [`.github/workflows/`][.github/workflows/] | the build check GitHub runs on pull requests into `main` | [Build check][] |
+| [`.githooks/`][.githooks/] | the git hook that guards your own `main` branch | [Your own main branch][] |
+| [`rust-toolchain.toml`][rust-toolchain.toml] | the Rust version and components | [What's in the container][whats in the container] |
+| [`rustfmt.toml`][rustfmt.toml] | how rustfmt formats the code | [Day to day][day to day] |
+| [`Cargo.toml`][Cargo.toml], [`Cargo.lock`][Cargo.lock] | the Rust packages and the exact crate versions | |
+| [`index.html`][index.html], [`Trunk.toml`][Trunk.toml] | page shell and build settings | [Assets][] |
+| [`build.rs`][build.rs] | fills in and checks `shop.toml` at build time | [Editing the shop][] |
+| [`src/main.rs`][src/main.rs] | starts the site | |
+| [`src/app.rs`][src/app.rs] | puts the parts of the page together | |
+| [`src/model.rs`][src/model.rs] | reads and checks `shop.toml` | [Editing the shop][] |
+| [`src/vars.rs`][src/vars.rs] | fills in `shop.toml`'s `${SHOP_…}` values from `.env` | [Settings and secrets][] |
+| [`src/order.rs`][src/order.rs] | the visitor's order and the messages they copy | [Visitor orders][] |
+| [`src/browser.rs`][src/browser.rs] | small wrappers around the browser features the site uses | |
+| [`src/components/`][src/components/] | the parts of the page | [Site design][] |
+| [`assets/`][assets/] | stylesheet, fonts, images and the intro, by type | [Assets][] |
+| [`tools/`][tools/] | shop-tools, the item lookup helper | [Adding items][] |
+| [`LICENSE`][LICENSE] | BSD 3-Clause License | [License and credits][] |
+
+[Editing the shop]: https://github.com/jaygtel/ffxivshop/wiki/Editing-the-shop
+[Adding items]: https://github.com/jaygtel/ffxivshop/wiki/Adding-items
+[Settings and secrets]: https://github.com/jaygtel/ffxivshop/wiki/Settings-and-secrets
+[Visitor orders]: https://github.com/jaygtel/ffxivshop/wiki/Visitor-orders
+[Developing in the dev container]: https://github.com/jaygtel/ffxivshop/wiki/Developing-in-the-dev-container
+[day to day]: https://github.com/jaygtel/ffxivshop/wiki/Developing-in-the-dev-container#day-to-day
+[whats in the container]: https://github.com/jaygtel/ffxivshop/wiki/Developing-in-the-dev-container#whats-in-the-container
+[Build check]: https://github.com/jaygtel/ffxivshop/wiki/Build-check
+[Your own main branch]: https://github.com/jaygtel/ffxivshop/wiki/Your-own-main-branch
+[Hosting on your server]: https://github.com/jaygtel/ffxivshop/wiki/Hosting-on-your-server
+[the traefik config]: https://github.com/jaygtel/ffxivshop/wiki/Hosting-on-your-server#the-traefik-config
+[the container]: https://github.com/jaygtel/ffxivshop/wiki/Hosting-on-your-server#the-container
+[Site design]: https://github.com/jaygtel/ffxivshop/wiki/Site-design
+[Assets]: https://github.com/jaygtel/ffxivshop/wiki/Assets
+[License and credits]: https://github.com/jaygtel/ffxivshop/wiki/License-and-credits
+
+[repository]: https://github.com/jaygtel/ffxivshop
+[shop.toml]: https://github.com/jaygtel/ffxivshop/blob/main/shop.toml
+[Dockerfile]: https://github.com/jaygtel/ffxivshop/blob/main/Dockerfile
+[compose.yaml]: https://github.com/jaygtel/ffxivshop/blob/main/compose.yaml
+[deploy/nginx.conf]: https://github.com/jaygtel/ffxivshop/blob/main/deploy/nginx.conf
+[deploy/traefik/]: https://github.com/jaygtel/ffxivshop/tree/main/deploy/traefik
+[.env.example]: https://github.com/jaygtel/ffxivshop/blob/main/.env.example
+[.gitignore]: https://github.com/jaygtel/ffxivshop/blob/main/.gitignore
+[.dockerignore]: https://github.com/jaygtel/ffxivshop/blob/main/.dockerignore
+[.devcontainer/]: https://github.com/jaygtel/ffxivshop/tree/main/.devcontainer
+[.zed/]: https://github.com/jaygtel/ffxivshop/tree/main/.zed
+[.github/workflows/]: https://github.com/jaygtel/ffxivshop/tree/main/.github/workflows
+[.githooks/]: https://github.com/jaygtel/ffxivshop/tree/main/.githooks
+[rust-toolchain.toml]: https://github.com/jaygtel/ffxivshop/blob/main/rust-toolchain.toml
+[rustfmt.toml]: https://github.com/jaygtel/ffxivshop/blob/main/rustfmt.toml
+[Cargo.toml]: https://github.com/jaygtel/ffxivshop/blob/main/Cargo.toml
+[Cargo.lock]: https://github.com/jaygtel/ffxivshop/blob/main/Cargo.lock
+[index.html]: https://github.com/jaygtel/ffxivshop/blob/main/index.html
+[Trunk.toml]: https://github.com/jaygtel/ffxivshop/blob/main/Trunk.toml
+[build.rs]: https://github.com/jaygtel/ffxivshop/blob/main/build.rs
+[src/main.rs]: https://github.com/jaygtel/ffxivshop/blob/main/src/main.rs
+[src/app.rs]: https://github.com/jaygtel/ffxivshop/blob/main/src/app.rs
+[src/model.rs]: https://github.com/jaygtel/ffxivshop/blob/main/src/model.rs
+[src/vars.rs]: https://github.com/jaygtel/ffxivshop/blob/main/src/vars.rs
+[src/order.rs]: https://github.com/jaygtel/ffxivshop/blob/main/src/order.rs
+[src/browser.rs]: https://github.com/jaygtel/ffxivshop/blob/main/src/browser.rs
+[src/components/]: https://github.com/jaygtel/ffxivshop/tree/main/src/components
+[assets/]: https://github.com/jaygtel/ffxivshop/tree/main/assets
+[tools/]: https://github.com/jaygtel/ffxivshop/tree/main/tools
+[LICENSE]: https://github.com/jaygtel/ffxivshop/blob/main/LICENSE
