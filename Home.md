@@ -38,8 +38,8 @@ server. Every page is also listed in the sidebar.
 
 | Page | What it covers |
 | --- | --- |
-| [Site design][] | The look, fonts, logo, icons, hero, intro and link preview image |
-| [Assets][] | Where the page's files live, and where the build puts them |
+| [Site design][] | The look, fonts, logo, icons, hero, intro and link preview image, the pages and the navigation |
+| [Assets][] | Where the site's files live, and where the build puts them |
 | [Project layout][] | What each file and folder in the repository is for |
 | [License and credits][] | Which licence covers the code, the art and branding, the fonts and the game material |
 
