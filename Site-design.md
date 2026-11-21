@@ -39,30 +39,77 @@ If the favicon's design changes, remake the ICO too.
 
 ## The hero
 
-The site opens with a full-screen hero built like the coming-soon page: the
+The homepage is a full-screen hero built like the coming-soon page: the
 emblem floating over a panel of dark glass framed in gold, holding «Master
 Artisan», the shop's name in shimmering gold, the divider, whether orders are
 open (where the coming-soon page says "Coming soon"), the tagline and status
-note, and an **Order Now** button that scrolls down to the shop. Its words
+note, and an **Order Now** button that opens the shop page. Its words
 come from [`shop.toml`][shop.toml] (`title`, `name`, `status`, `tagline`,
 `status_note`). On shorter screens (most laptops, small phones, phones on
-their side) it gets more compact, so it always fits on one screen. The crafting
-jobs and their levels (`[shop.crafters]`) sit just above the wares window.
+their side) it gets more compact, so it always fits on one screen. On the shop
+page, the crafting jobs and their levels (`[shop.crafters]`) sit just above
+the wares window.
 
 The hero is built in [`src/components/hero.rs`][src/components/hero.rs].
 
 ## The intro
 
-When the page opens, [`assets/js/intro.js`][assets/js/intro.js] plays the
+When someone opens the site at its homepage, aetherandallure.com,
+[`assets/js/intro.js`][assets/js/intro.js] plays the
 coming-soon page's intro, about six seconds: the name is written in aether
 fire, glides up into its place while the words around it fade in, then the
 crystal appears and the gold border draws itself. Any click, tap, key or
 scroll skips straight to the finished hero. It doesn't play for visitors who
-prefer reduced motion, or when the page opens at a link such as `#housing`, and
-if the script can't load the hero simply shows finished. Its letter outlines
-are drawn for the name "Aether & Allure"; with another name the hero shows
-without the intro. The emblem's rings turn, its crystal floats and the name
-shimmers, as on the coming-soon page (none of it moves with reduced motion).
+prefer reduced motion, or when the homepage opens at a link with a `#`, and if
+the script can't load the hero simply shows finished. Coming back to the
+homepage from another page doesn't play it either: the hero shows finished,
+with keyboard focus on Order Now. Its letter outlines are drawn for the name
+"Aether & Allure"; with another name the hero shows without the intro. The
+emblem's rings turn, its crystal floats and the name shimmers, as on the
+coming-soon page (none of it moves with reduced motion).
+
+## Pages and navigation
+
+The site has two pages: the homepage, aetherandallure.com, which is the hero,
+and the shop, aetherandallure.com/shop, with everything else. The homepage has
+no navigation bar, so nothing distracts from the hero, and Order Now leads to
+the shop.
+
+Every other page has the navigation bar at the very top, scrolling away with
+the page: dark glass with a very slight shadow, and a gold line along its foot
+that runs into the emblem's gold ring on each side. The hero's emblem, with all
+its animation, hangs from the middle of the bar. From 961px wide, the shop's
+name, set like the hero's, sits on the left and the page links on the right,
+and the link under the pointer glows very slightly. The name and the emblem
+both lead to the homepage.
+
+Narrower than that, the bar holds only the emblem, which opens the menu: a
+panel framed exactly like the hero's, filling the screen below the bar and
+holding the name, the divider and the page links. While it's open, the top of
+its frame takes the place of the bar's gold line. Tapping the emblem again,
+choosing a page or pressing Escape closes it, and the page behind it doesn't
+scroll while it's open.
+
+Moving between pages doesn't reload the site, so the order, the search and the
+sort stay as they were, and Back and Forward work as usual. The pages are in
+[`src/pages/`][src/pages/], and the bar and the menu in
+[`src/components/site_nav.rs`][src/components/site_nav.rs].
+
+### Adding a page
+
+1. Add the page's file to `src/pages/`. In `src/pages/mod.rs`, add a `mod`
+   and a `pub use` line for it, and add its name and address to `PAGES`,
+   which puts it in the navigation. `PAGES` has its length in its type
+   (`[(&str, &str); 2]`), so raise that number by one.
+2. Add its route to `src/app.rs`, beside the others:
+
+   ```rust
+   <Route path=path!("/about") view=move || view! { <AboutPage shop /> } />
+   ```
+
+3. Add its address to [`deploy/nginx.conf`][deploy/nginx.conf], like `/shop`'s,
+   or the server won't find it. `cargo test --workspace` fails until every
+   page is there.
 
 ## Hero picture and link preview
 
@@ -84,13 +131,13 @@ address.
 
 ## Back to top button
 
-Once the hero has scrolled away, a **Back to top** button fades into the
-bottom-right corner. On wide windows (about 1376px and up) the margin beside
-the page has room for it, so it shows straight away. On narrower windows it
-would cover the page as it scrolls past, so it waits until you reach the very
-bottom, where it sits in the empty space below the footer. It's always hidden
-while the hero is on screen and whenever the page is stacked (960px wide and
-under).
+On the shop page, once the first screen has scrolled away, a **Back to top**
+button fades into the bottom-right corner. On wide windows (about 1376px and
+up) the margin beside the page has room for it, so it shows straight away. On
+narrower windows it would cover the page as it scrolls past, so it waits until
+you reach the very bottom, where it sits in the empty space below the footer.
+It's always hidden on the first screen, on the homepage, and whenever the page
+is stacked (960px wide and under).
 
 The button is built in [`src/components/back_to_top.rs`][src/components/back_to_top.rs].
 
@@ -112,6 +159,9 @@ Where all these files live, and where the build puts them, is on [Assets][].
 [src/components/sky.rs]: https://github.com/jaygtel/ffxivshop/blob/main/src/components/sky.rs
 [src/components/hero.rs]: https://github.com/jaygtel/ffxivshop/blob/main/src/components/hero.rs
 [src/components/back_to_top.rs]: https://github.com/jaygtel/ffxivshop/blob/main/src/components/back_to_top.rs
+[src/components/site_nav.rs]: https://github.com/jaygtel/ffxivshop/blob/main/src/components/site_nav.rs
+[src/pages/]: https://github.com/jaygtel/ffxivshop/tree/main/src/pages
+[deploy/nginx.conf]: https://github.com/jaygtel/ffxivshop/blob/main/deploy/nginx.conf
 [assets/css/main.css]: https://github.com/jaygtel/ffxivshop/blob/main/assets/css/main.css
 [assets/img/logo.svg]: https://github.com/jaygtel/ffxivshop/blob/main/assets/img/logo.svg
 [assets/img/favicon.svg]: https://github.com/jaygtel/ffxivshop/blob/main/assets/img/favicon.svg
