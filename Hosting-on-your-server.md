@@ -92,6 +92,8 @@ entry point has a different name, change `websecure` in the file.
   capabilities
 - Listens on port 8080 inside the container only. No ports are published on
   the server: it's reachable just from the `traefik_proxy` network
+- Serves the site at each page's address (`/` and `/shop`), and "not found"
+  for any address that isn't a page or one of the site's files
 - Browsers keep the build files with hashed names (`.wasm`, `.js`, `.css`) for
   a year and check everything else, including the page itself, on every visit,
   so changes show up straight away
