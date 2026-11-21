@@ -21,12 +21,13 @@ to read more about it.
 | [`index.html`][index.html], [`Trunk.toml`][Trunk.toml] | page shell and build settings | [Assets][] |
 | [`build.rs`][build.rs] | fills in and checks `shop.toml` at build time | [Editing the shop][] |
 | [`src/main.rs`][src/main.rs] | starts the site | |
-| [`src/app.rs`][src/app.rs] | puts the parts of the page together | |
+| [`src/app.rs`][src/app.rs] | puts the site together: the sky, the navigation bar and the page for the address | [Pages and navigation][pages and navigation] |
 | [`src/model.rs`][src/model.rs] | reads and checks `shop.toml` | [Editing the shop][] |
 | [`src/vars.rs`][src/vars.rs] | fills in `shop.toml`'s `${SHOP_…}` values from `.env` | [Settings and secrets][] |
 | [`src/order.rs`][src/order.rs] | the visitor's order and the messages they copy | [Visitor orders][] |
 | [`src/browser.rs`][src/browser.rs] | small wrappers around the browser features the site uses | |
-| [`src/components/`][src/components/] | the parts of the page | [Site design][] |
+| [`src/pages/`][src/pages/] | the pages: the homepage and the shop | [Pages and navigation][pages and navigation] |
+| [`src/components/`][src/components/] | the parts of the pages, the navigation bar included | [Site design][] |
 | [`assets/`][assets/] | stylesheet, fonts, images and the intro, by type | [Assets][] |
 | [`tools/`][tools/] | shop-tools, the item lookup helper | [Adding items][] |
 | [`LICENSE`][LICENSE] | the BSD 3-Clause License, which covers the code | [License and credits][] |
@@ -74,7 +75,9 @@ to read more about it.
 [src/vars.rs]: https://github.com/jaygtel/ffxivshop/blob/main/src/vars.rs
 [src/order.rs]: https://github.com/jaygtel/ffxivshop/blob/main/src/order.rs
 [src/browser.rs]: https://github.com/jaygtel/ffxivshop/blob/main/src/browser.rs
+[src/pages/]: https://github.com/jaygtel/ffxivshop/tree/main/src/pages
 [src/components/]: https://github.com/jaygtel/ffxivshop/tree/main/src/components
+[pages and navigation]: https://github.com/jaygtel/ffxivshop/wiki/Site-design#pages-and-navigation
 [assets/]: https://github.com/jaygtel/ffxivshop/tree/main/assets
 [tools/]: https://github.com/jaygtel/ffxivshop/tree/main/tools
 [LICENSE]: https://github.com/jaygtel/ffxivshop/blob/main/LICENSE
