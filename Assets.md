@@ -1,4 +1,4 @@
-Everything the page loads lives in [`assets/`][assets/], sorted by type, and
+Everything the site loads lives in [`assets/`][assets/], sorted by type, and
 the built site keeps the same layout. Trunk does the copying, as listed in
 [`index.html`][index.html]:
 
