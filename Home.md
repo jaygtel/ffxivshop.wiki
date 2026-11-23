@@ -1,7 +1,7 @@
 The website for **Aether & Allure**, Sigrid Halvorsen's crafting shop in
 FINAL FANTASY XIV, at [aetherandallure.com][aetherandallure.com]. It's written
 in Rust and compiled to WebAssembly with [Leptos][Leptos], built with
-[Trunk][Trunk], and runs in a Docker container on your own server. The code is
+[Trunk][Trunk], and runs in Docker containers on your own server. The code is
 kept on [GitHub][repository].
 
 This wiki explains how to edit the shop, work on the site and run it on your
@@ -12,10 +12,10 @@ server. Every page is also listed in the sidebar.
 | Page | What it covers |
 | --- | --- |
 | [Editing the shop][] | What each part of [`shop.toml`][shop.toml] controls, prices, ready times and going live |
-| [Adding items][] | Looking items up with shop-tools, so they link to the Eorzea Database |
-| [Settings and secrets][] | `.env`: your Discord name and email, and where any secrets go |
+| [Adding items][] | Looking items up, and setting prices from the market board, with shop-tools |
+| [Settings and secrets][] | `.env`: your Discord name and email, the settings for orders by email, and the Postmark token |
 | [Item links and icons][] | Eorzea Database links, tooltips, icons and where the item data comes from |
-| [Visitor orders][] | How a visitor's order is kept in their browser for 12 hours |
+| [Visitor orders][] | How a visitor's order is kept in their browser, then sent by email or copied for Discord |
 
 ## Working on the site
 
@@ -31,7 +31,7 @@ server. Every page is also listed in the sidebar.
 
 | Page | What it covers |
 | --- | --- |
-| [Hosting on your server][] | What the server needs, the first deploy, Traefik and the container |
+| [Hosting on your server][] | What the server needs, the first deploy, Traefik, and the site, prices and orders containers |
 | [Updating the site][] | Putting merged changes live, and keeping the server up to date |
 
 ## Reference
