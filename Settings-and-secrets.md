@@ -1,5 +1,5 @@
-`.env` holds your shop details that shouldn't live in the code, and anything
-secret the project ever needs. Make it from the template,
+`.env` holds your shop details that shouldn't live in the code, the settings
+for orders by email, and the project's secrets. Make it from the template,
 [`.env.example`][.env.example], on your computer and on the server, then fill
 in the values:
 
@@ -56,18 +56,66 @@ same way, with a name of its own that starts with `SHOP_`.
 The `${SHOP_…}` values are filled in when the site is built, by
 [`build.rs`][build.rs] using [`src/vars.rs`][src/vars.rs].
 
+## Orders by email
+
+These tell the orders service where to send the orders made with **Send by
+email** (see [Visitor orders][]). They aren't secret either, as buyers see
+them on their copy:
+
+```dotenv
+ORDER_EMAIL_FROM=shop@example.com
+ORDER_EMAIL_TO=orders@example.com
+```
+
+- `ORDER_EMAIL_FROM` is the address orders come from, and where replies go.
+  It must be on a domain, or have a sender signature, that you've confirmed
+  in Postmark.
+- `ORDER_EMAIL_TO` is where your copy of each order goes. It can be the same
+  address.
+
+These are optional:
+
+| Setting | What it's for | Left out |
+| --- | --- | --- |
+| `ORDER_EMAIL_REPLY_TO` | Where replies to an order go | `ORDER_EMAIL_FROM` |
+| `POSTMARK_SMTP_PORT` | The port for Postmark: `2525` if your server's host blocks `587` | `587` |
+| `ORDERS_PER_HOUR` | The most orders an hour from one visitor, or to one email address | `3` |
+| `ORDERS_PER_DAY` | The most orders a day for the whole shop | `20` |
+
+Until these and `POSTMARK_SERVER_TOKEN` (below) are set, the order panel says
+sending by email isn't ready. They aren't built into the site: the orders
+service reads them when it starts (`environment:` in `compose.yaml`). On the
+server, run `docker compose up -d --build` after changing them, as for any
+change to `.env`.
+
+On your computer, the orders service only needs `ORDER_EMAIL_FROM` and
+`ORDER_EMAIL_TO`: it saves each email to a file instead of sending it (see
+[Trying orders by email][trying orders by email]).
+
 ## Secrets
 
-The site itself has no secrets: it's static. Never put passwords, tokens or
-keys in `shop.toml` or the code. If you add something secret later, put it in
-`.env` under a name that doesn't start with `SHOP_`, add its name (without the
-value) to `.env.example`, and pass it to the container under `environment:` in
-`compose.yaml`. `git status` should never list `.env`.
+The project has one secret, `POSTMARK_SERVER_TOKEN`: the token the orders
+service signs in to Postmark with, used as both its user name and its
+password. It's on the **API Tokens** tab of your server in Postmark.
+
+```dotenv
+POSTMARK_SERVER_TOKEN=your-server-token
+```
+
+- Only the orders service's container is given it, when it starts. It's never
+  a build argument, so it never goes into an image or the page.
+- Never put passwords, tokens or keys in `shop.toml` or the code. If you add
+  another secret later, put it in `.env` under a name that doesn't start with
+  `SHOP_`, add its name (without the value) to `.env.example`, and pass it to
+  the container that needs it under `environment:` in `compose.yaml`.
+- `git status` should never list `.env`.
 
 Your Cloudflare Origin certificate and its private key belong with Traefik's
 own config. Never copy them into this repository.
 
 [Updating the site]: https://github.com/jaygtel/ffxivshop/wiki/Updating-the-site
+[Visitor orders]: https://github.com/jaygtel/ffxivshop/wiki/Visitor-orders
+[trying orders by email]: https://github.com/jaygtel/ffxivshop/wiki/Developing-in-the-dev-container#trying-orders-by-email
 
 [.env.example]: https://github.com/jaygtel/ffxivshop/blob/main/.env.example
 [.gitignore]: https://github.com/jaygtel/ffxivshop/blob/main/.gitignore
