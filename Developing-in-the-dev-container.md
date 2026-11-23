@@ -40,6 +40,9 @@ and Windows). They're set up in [`.zed/tasks.json`][.zed/tasks.json]:
 | `cargo test` | Runs the checks (`cargo test --workspace`) |
 | `cargo clippy (site, wasm32)` | Lints the site for the target it ships to |
 | `shop-tools: fill shop.toml` | Looks up IDs, icons and stats for new items (see [Adding items][]) |
+| `shop-tools: write market prices into shop.toml` | Writes the market board's prices into `shop.toml` (see [Prices from the market board][prices from the market board]) |
+| `shop-tools: show market prices in trunk serve` | Writes today's market prices for the page `trunk serve` shows |
+| `orders service: save emails to files` | Runs the orders service, so **Send by email** works in `trunk serve` (see below) |
 | `shop-tools: find selected item` | Searches for the item name you've selected |
 | `leptosfmt: format view! macros` | Formats Leptos `view!` blocks, then everything else |
 
@@ -49,6 +52,26 @@ warnings. `leptosfmt` isn't run on save because it removes the braces around
 `n > 0`. Zed's settings for this project are in
 [`.zed/settings.json`][.zed/settings.json], and rustfmt's in
 [`rustfmt.toml`][rustfmt.toml].
+
+## Trying orders by email
+
+**Send by email** needs the orders service. Run the
+`orders service: save emails to files` task next to `trunk serve`, and wait
+for it to say "Taking orders on 127.0.0.1:8081/api/order". The first time, it
+builds the service first, which takes a few minutes. `trunk serve` passes the
+order panel's orders on to it (the `[[proxy]]` in [`Trunk.toml`][Trunk.toml]).
+
+It doesn't send anything. It saves each order in `target/emails`, named by its
+order number: the email itself (`.eml`), its HTML and its plain text. Open the
+`.html` file in a browser to see the email as it would arrive. It needs
+`ORDER_EMAIL_FROM` and `ORDER_EMAIL_TO` in `.env`, but no Postmark token (see
+[Settings and secrets][orders by email]).
+
+- Without it, Send by email says the order could not be sent.
+- After changing the orders service's code, stop the task (ctrl-c) and run it
+  again.
+- `trunk serve` leaves `target/` alone, so saving an email doesn't reload the
+  page.
 
 ## What's in the container
 
@@ -72,7 +95,8 @@ Downloads are checked against the publishers' SHA-256 checksums. Both Intel/AMD
 Build output, downloaded crates and your git settings live in Docker volumes
 named `aether-allure-*`, so rebuilding the container is quick and keeps them.
 Build output goes to the volume rather than `target/` in this folder; the
-finished site still goes to `dist/` here.
+finished site still goes to `dist/` here, and the orders service task saves its
+emails to `target/emails` here.
 
 ## Git
 
@@ -121,6 +145,8 @@ docker kill <name>
 [Settings and secrets]: https://github.com/jaygtel/ffxivshop/wiki/Settings-and-secrets
 [Adding items]: https://github.com/jaygtel/ffxivshop/wiki/Adding-items
 [Making changes]: https://github.com/jaygtel/ffxivshop/wiki/Making-changes
+[prices from the market board]: https://github.com/jaygtel/ffxivshop/wiki/Adding-items#prices-from-the-market-board
+[orders by email]: https://github.com/jaygtel/ffxivshop/wiki/Settings-and-secrets#orders-by-email
 
 [.devcontainer/]: https://github.com/jaygtel/ffxivshop/tree/main/.devcontainer
 [.devcontainer/devcontainer.json]: https://github.com/jaygtel/ffxivshop/blob/main/.devcontainer/devcontainer.json
@@ -128,6 +154,7 @@ docker kill <name>
 [.zed/tasks.json]: https://github.com/jaygtel/ffxivshop/blob/main/.zed/tasks.json
 [.zed/settings.json]: https://github.com/jaygtel/ffxivshop/blob/main/.zed/settings.json
 [rustfmt.toml]: https://github.com/jaygtel/ffxivshop/blob/main/rustfmt.toml
+[Trunk.toml]: https://github.com/jaygtel/ffxivshop/blob/main/Trunk.toml
 [Dockerfile]: https://github.com/jaygtel/ffxivshop/blob/main/Dockerfile
 [rust-toolchain.toml]: https://github.com/jaygtel/ffxivshop/blob/main/rust-toolchain.toml
 [Cargo.lock]: https://github.com/jaygtel/ffxivshop/blob/main/Cargo.lock
