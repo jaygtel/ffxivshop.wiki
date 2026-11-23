@@ -1,14 +1,16 @@
 [`.github/workflows/build.yml`][.github/workflows/build.yml] runs on GitHub for
-every pull request into `main`. It builds the site the same way the server
-does, from the `site` stage of the [`Dockerfile`][Dockerfile], and keeps
-nothing. It never deploys: the server only updates when you run
-`docker compose up -d --build` there (see [Updating the site][]). It doesn't
-run the tests either; those are yours to run before you open a pull request
-(see [Making changes][]).
+every pull request into `main`. It builds the site, the prices service and the
+orders service the same way the server does, from the `site`, `prices` and
+`orders` stages of the [`Dockerfile`][Dockerfile], and keeps nothing. It never
+deploys: the server only updates when you run `docker compose up -d --build`
+there (see [Updating the site][]). It doesn't run the tests either; those are
+yours to run before you open a pull request (see [Making changes][]).
 
 Your real Discord name and email stay in the server's `.env` and never go to
 GitHub, so the check builds with stand-ins. That way it still passes once you
-set `demo = false` (see [Settings and secrets][]).
+set `demo = false` (see [Settings and secrets][]). The orders service's
+settings and the Postmark token are only read when it runs on the server, so
+the check doesn't need them.
 
 Every run is listed on the [Actions tab][build runs].
 
