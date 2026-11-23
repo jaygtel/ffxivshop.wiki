@@ -4,12 +4,12 @@ to read more about it.
 | Path | What it's for | More |
 | --- | --- | --- |
 | [`shop.toml`][shop.toml] | the shop's details: edit this | [Editing the shop][] |
-| [`Dockerfile`][Dockerfile] | the dev container and the server image (four stages) | [Developing in the dev container][], [Hosting on your server][] |
-| [`compose.yaml`][compose.yaml] | runs the site on your server | [Hosting on your server][] |
-| [`deploy/nginx.conf`][deploy/nginx.conf] | the web server's settings, inside the container | [The container][the container] |
+| [`Dockerfile`][Dockerfile] | the dev container and the server's three images (eight stages) | [Developing in the dev container][], [Hosting on your server][] |
+| [`compose.yaml`][compose.yaml] | runs the site, the prices service and the orders service on your server | [Hosting on your server][] |
+| [`deploy/nginx.conf`][deploy/nginx.conf] | the web server's settings, inside the site's container | [The container][the container] |
 | [`deploy/traefik/`][deploy/traefik/] | the Traefik route for aetherandallure.com | [The Traefik config][the traefik config] |
-| [`.env.example`][.env.example] | template for `.env` (your Discord name and email, and any secrets) | [Settings and secrets][] |
-| [`.gitignore`][.gitignore] | keeps `.env` and build output out of git | [Settings and secrets][] |
+| [`.env.example`][.env.example] | template for `.env` (your Discord name and email, the order email settings and the Postmark token) | [Settings and secrets][] |
+| [`.gitignore`][.gitignore] | keeps `.env`, build output and a few other local files out of git | [Settings and secrets][] |
 | [`.dockerignore`][.dockerignore] | keeps `.env` and other files out of Docker builds | [Settings and secrets][] |
 | [`.devcontainer/`][.devcontainer/] | dev container settings and setup script | [Developing in the dev container][] |
 | [`.zed/`][.zed/] | Zed project settings and tasks | [Day to day][day to day] |
@@ -17,19 +17,22 @@ to read more about it.
 | [`.githooks/`][.githooks/] | the git hook that guards your own `main` branch | [Your own main branch][] |
 | [`rust-toolchain.toml`][rust-toolchain.toml] | the Rust version and components | [What's in the container][whats in the container] |
 | [`rustfmt.toml`][rustfmt.toml] | how rustfmt formats the code | [Day to day][day to day] |
-| [`Cargo.toml`][Cargo.toml], [`Cargo.lock`][Cargo.lock] | the Rust packages and the exact crate versions | |
-| [`index.html`][index.html], [`Trunk.toml`][Trunk.toml] | page shell and build settings | [Assets][] |
+| [`Cargo.toml`][Cargo.toml], [`Cargo.lock`][Cargo.lock] | the Rust packages (the site, shop-tools and the orders service) and the exact crate versions | |
+| [`index.html`][index.html], [`Trunk.toml`][Trunk.toml] | page shell, and Trunk's build and `trunk serve` settings | [Assets][], [Trying orders by email][trying orders by email] |
 | [`build.rs`][build.rs] | fills in and checks `shop.toml` at build time | [Editing the shop][] |
 | [`src/main.rs`][src/main.rs] | starts the site | |
 | [`src/app.rs`][src/app.rs] | puts the site together: the sky, the navigation bar and the page for the address | [Pages and navigation][pages and navigation] |
 | [`src/model.rs`][src/model.rs] | reads and checks `shop.toml` | [Editing the shop][] |
+| [`src/prices.rs`][src/prices.rs] | reads this week's market prices (`prices.json`) when the site opens | [Prices from the market board][prices from the market board] |
 | [`src/vars.rs`][src/vars.rs] | fills in `shop.toml`'s `${SHOP_…}` values from `.env` | [Settings and secrets][] |
-| [`src/order.rs`][src/order.rs] | the visitor's order and the messages they copy | [Visitor orders][] |
-| [`src/browser.rs`][src/browser.rs] | small wrappers around the browser features the site uses | |
+| [`src/order.rs`][src/order.rs] | the visitor's order, and the message they copy | [Visitor orders][] |
+| [`src/basket.rs`][src/basket.rs] | the order's sums and checks, shared with the orders service | [Visitor orders][] |
+| [`src/browser.rs`][src/browser.rs] | small wrappers around the browser features the site uses, sending the order included | |
 | [`src/pages/`][src/pages/] | the pages: the homepage and the shop | [Pages and navigation][pages and navigation] |
 | [`src/components/`][src/components/] | the parts of the pages, the navigation bar included | [Site design][] |
-| [`assets/`][assets/] | stylesheet, fonts, images and the intro, by type | [Assets][] |
-| [`tools/`][tools/] | shop-tools, the item lookup helper | [Adding items][] |
+| [`assets/`][assets/] | stylesheet, fonts, images (the order email's too) and the intro, by type | [Assets][] |
+| [`tools/`][tools/] | shop-tools: looks items up, and works out prices from the market board | [Adding items][] |
+| [`orders/`][orders/] | the orders service, which emails the orders sent with **Send by email** | [The orders service][the orders service] |
 | [`LICENSE`][LICENSE] | the BSD 3-Clause License, which covers the code | [License and credits][] |
 | [`NOTICE.md`][NOTICE.md] | what falls under each licence: the code, the artwork and branding, the fonts and the game material | [License and credits][] |
 
@@ -45,6 +48,9 @@ to read more about it.
 [Hosting on your server]: https://github.com/jaygtel/ffxivshop/wiki/Hosting-on-your-server
 [the traefik config]: https://github.com/jaygtel/ffxivshop/wiki/Hosting-on-your-server#the-traefik-config
 [the container]: https://github.com/jaygtel/ffxivshop/wiki/Hosting-on-your-server#the-container
+[the orders service]: https://github.com/jaygtel/ffxivshop/wiki/Hosting-on-your-server#the-orders-service
+[prices from the market board]: https://github.com/jaygtel/ffxivshop/wiki/Adding-items#prices-from-the-market-board
+[trying orders by email]: https://github.com/jaygtel/ffxivshop/wiki/Developing-in-the-dev-container#trying-orders-by-email
 [Site design]: https://github.com/jaygtel/ffxivshop/wiki/Site-design
 [Assets]: https://github.com/jaygtel/ffxivshop/wiki/Assets
 [License and credits]: https://github.com/jaygtel/ffxivshop/wiki/License-and-credits
@@ -72,13 +78,16 @@ to read more about it.
 [src/main.rs]: https://github.com/jaygtel/ffxivshop/blob/main/src/main.rs
 [src/app.rs]: https://github.com/jaygtel/ffxivshop/blob/main/src/app.rs
 [src/model.rs]: https://github.com/jaygtel/ffxivshop/blob/main/src/model.rs
+[src/prices.rs]: https://github.com/jaygtel/ffxivshop/blob/main/src/prices.rs
 [src/vars.rs]: https://github.com/jaygtel/ffxivshop/blob/main/src/vars.rs
 [src/order.rs]: https://github.com/jaygtel/ffxivshop/blob/main/src/order.rs
+[src/basket.rs]: https://github.com/jaygtel/ffxivshop/blob/main/src/basket.rs
 [src/browser.rs]: https://github.com/jaygtel/ffxivshop/blob/main/src/browser.rs
 [src/pages/]: https://github.com/jaygtel/ffxivshop/tree/main/src/pages
 [src/components/]: https://github.com/jaygtel/ffxivshop/tree/main/src/components
 [pages and navigation]: https://github.com/jaygtel/ffxivshop/wiki/Site-design#pages-and-navigation
 [assets/]: https://github.com/jaygtel/ffxivshop/tree/main/assets
 [tools/]: https://github.com/jaygtel/ffxivshop/tree/main/tools
+[orders/]: https://github.com/jaygtel/ffxivshop/tree/main/orders
 [LICENSE]: https://github.com/jaygtel/ffxivshop/blob/main/LICENSE
 [NOTICE.md]: https://github.com/jaygtel/ffxivshop/blob/main/NOTICE.md
