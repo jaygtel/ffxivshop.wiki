@@ -21,8 +21,8 @@ belong to others and keep their own terms.
 Everything in the repository is under the BSD 3-Clause License, apart from the
 material in the sections below. That covers:
 
-- the Rust application code: [`src/`][src/], [`build.rs`][build.rs] and the
-  Cargo files;
+- the Rust application code: [`src/`][src/], [`build.rs`][build.rs], the
+  orders service in [`orders/`][orders/] and the Cargo files;
 - the JavaScript and development tools:
   [`assets/js/intro.js`][assets/js/intro.js], shop-tools in [`tools/`][tools/],
   the [`Dockerfile`][Dockerfile], [`compose.yaml`][compose.yaml],
@@ -46,6 +46,9 @@ Telford's written permission.
 - the emblem, corner pieces and divider drawn inline in
   [`src/components/hero.rs`][src/components/hero.rs], and the windows' corner
   pieces in `main.css`;
+- the order email's pictures in [`assets/img/email/`][assets/img/email/]: the
+  emblem, the divider, the diamond and the frame's corner pieces, drawn from
+  the pieces above;
 - the Aether & Allure name, and the brand and visual identity made from it and
   the pieces above.
 
@@ -94,19 +97,27 @@ How the links, tooltips and icons work is on [Item links and icons][].
 
 ## Data shop-tools downloads
 
-shop-tools downloads its item data while it runs and keeps it in Cargo's target
-folder, not in the repository (see [Adding items][]):
+shop-tools downloads its item data and recipes while it runs and keeps them in
+Cargo's target folder, not in the repository (see [Adding items][]):
 
 | Source | Terms |
 | --- | --- |
 | [FFXIV Teamcraft][FFXIV Teamcraft]'s game-data files | The project is under the MIT License; the game data in it is Square Enix's |
 | [Asvel's Eorzea Database ID list][Asvel] | Public domain, apart from the FINAL FANTASY XIV content, which is Square Enix's |
 
+shop-tools' `prices` command also reads current market board prices from
+[Universalis][Universalis] each time it runs, and keeps none of them. Players
+upload those prices from the game. Universalis's own software is under the MIT
+License, and it states no terms for its price data. The gil prices the command
+writes, into `shop.toml` or into the `prices.json` the site reads on the
+server, are worked out from them and from the recipes in FFXIV Teamcraft's game
+data.
+
 ## Other software
 
 The Rust crates in [`Cargo.lock`][Cargo.lock], and the tools that build and
-serve the site (such as Trunk, wasm-bindgen, Binaryen and nginx, set in the
-`Dockerfile`), keep their own licences.
+serve the site (such as Trunk, wasm-bindgen, Binaryen, nginx and Debian, set in
+the `Dockerfile`), keep their own licences.
 
 [Site design]: https://github.com/jaygtel/ffxivshop/wiki/Site-design
 [the look]: https://github.com/jaygtel/ffxivshop/wiki/Site-design#the-look
@@ -120,11 +131,13 @@ serve the site (such as Trunk, wasm-bindgen, Binaryen and nginx, set in the
 [build.rs]: https://github.com/jaygtel/ffxivshop/blob/main/build.rs
 [assets/js/intro.js]: https://github.com/jaygtel/ffxivshop/blob/main/assets/js/intro.js
 [tools/]: https://github.com/jaygtel/ffxivshop/tree/main/tools
+[orders/]: https://github.com/jaygtel/ffxivshop/tree/main/orders
 [Dockerfile]: https://github.com/jaygtel/ffxivshop/blob/main/Dockerfile
 [compose.yaml]: https://github.com/jaygtel/ffxivshop/blob/main/compose.yaml
 [deploy/]: https://github.com/jaygtel/ffxivshop/tree/main/deploy
 [assets/css/main.css]: https://github.com/jaygtel/ffxivshop/blob/main/assets/css/main.css
 [assets/img/]: https://github.com/jaygtel/ffxivshop/tree/main/assets/img
+[assets/img/email/]: https://github.com/jaygtel/ffxivshop/tree/main/assets/img/email
 [assets/img/logo.svg]: https://github.com/jaygtel/ffxivshop/blob/main/assets/img/logo.svg
 [assets/img/favicon.svg]: https://github.com/jaygtel/ffxivshop/blob/main/assets/img/favicon.svg
 [assets/img/favicon.ico]: https://github.com/jaygtel/ffxivshop/blob/main/assets/img/favicon.ico
@@ -145,3 +158,4 @@ serve the site (such as Trunk, wasm-bindgen, Binaryen and nginx, set in the
 [policy North America]: https://support.na.square-enix.com/rule.php?id=5382&la=1&tag=authc
 [FFXIV Teamcraft]: https://github.com/ffxiv-teamcraft/ffxiv-teamcraft
 [Asvel]: https://github.com/Asvel/ffxiv-lodestone-item-id
+[Universalis]: https://universalis.app
