@@ -24,12 +24,21 @@ To run the checks:
 cargo test --workspace
 ```
 
+To try **Send by email**, run the orders service in a second terminal while
+`trunk serve` is running. It saves each order in `target/emails` instead of
+sending it (see [Trying orders by email][trying orders by email]):
+
+```sh
+cargo run -p shop-orders -- --prices dist/prices.json --save-to target/emails --assets http://localhost:8080
+```
+
 Make your `.env` too, as described in [Settings and secrets][]. When your
 change is ready, see [Making changes][].
 
 [Developing in the dev container]: https://github.com/jaygtel/ffxivshop/wiki/Developing-in-the-dev-container
 [Settings and secrets]: https://github.com/jaygtel/ffxivshop/wiki/Settings-and-secrets
 [Making changes]: https://github.com/jaygtel/ffxivshop/wiki/Making-changes
+[trying orders by email]: https://github.com/jaygtel/ffxivshop/wiki/Developing-in-the-dev-container#trying-orders-by-email
 
 [rust-toolchain.toml]: https://github.com/jaygtel/ffxivshop/blob/main/rust-toolchain.toml
 [shop.toml]: https://github.com/jaygtel/ffxivshop/blob/main/shop.toml
