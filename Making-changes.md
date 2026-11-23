@@ -36,7 +36,9 @@ site builds (the [Build check][]).
    gh pr merge --merge
    ```
 
-   GitHub then deletes the branch.
+   GitHub then deletes the branch. To add to a pull request that's still
+   open, commit on its branch and push again: the pull request takes the new
+   commits, and the Build check runs again before it can be merged.
 
 5. Bring your `main` up to date and delete your copy of the branch:
 
@@ -57,6 +59,19 @@ make that one from the open branch, and open its pull request back into it:
 ```sh
 git switch -c fix/price-format feature/real-listings
 gh pr create --base feature/real-listings --head fix/price-format
+```
+
+The open branch has to be on GitHub before a pull request can go into it, so
+push it first. The Build check only runs on pull requests into `main`, so
+there's nothing to wait for here: merge it, then bring your copy of the open
+branch up to date and delete the fix's branch:
+
+```sh
+gh pr merge fix/price-format --merge
+git switch feature/real-listings
+git pull --ff-only origin feature/real-listings
+git branch -d fix/price-format
+git fetch --prune origin
 ```
 
 Every branch merges back into the branch it was made from, so only finished
