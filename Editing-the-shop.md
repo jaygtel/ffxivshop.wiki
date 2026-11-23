@@ -6,9 +6,10 @@ commented:
 | `[site]` | The site address and the copyright notice in the footer |
 | `[shop]` | Name, owner, open/busy/closed status, crafter levels, ordering steps |
 | `[location]` | The house where buyers collect orders: world, district, ward and plot |
-| `[contact]` | `/tell`, friend request, message book, Discord, email, other links (your Discord name and email come from `.env`) |
+| `[contact]` | `/tell`, friend request, message book, Discord, email, other links (your Discord name and email come from `.env`), and whether the order panel offers **Send by email** |
 | `[[category]]` | The tabs above the item list |
-| `[[item]]` | One per listing: name, category, price in gil, ready time, HQ, notes |
+| `[prices]` | How far under the market board's cheapest listing the prices go |
+| `[[item]]` | One per listing: name, category, price in gil, ready time, HQ, notes, and limits on its market prices |
 
 To add a listing and have its details looked up for you, see [Adding items][].
 
@@ -18,6 +19,16 @@ Ready times are written like `"now"`, `"45m"`, `"6h"`, `"2d"`, `"1d 12h"` or
 `"1w"`. Leave out `price` to show "Ask". The order total then shows "Ask" too
 (or, for example, "12,000 + Ask"), so an order never looks free.
 `price_own_mats` adds a cheaper price for buyers who bring the materials.
+
+On your server, the prices the site shows come from the market board and
+update every week (see
+[Prices from the market board][prices from the market board]). The prices
+written here are used wherever the market has none, so keep them filled in.
+Three settings keep an item's market prices in check:
+
+- `min_price`: its price never goes below this;
+- `min_price_own_mats`: nor does its price with the buyer's own materials;
+- `auto_price = false`: it always has the prices written here.
 
 For example:
 
@@ -35,9 +46,11 @@ name = "Semicircular Outdoor Stage"
 category = "housing"
 ready = "1w"
 note = "Price depends on materials; ask me."
+auto_price = false
 ```
 
-The second item has no `price`, so the page shows "Ask" for it.
+The second item has no `price`, and `auto_price = false` keeps the market's
+prices off it, so the page always shows "Ask" for it.
 
 ## Mistakes and going live
 
@@ -61,6 +74,7 @@ Once you set `demo = false`, the build stops rather than do that, so the live
 site never shows the examples.
 
 [Adding items]: https://github.com/jaygtel/ffxivshop/wiki/Adding-items
+[prices from the market board]: https://github.com/jaygtel/ffxivshop/wiki/Adding-items#prices-from-the-market-board
 [Settings and secrets]: https://github.com/jaygtel/ffxivshop/wiki/Settings-and-secrets
 
 [shop.toml]: https://github.com/jaygtel/ffxivshop/blob/main/shop.toml
