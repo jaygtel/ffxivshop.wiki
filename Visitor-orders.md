@@ -68,6 +68,36 @@ only that time, and the server ignores it.
 buyer's details; those go when the 12 hours run out. Where a browser has
 cookies turned off, the order is kept with no time limit.
 
+## Messages from the contact page
+
+The contact page, aetherandallure.com/contact, has a form for anything else a
+visitor wants to ask: their name, their email, a subject and a message of up
+to 2,000 characters. For orders, it points them to the shop.
+
+- **Send message** sends it to the orders service on your server, which
+  emails it to you (see [The orders service][the orders service]). It comes
+  from your `CONTACT_EMAIL_FROM` with the visitor's name beside it, such as
+  "Mira Ashwood via Aether & Allure", and goes to your `CONTACT_EMAIL_TO` (see
+  [Settings and secrets][messages settings]). Its subject is the one the
+  visitor wrote.
+- Replying to it answers the visitor: its Reply-To is the address they gave.
+  They get no copy, so nobody can use the form to email someone else.
+- The email looks like the order receipt, with a plain-text copy. It holds
+  the visitor's name and email, when they sent it, the subject, and the
+  message with its paragraphs and line breaks. Links in the message are fine,
+  as it only goes to you.
+- The page shows one problem at a time, such as a missing subject, and moves
+  the cursor to the box to put right. Once the message has gone, it says so
+  and offers to write another, keeping the name and email.
+- What the visitor types lasts while they move around the site, so looking
+  something up in the shop loses nothing. It isn't saved in the browser, so a
+  reload clears it.
+- The same kind of hidden box as the order panel's turns bots away. At most 3
+  messages an hour come from one visitor or one email address, and the site
+  takes at most 20 a day, counted apart from orders.
+- If a message can't be sent, or sending isn't set up yet, the page says so
+  and names the other ways to reach you: Discord and email, from `.env`.
+
 ## The code
 
 How prices and "Ask" add up in the order total is on
@@ -79,15 +109,27 @@ How prices and "Ask" add up in the order total is on
   service shares
 - [`src/components/order_slip.rs`][src/components/order_slip.rs]: the order
   panel
-- [`orders/`][orders/]: the orders service
+- [`src/message.rs`][src/message.rs]: a message from the contact page and
+  its checks, which the orders service shares
+- [`src/pages/contact.rs`][src/pages/contact.rs]: the contact page
+- [`orders/`][orders/]: the orders service, with the receipt in
+  [`receipt.rs`][orders/src/receipt.rs], the message's email in
+  [`letter.rs`][orders/src/letter.rs], and what both share in
+  [`look.rs`][orders/src/look.rs]
 
 [Editing the shop]: https://github.com/jaygtel/ffxivshop/wiki/Editing-the-shop
 [ready times and prices]: https://github.com/jaygtel/ffxivshop/wiki/Editing-the-shop#ready-times-and-prices
 [orders by email]: https://github.com/jaygtel/ffxivshop/wiki/Settings-and-secrets#orders-by-email
+[messages settings]: https://github.com/jaygtel/ffxivshop/wiki/Settings-and-secrets#messages-from-the-contact-page
 [the orders service]: https://github.com/jaygtel/ffxivshop/wiki/Hosting-on-your-server#the-orders-service
 
 [shop.toml]: https://github.com/jaygtel/ffxivshop/blob/main/shop.toml
 [src/order.rs]: https://github.com/jaygtel/ffxivshop/blob/main/src/order.rs
 [src/basket.rs]: https://github.com/jaygtel/ffxivshop/blob/main/src/basket.rs
 [src/components/order_slip.rs]: https://github.com/jaygtel/ffxivshop/blob/main/src/components/order_slip.rs
+[src/message.rs]: https://github.com/jaygtel/ffxivshop/blob/main/src/message.rs
+[src/pages/contact.rs]: https://github.com/jaygtel/ffxivshop/blob/main/src/pages/contact.rs
 [orders/]: https://github.com/jaygtel/ffxivshop/tree/main/orders
+[orders/src/receipt.rs]: https://github.com/jaygtel/ffxivshop/blob/main/orders/src/receipt.rs
+[orders/src/letter.rs]: https://github.com/jaygtel/ffxivshop/blob/main/orders/src/letter.rs
+[orders/src/look.rs]: https://github.com/jaygtel/ffxivshop/blob/main/orders/src/look.rs
