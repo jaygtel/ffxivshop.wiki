@@ -1,7 +1,7 @@
 `.env` holds your shop details that shouldn't live in the code, the settings
-for orders by email, and the project's secrets. Make it from the template,
-[`.env.example`][.env.example], on your computer and on the server, then fill
-in the values:
+for orders by email and the contact page, and the project's secrets. Make it
+from the template, [`.env.example`][.env.example], on your computer and on the
+server, then fill in the values:
 
 ```sh
 cp .env.example .env
@@ -92,11 +92,43 @@ On your computer, the orders service only needs `ORDER_EMAIL_FROM` and
 `ORDER_EMAIL_TO`: it saves each email to a file instead of sending it (see
 [Trying orders by email][trying orders by email]).
 
+## Messages from the contact page
+
+These tell the orders service where to send the messages written on the
+contact page (see [Visitor orders][messages from the contact page]):
+
+```dotenv
+CONTACT_EMAIL_FROM=support@example.com
+CONTACT_EMAIL_TO=support@example.com
+```
+
+- `CONTACT_EMAIL_FROM` is the address messages come from, with the visitor's
+  name beside it, such as "Mira Ashwood via Aether & Allure". It must be on a
+  domain, or have a sender signature, that you've confirmed in Postmark.
+- `CONTACT_EMAIL_TO` is where each message goes. It can be the same address.
+- Replying to a message answers the visitor: its Reply-To is the address they
+  gave. They get no copy of their message.
+
+These are optional:
+
+| Setting | What it's for | Left out |
+| --- | --- | --- |
+| `MESSAGES_PER_HOUR` | The most messages an hour from one visitor, or from one email address | `3` |
+| `MESSAGES_PER_DAY` | The most messages a day for the whole site | `20` |
+
+Messages are counted apart from orders. Until both addresses and
+`POSTMARK_SERVER_TOKEN` (below) are set, the contact page says sending
+messages isn't ready yet, while orders carry on as before. Like the order
+settings, the orders service reads these when it starts, so on the server run
+`docker compose up -d --build` after changing them. On your computer it only
+needs the two addresses, and saves each message to a file.
+
 ## Secrets
 
 The project has one secret, `POSTMARK_SERVER_TOKEN`: the token the orders
-service signs in to Postmark with, used as both its user name and its
-password. It's on the **API Tokens** tab of your server in Postmark.
+service signs in to Postmark with, for orders and for the contact page's
+messages, used as both its user name and its password. It's on the
+**API Tokens** tab of your server in Postmark.
 
 ```dotenv
 POSTMARK_SERVER_TOKEN=your-server-token
@@ -116,6 +148,7 @@ own config. Never copy them into this repository.
 [Updating the site]: https://github.com/jaygtel/ffxivshop/wiki/Updating-the-site
 [Visitor orders]: https://github.com/jaygtel/ffxivshop/wiki/Visitor-orders
 [trying orders by email]: https://github.com/jaygtel/ffxivshop/wiki/Developing-in-the-dev-container#trying-orders-by-email
+[messages from the contact page]: https://github.com/jaygtel/ffxivshop/wiki/Visitor-orders#messages-from-the-contact-page
 
 [.env.example]: https://github.com/jaygtel/ffxivshop/blob/main/.env.example
 [.gitignore]: https://github.com/jaygtel/ffxivshop/blob/main/.gitignore
