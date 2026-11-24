@@ -24,9 +24,10 @@ To run the checks:
 cargo test --workspace
 ```
 
-To try **Send by email**, run the orders service in a second terminal while
-`trunk serve` is running. It saves each order in `target/emails` instead of
-sending it (see [Trying orders by email][trying orders by email]):
+To try **Send by email** or the contact page, run the orders service in a
+second terminal while `trunk serve` is running. It saves each order and
+message in `target/emails` instead of sending it (see
+[Trying orders by email][trying orders by email]):
 
 ```sh
 cargo run -p shop-orders -- --prices dist/prices.json --save-to target/emails --assets http://localhost:8080
