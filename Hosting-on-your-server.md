@@ -14,7 +14,8 @@ it only needs Docker. There are three containers:
 - **the prices service** (`aether-allure-prices`): works out the prices from
   the market board every week (see [The prices service][the prices service]);
 - **the orders service** (`aether-allure-orders`): emails the orders sent with
-  **Send by email** (see [The orders service][the orders service]).
+  **Send by email**, and the messages sent from the contact page (see
+  [The orders service][the orders service]).
 
 Only the site joins Traefik's network. The other two stay on the project's own
 network, which Compose makes, so nothing outside can reach them.
@@ -35,10 +36,11 @@ network, which Compose makes, so nothing outside can reach them.
   domain, create one for this domain in Cloudflare (SSL/TLS → Origin Server)
   and add it to the `tls.certificates` list in your Traefik config, next to the
   existing one. Traefik picks the right certificate for each domain itself.
-- For orders by email, a [Postmark][Postmark] account with:
+- For orders by email and the contact page, a [Postmark][Postmark] account
+  with:
   - a server, and its server token (see [Settings and secrets][secrets]);
-  - your domain, or a sender signature for the address orders come from,
-    confirmed in Postmark;
+  - your domain, or sender signatures for the addresses orders and messages
+    come from, confirmed in Postmark;
   - the server able to connect out to Postmark on port 587, or on 2525 if your
     host blocks 587 (set `POSTMARK_SMTP_PORT=2525` in `.env`).
 
@@ -49,7 +51,7 @@ On the server:
 ```sh
 git clone https://github.com/jaygtel/ffxivshop.git aether-and-allure
 cd aether-and-allure
-cp .env.example .env               # then fill in your details and the order email settings
+cp .env.example .env               # then fill in your details and the email settings
 docker compose up -d --build
 ```
 
@@ -76,7 +78,7 @@ otherwise restart Traefik. To check:
 docker compose ps                  # the site's STATUS should end in (healthy)
 curl -I https://aetherandallure.com
 docker compose logs prices         # the prices it worked out
-docker compose logs orders         # should say it's taking orders
+docker compose logs orders         # should say it's taking orders and messages
 ```
 
 If Traefik answers with "Bad Gateway", check that the site can be reached by
@@ -110,16 +112,17 @@ entry point has a different name, change `websecure` in the file.
   capabilities
 - Listens on port 8080 inside the container only. No ports are published on
   the server: it's reachable just from the `traefik_proxy` network
-- Serves the site at each page's address (`/` and `/shop`), and "not found"
-  for any address that isn't a page or one of the site's files
+- Serves the site at each page's address (`/`, `/shop` and `/contact`), and
+  "not found" for any address that isn't a page or one of the site's files
 - Browsers keep the build files with hashed names (`.wasm`, `.js`, `.css`) for
   a year and check everything else, including the page itself, on every visit,
   so changes show up straight away
 - Serves `/prices.json` from the prices service's volume. Until that file
   exists, the site uses the prices in `shop.toml`
-- Passes `/api/order` on to the orders service. If that's down, an order gets
-  an error, and the order panel says it could not be sent
-- Lets other sites load the fonts, so the order emails can use them
+- Passes `/api/order` and `/api/contact` on to the orders service. If that's
+  down, an order or a message gets an error, and the page says it could not
+  be sent
+- Lets other sites load the fonts, so the emails can use them
 - Has a health check, and its logs are capped at 30 MB
 
 ## The prices service
@@ -143,30 +146,38 @@ nothing set up.
 through Postmark: to your `ORDER_EMAIL_TO`, with a copy to the buyer, from your
 `ORDER_EMAIL_FROM`. Then it tells the page the order's number.
 
+It takes the contact page's messages the same way (see
+[Messages from the contact page][messages from the contact page]), and emails
+each one to your `CONTACT_EMAIL_TO`, from your `CONTACT_EMAIL_FROM`, with
+replies going to the visitor.
+
 - Its settings come from `.env` (see [Settings and secrets][orders by email]).
-  Until they're set, the order panel says sending by email isn't ready
+  Until they're set, the order panel says sending by email isn't ready, and
+  the contact page says the same of messages. Orders and messages are each
+  ready once their own addresses are set
 - It's the only container given the Postmark token, and only when it starts
 - Reads this week's prices from the `prices` volume, so the email has the
   prices the order panel showed
-- Counts orders in memory for its limits, so the counts start again when it
-  restarts
+- Counts orders and messages in memory for their limits, so the counts start
+  again when it restarts
 - Runs as a non-root user with a read-only filesystem, and only reaches out to
   Postmark
-- `docker compose logs orders` shows each order it sent, and any it turned
-  away
+- `docker compose logs orders` shows each order and message it sent, and any
+  it turned away
 
 Two things about Postmark:
 
 - While your Postmark account is waiting for approval, Postmark only sends to
   addresses on your own domain, so try it with one of those.
 - Each order is two emails, yours and the buyer's copy, and both count
-  towards your Postmark plan.
+  towards your Postmark plan. Each message is one email.
 
 [Settings and secrets]: https://github.com/jaygtel/ffxivshop/wiki/Settings-and-secrets
 [secrets]: https://github.com/jaygtel/ffxivshop/wiki/Settings-and-secrets#secrets
 [orders by email]: https://github.com/jaygtel/ffxivshop/wiki/Settings-and-secrets#orders-by-email
 [Updating the site]: https://github.com/jaygtel/ffxivshop/wiki/Updating-the-site
 [Visitor orders]: https://github.com/jaygtel/ffxivshop/wiki/Visitor-orders
+[messages from the contact page]: https://github.com/jaygtel/ffxivshop/wiki/Visitor-orders#messages-from-the-contact-page
 [prices from the market board]: https://github.com/jaygtel/ffxivshop/wiki/Adding-items#prices-from-the-market-board
 [the container]: https://github.com/jaygtel/ffxivshop/wiki/Hosting-on-your-server#the-container
 [the prices service]: https://github.com/jaygtel/ffxivshop/wiki/Hosting-on-your-server#the-prices-service
