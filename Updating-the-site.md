@@ -33,8 +33,8 @@ docker image prune
 `docker compose logs -f` follows all three containers' logs. nginx's shows
 visitors with Traefik's address (Traefik's access log has the real ones). The
 prices service's shows the prices it worked out, and the orders service's each
-order it sent or turned away. Add a service's name to see only its log.
-`docker compose down` stops them all.
+order and message it sent or turned away. Add a service's name to see only its
+log. `docker compose down` stops them all.
 
 ```sh
 docker compose logs -f
