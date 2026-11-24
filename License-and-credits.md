@@ -14,7 +14,7 @@ belong to others and keep their own terms.
 | Third-party fonts | Their own SIL Open Font License 1.1 |
 | Third-party game data and assets | Their respective terms |
 
-[`NOTICE.md`][NOTICE.md] in the repository lists what falls under each.
+[`docs/NOTICE.md`][docs/NOTICE.md] in the repository lists what falls under each.
 
 ## The code
 
@@ -42,7 +42,7 @@ Telford's written permission.
   [`assets/img/`][assets/img/];
 - the hero picture, [`hero.svg`][assets/img/hero.svg], and the link preview
   image, [`og-card.png`][assets/img/og-card.png], which is also the
-  [README][README.md]'s banner;
+  [README][docs/README.md]'s banner;
 - the emblem, corner pieces and divider drawn inline in
   [`src/components/hero.rs`][src/components/hero.rs], and the windows' corner
   pieces in `main.css`;
@@ -125,8 +125,8 @@ the `Dockerfile`), keep their own licences.
 [Adding items]: https://github.com/jaygtel/ffxivshop/wiki/Adding-items
 
 [LICENSE]: https://github.com/jaygtel/ffxivshop/blob/main/LICENSE
-[NOTICE.md]: https://github.com/jaygtel/ffxivshop/blob/main/NOTICE.md
-[README.md]: https://github.com/jaygtel/ffxivshop/blob/main/README.md
+[docs/NOTICE.md]: https://github.com/jaygtel/ffxivshop/blob/main/docs/NOTICE.md
+[docs/README.md]: https://github.com/jaygtel/ffxivshop/blob/main/docs/README.md
 [src/]: https://github.com/jaygtel/ffxivshop/tree/main/src
 [build.rs]: https://github.com/jaygtel/ffxivshop/blob/main/build.rs
 [assets/js/intro.js]: https://github.com/jaygtel/ffxivshop/blob/main/assets/js/intro.js
