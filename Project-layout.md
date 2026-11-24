@@ -8,7 +8,7 @@ to read more about it.
 | [`compose.yaml`][compose.yaml] | runs the site, the prices service and the orders service on your server | [Hosting on your server][] |
 | [`deploy/nginx.conf`][deploy/nginx.conf] | the web server's settings, inside the site's container | [The container][the container] |
 | [`deploy/traefik/`][deploy/traefik/] | the Traefik route for aetherandallure.com | [The Traefik config][the traefik config] |
-| [`.env.example`][.env.example] | template for `.env` (your Discord name and email, the order email settings and the Postmark token) | [Settings and secrets][] |
+| [`.env.example`][.env.example] | template for `.env` (your Discord name and email, the settings for orders and contact messages, and the Postmark token) | [Settings and secrets][] |
 | [`.gitignore`][.gitignore] | keeps `.env`, build output and a few other local files out of git | [Settings and secrets][] |
 | [`.dockerignore`][.dockerignore] | keeps `.env` and other files out of Docker builds | [Settings and secrets][] |
 | [`.devcontainer/`][.devcontainer/] | dev container settings and setup script | [Developing in the dev container][] |
@@ -27,12 +27,13 @@ to read more about it.
 | [`src/vars.rs`][src/vars.rs] | fills in `shop.toml`'s `${SHOP_…}` values from `.env` | [Settings and secrets][] |
 | [`src/order.rs`][src/order.rs] | the visitor's order, and the message they copy | [Visitor orders][] |
 | [`src/basket.rs`][src/basket.rs] | the order's sums and checks, shared with the orders service | [Visitor orders][] |
-| [`src/browser.rs`][src/browser.rs] | small wrappers around the browser features the site uses, sending the order included | |
-| [`src/pages/`][src/pages/] | the pages: the homepage and the shop | [Pages and navigation][pages and navigation] |
+| [`src/message.rs`][src/message.rs] | a message from the contact page and its checks, shared with the orders service | [Messages from the contact page][messages from the contact page] |
+| [`src/browser.rs`][src/browser.rs] | small wrappers around the browser features the site uses, sending orders and messages included | |
+| [`src/pages/`][src/pages/] | the pages: the homepage, the shop and the contact page | [Pages and navigation][pages and navigation] |
 | [`src/components/`][src/components/] | the parts of the pages, the navigation bar included | [Site design][] |
-| [`assets/`][assets/] | stylesheet, fonts, images (the order email's too) and the intro, by type | [Assets][] |
+| [`assets/`][assets/] | stylesheet, fonts, images (the emails' too) and the intro, by type | [Assets][] |
 | [`tools/`][tools/] | shop-tools: looks items up, and works out prices from the market board | [Adding items][] |
-| [`orders/`][orders/] | the orders service, which emails the orders sent with **Send by email** | [The orders service][the orders service] |
+| [`orders/`][orders/] | the orders service, which emails the orders sent with **Send by email** and the contact page's messages | [The orders service][the orders service] |
 | [`LICENSE`][LICENSE] | the BSD 3-Clause License, which covers the code | [License and credits][] |
 | [`docs/`][docs/] | the [README][docs/README.md], and [`NOTICE.md`][docs/NOTICE.md], which lists what falls under each licence: the code, the artwork and branding, the fonts and the game material | [License and credits][], [Documents][documents] |
 
@@ -40,6 +41,7 @@ to read more about it.
 [Adding items]: https://github.com/jaygtel/ffxivshop/wiki/Adding-items
 [Settings and secrets]: https://github.com/jaygtel/ffxivshop/wiki/Settings-and-secrets
 [Visitor orders]: https://github.com/jaygtel/ffxivshop/wiki/Visitor-orders
+[messages from the contact page]: https://github.com/jaygtel/ffxivshop/wiki/Visitor-orders#messages-from-the-contact-page
 [Developing in the dev container]: https://github.com/jaygtel/ffxivshop/wiki/Developing-in-the-dev-container
 [day to day]: https://github.com/jaygtel/ffxivshop/wiki/Developing-in-the-dev-container#day-to-day
 [whats in the container]: https://github.com/jaygtel/ffxivshop/wiki/Developing-in-the-dev-container#whats-in-the-container
@@ -83,6 +85,7 @@ to read more about it.
 [src/vars.rs]: https://github.com/jaygtel/ffxivshop/blob/main/src/vars.rs
 [src/order.rs]: https://github.com/jaygtel/ffxivshop/blob/main/src/order.rs
 [src/basket.rs]: https://github.com/jaygtel/ffxivshop/blob/main/src/basket.rs
+[src/message.rs]: https://github.com/jaygtel/ffxivshop/blob/main/src/message.rs
 [src/browser.rs]: https://github.com/jaygtel/ffxivshop/blob/main/src/browser.rs
 [src/pages/]: https://github.com/jaygtel/ffxivshop/tree/main/src/pages
 [src/components/]: https://github.com/jaygtel/ffxivshop/tree/main/src/components
