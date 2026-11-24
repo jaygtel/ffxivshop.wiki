@@ -46,9 +46,9 @@ Telford's written permission.
 - the emblem, corner pieces and divider drawn inline in
   [`src/components/hero.rs`][src/components/hero.rs], and the windows' corner
   pieces in `main.css`;
-- the order email's pictures in [`assets/img/email/`][assets/img/email/]: the
-  emblem, the divider, the diamond and the frame's corner pieces, drawn from
-  the pieces above;
+- the emails' pictures in [`assets/img/email/`][assets/img/email/], used in
+  the order receipt and the contact page's messages: the emblem, the divider,
+  the diamond and the frame's corner pieces, drawn from the pieces above;
 - the Aether & Allure name, and the brand and visual identity made from it and
   the pieces above.
 
