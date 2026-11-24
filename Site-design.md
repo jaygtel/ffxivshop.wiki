@@ -70,10 +70,14 @@ coming-soon page (none of it moves with reduced motion).
 
 ## Pages and navigation
 
-The site has two pages: the homepage, aetherandallure.com, which is the hero,
-and the shop, aetherandallure.com/shop, with everything else. The homepage has
-no navigation bar, so nothing distracts from the hero, and Order Now leads to
-the shop.
+The site has three pages: the homepage, aetherandallure.com, which is the
+hero; the shop, aetherandallure.com/shop, with the wares, the order, Request a
+craft and Collection; and the contact page, aetherandallure.com/contact, with a
+form for sending you a message (see
+[Messages from the contact page][messages from the contact page]). The
+homepage has no navigation bar, so nothing distracts from the hero, and Order
+Now leads to the shop. The footer's Contact link, on every page, is the
+homepage's way to the contact page.
 
 Every other page has the navigation bar at the very top, scrolling away with
 the page: dark glass with a very slight shadow, and a gold line along its foot
@@ -90,17 +94,21 @@ its frame takes the place of the bar's gold line. Tapping the emblem again,
 choosing a page or pressing Escape closes it, and the page behind it doesn't
 scroll while it's open.
 
-Moving between pages doesn't reload the site, so the order, the search and the
-sort stay as they were, and Back and Forward work as usual. The pages are in
-[`src/pages/`][src/pages/], and the bar and the menu in
-[`src/components/site_nav.rs`][src/components/site_nav.rs].
+The contact page is one window, "Send me a message", in a narrower column
+than the shop's, with the footer under it. The name and email sit side by
+side where the form is wide enough, and one above the other on phones.
+
+Moving between pages doesn't reload the site, so the order, the search, the
+sort and a message being written stay as they were, and Back and Forward work
+as usual. The pages are in [`src/pages/`][src/pages/], and the bar and the
+menu in [`src/components/site_nav.rs`][src/components/site_nav.rs].
 
 ### Adding a page
 
 1. Add the page's file to `src/pages/`. In `src/pages/mod.rs`, add a `mod`
    and a `pub use` line for it, and add its name and address to `PAGES`,
    which puts it in the navigation. `PAGES` has its length in its type
-   (`[(&str, &str); 2]`), so raise that number by one.
+   (`[(&str, &str); 3]`), so raise that number by one.
 2. Add its route to `src/app.rs`, beside the others:
 
    ```rust
@@ -161,6 +169,7 @@ Where all these files live, and where the build puts them, is on [Assets][].
 [src/components/back_to_top.rs]: https://github.com/jaygtel/ffxivshop/blob/main/src/components/back_to_top.rs
 [src/components/site_nav.rs]: https://github.com/jaygtel/ffxivshop/blob/main/src/components/site_nav.rs
 [src/pages/]: https://github.com/jaygtel/ffxivshop/tree/main/src/pages
+[messages from the contact page]: https://github.com/jaygtel/ffxivshop/wiki/Visitor-orders#messages-from-the-contact-page
 [deploy/nginx.conf]: https://github.com/jaygtel/ffxivshop/blob/main/deploy/nginx.conf
 [assets/css/main.css]: https://github.com/jaygtel/ffxivshop/blob/main/assets/css/main.css
 [assets/img/logo.svg]: https://github.com/jaygtel/ffxivshop/blob/main/assets/img/logo.svg
