@@ -34,7 +34,7 @@ to read more about it.
 | [`tools/`][tools/] | shop-tools: looks items up, and works out prices from the market board | [Adding items][] |
 | [`orders/`][orders/] | the orders service, which emails the orders sent with **Send by email** | [The orders service][the orders service] |
 | [`LICENSE`][LICENSE] | the BSD 3-Clause License, which covers the code | [License and credits][] |
-| [`NOTICE.md`][NOTICE.md] | what falls under each licence: the code, the artwork and branding, the fonts and the game material | [License and credits][] |
+| [`docs/`][docs/] | the [README][docs/README.md], and [`NOTICE.md`][docs/NOTICE.md], which lists what falls under each licence: the code, the artwork and branding, the fonts and the game material | [License and credits][], [Documents][documents] |
 
 [Editing the shop]: https://github.com/jaygtel/ffxivshop/wiki/Editing-the-shop
 [Adding items]: https://github.com/jaygtel/ffxivshop/wiki/Adding-items
@@ -54,6 +54,7 @@ to read more about it.
 [Site design]: https://github.com/jaygtel/ffxivshop/wiki/Site-design
 [Assets]: https://github.com/jaygtel/ffxivshop/wiki/Assets
 [License and credits]: https://github.com/jaygtel/ffxivshop/wiki/License-and-credits
+[documents]: https://github.com/jaygtel/ffxivshop/wiki/Making-changes#documents
 
 [repository]: https://github.com/jaygtel/ffxivshop
 [shop.toml]: https://github.com/jaygtel/ffxivshop/blob/main/shop.toml
@@ -90,4 +91,6 @@ to read more about it.
 [tools/]: https://github.com/jaygtel/ffxivshop/tree/main/tools
 [orders/]: https://github.com/jaygtel/ffxivshop/tree/main/orders
 [LICENSE]: https://github.com/jaygtel/ffxivshop/blob/main/LICENSE
-[NOTICE.md]: https://github.com/jaygtel/ffxivshop/blob/main/NOTICE.md
+[docs/]: https://github.com/jaygtel/ffxivshop/tree/main/docs
+[docs/README.md]: https://github.com/jaygtel/ffxivshop/blob/main/docs/README.md
+[docs/NOTICE.md]: https://github.com/jaygtel/ffxivshop/blob/main/docs/NOTICE.md
