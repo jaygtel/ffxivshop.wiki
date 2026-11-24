@@ -6,7 +6,7 @@ commented:
 | `[site]` | The site address and the copyright notice in the footer |
 | `[shop]` | Name, owner, open/busy/closed status, crafter levels, ordering steps |
 | `[location]` | The house where buyers collect orders: world, district, ward and plot |
-| `[contact]` | `/tell`, friend request, message book, Discord, email, other links (your Discord name and email come from `.env`), and whether the order panel offers **Send by email** |
+| `[contact]` | `/tell`, friend request, message book, Discord, email, other links (your Discord name and email come from `.env`), the reply-time note (shown on the contact page too), and whether the order panel offers **Send by email** |
 | `[[category]]` | The tabs above the item list |
 | `[prices]` | How far under the market board's cheapest listing the prices go |
 | `[[item]]` | One per listing: name, category, price in gil, ready time, HQ, notes, and limits on its market prices |
