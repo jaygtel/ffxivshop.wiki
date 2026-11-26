@@ -16,13 +16,19 @@ each of these that has something newer, assigned to you and labelled
 | actions | the actions in `.github/workflows` |
 
 Crates and actions are only offered once they've been out for a week, which
-keeps out most hijacked releases. The [Build check][] builds each pull
-request. If it passes, look over the changes and merge it as usual (see
-[Making changes][]). Merging one leaves the others out of date with `main`:
-comment `@dependabot rebase` on each, and Dependabot brings it up to date and
-the Build check runs again. If a check fails, its **Details** link shows
-where: fix `main` and comment `@dependabot recreate` on the pull request, or
-close it, and Dependabot tries again the next Monday.
+keeps out most hijacked releases, and the nginx and Debian images three days
+after they're pushed. The Rust image and `rust-toolchain.toml` don't wait, so
+they always match. nginx stays on its stable branch, the even versions such as
+1.30 and 1.32: Dependabot skips the odd ones, which are nginx's mainline
+branch.
+
+The [Build check][] builds each pull request. If it passes, look over the
+changes and merge it as usual (see [Making changes][]). Merging one leaves the
+others out of date with `main`: comment `@dependabot rebase` on each, and
+Dependabot brings it up to date and the Build check runs again. If a check
+fails, its **Details** link shows where: fix `main` and comment
+`@dependabot recreate` on the pull request, or close it, and Dependabot tries
+again the next Monday.
 
 ## Security alerts
 
