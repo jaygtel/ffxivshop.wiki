@@ -59,27 +59,26 @@ The `${SHOP_…}` values are filled in when the site is built, by
 ## Orders by email
 
 These tell the orders service where to send the orders made with **Send by
-email** (see [Visitor orders][]). They aren't secret either, as buyers see
-them on their copy:
+email** (see [Visitor orders][]). They aren't secret either:
 
 ```dotenv
 ORDER_EMAIL_FROM=shop@example.com
 ORDER_EMAIL_TO=orders@example.com
 ```
 
-- `ORDER_EMAIL_FROM` is the address orders come from, and where replies go.
-  It must be on a domain, or have a sender signature, that you've confirmed
-  in Postmark.
-- `ORDER_EMAIL_TO` is where your copy of each order goes. It can be the same
-  address.
+- `ORDER_EMAIL_FROM` is the address orders come from. It must be on a domain,
+  or have a sender signature, that you've confirmed in Postmark.
+- `ORDER_EMAIL_TO` is where each order goes. It can be the same address.
+
+Replying to an order answers the buyer: its Reply-To is the address they gave.
+They get no copy of their own (see [Visitor orders][]).
 
 These are optional:
 
 | Setting | What it's for | Left out |
 | --- | --- | --- |
-| `ORDER_EMAIL_REPLY_TO` | Where replies to an order go | `ORDER_EMAIL_FROM` |
 | `POSTMARK_SMTP_PORT` | The port for Postmark: `2525` if your server's host blocks `587` | `587` |
-| `ORDERS_PER_HOUR` | The most orders an hour from one visitor, or to one email address | `3` |
+| `ORDERS_PER_HOUR` | The most orders an hour from one visitor, or with one email address | `3` |
 | `ORDERS_PER_DAY` | The most orders a day for the whole shop | `20` |
 
 Until these and `POSTMARK_SERVER_TOKEN` (below) are set, the order panel says
