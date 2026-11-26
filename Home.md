@@ -25,6 +25,7 @@ server. Every page is also listed in the sidebar.
 | [Running it without the container][] | Installing Rust and Trunk on your own computer instead |
 | [Making changes][] | Branches, pull requests and merging into `main` |
 | [Build check][] | The check GitHub runs on every pull request into `main` |
+| [Keeping up to date][] | Dependabot's pull requests, security alerts and the weekly versions check |
 | [Your own main branch][] | The git hook that guards `main` on your computer |
 
 ## The server
@@ -32,7 +33,8 @@ server. Every page is also listed in the sidebar.
 | Page | What it covers |
 | --- | --- |
 | [Hosting on your server][] | What the server needs, the first deploy, Traefik, and the site, prices and orders containers |
-| [Updating the site][] | Putting merged changes live, and keeping the server up to date |
+| [Releases][] | Version numbers, making a release, and what keeps it safe |
+| [Updating the site][] | Putting a new release live, going back to an earlier one, and the logs |
 
 ## Reference
 
@@ -52,8 +54,10 @@ server. Every page is also listed in the sidebar.
 [Running it without the container]: https://github.com/jaygtel/ffxivshop/wiki/Running-it-without-the-container
 [Making changes]: https://github.com/jaygtel/ffxivshop/wiki/Making-changes
 [Build check]: https://github.com/jaygtel/ffxivshop/wiki/Build-check
+[Keeping up to date]: https://github.com/jaygtel/ffxivshop/wiki/Keeping-up-to-date
 [Your own main branch]: https://github.com/jaygtel/ffxivshop/wiki/Your-own-main-branch
 [Hosting on your server]: https://github.com/jaygtel/ffxivshop/wiki/Hosting-on-your-server
+[Releases]: https://github.com/jaygtel/ffxivshop/wiki/Releases
 [Updating the site]: https://github.com/jaygtel/ffxivshop/wiki/Updating-the-site
 [Site design]: https://github.com/jaygtel/ffxivshop/wiki/Site-design
 [Assets]: https://github.com/jaygtel/ffxivshop/wiki/Assets
