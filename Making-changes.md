@@ -73,7 +73,8 @@ site builds (the [Build check][]).
 
    `git branch -a` should list only `main`, and GitHub's copy of it.
 
-To put the merged change live on the server, see [Updating the site][].
+Merged changes reach the server with the next release: see [Releases][] and
+[Updating the site][].
 
 ## A branch inside a branch
 
@@ -124,6 +125,7 @@ repository.
 - [Project layout][]: what each file and folder in the repository is for
 
 [Build check]: https://github.com/jaygtel/ffxivshop/wiki/Build-check
+[Releases]: https://github.com/jaygtel/ffxivshop/wiki/Releases
 [Updating the site]: https://github.com/jaygtel/ffxivshop/wiki/Updating-the-site
 [Your own main branch]: https://github.com/jaygtel/ffxivshop/wiki/Your-own-main-branch
 [Project layout]: https://github.com/jaygtel/ffxivshop/wiki/Project-layout
