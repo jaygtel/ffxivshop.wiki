@@ -6,8 +6,9 @@ browser ─HTTPS─▶ Cloudflare ─HTTPS─▶ Traefik (websecure) ─HTTP─�
 
 Traefik handles HTTPS with your Cloudflare Origin certificate, as it does for
 your other sites. Nothing in this project requests, renews or stores
-certificates. The server builds the images straight from this repository, so
-it only needs Docker. There are three containers:
+certificates. The server builds the images from a published release (see
+[Releases][]), never from a copy of the repository, so it only needs Docker
+and curl. There are three containers:
 
 - **the site** (`aether-allure-site`): nginx serving the built site (see
   [The container][the container]);
@@ -22,7 +23,7 @@ network, which Compose makes, so nothing outside can reach them.
 
 ## What you need
 
-- Docker Engine with the Compose plugin on the server
+- Docker Engine with the Compose plugin, and curl, on the server
 - Traefik with a file provider (dynamic YAML files), your Origin certificate on
   the `websecure` entry point, and the `traefik_proxy` Docker network
 - In Cloudflare, for aetherandallure.com:
@@ -46,21 +47,36 @@ network, which Compose makes, so nothing outside can reach them.
 
 ## First deploy
 
-On the server:
+The server keeps no copy of the repository: everything it runs is built from
+a published release (see [Releases][]). Make a folder for the shop, download
+`deploy.sh` from the release you're deploying, here `v1.0.0` (the
+[Releases page][releases page] lists them), and check it against the
+release's checksums:
 
 ```sh
-git clone https://github.com/jaygtel/ffxivshop.git aether-and-allure
-cd aether-and-allure
-cp .env.example .env               # then fill in your details and the email settings
-docker compose up -d --build
+mkdir -p /srv/aether-allure
+cd /srv/aether-allure
+base=https://github.com/jaygtel/ffxivshop/releases/download/v1.0.0
+curl -fsSL -O "$base/deploy.sh" -O "$base/SHA256SUMS"
+sha256sum --check --ignore-missing SHA256SUMS && rm SHA256SUMS
+chmod +x deploy.sh
+./deploy.sh v1.0.0
+```
+
+The first run downloads and checks the release, unpacks it into
+`releases/v1.0.0`, and makes `.env` from its `.env.example`. Fill in your
+details and the email settings (see [Settings and secrets][]), then run it
+again:
+
+```sh
+./deploy.sh v1.0.0
 ```
 
 The first build compiles the site, shop-tools and the orders service, and
 takes several minutes. If SHOP_DISCORD or SHOP_EMAIL isn't set in `.env`, a
 live shop (`demo = false`) stops the build and says which, while a sample shop
 (`demo = true`) builds with the examples from [`shop.toml`][shop.toml] and a
-warning. Either way, fill them in in `.env` and run the `up` command again.
-What goes in `.env` is on [Settings and secrets][].
+warning. Either way, fill them in in `.env` and run `./deploy.sh` again.
 
 The site's container joins your existing `traefik_proxy` network and publishes
 no ports on the server; Traefik reaches it by name through Docker's DNS (this
@@ -68,17 +84,17 @@ is set up in [`compose.yaml`][compose.yaml]). Then give Traefik the route by
 copying the dynamic config into the folder its file provider reads:
 
 ```sh
-cp deploy/traefik/aether-allure.yml /path/to/traefik/dynamic/
+cp current/deploy/traefik/aether-allure.yml /path/to/traefik/dynamic/
 ```
 
 Traefik loads it straight away if the file provider has `watch: true`;
 otherwise restart Traefik. To check:
 
 ```sh
-docker compose ps                  # the site's STATUS should end in (healthy)
+docker compose --project-directory current ps            # the site's STATUS should end in (healthy)
 curl -I https://aetherandallure.com
-docker compose logs prices         # the prices it worked out
-docker compose logs orders         # should say it's taking orders and messages
+docker compose --project-directory current logs prices   # the prices it worked out
+docker compose --project-directory current logs orders   # should say it's taking orders and messages
 ```
 
 If Traefik answers with "Bad Gateway", check that the site can be reached by
@@ -105,8 +121,8 @@ entry point has a different name, change `websecure` in the file.
 
 ## The container
 
-- nginx (`nginx/nginx-unprivileged`, Alpine, at the `NGINX_VERSION` set in
-  the [`Dockerfile`][Dockerfile]), set up by
+- nginx (`nginx/nginx-unprivileged`, Alpine, at the version on the `site`
+  stage's `FROM` line in the [`Dockerfile`][Dockerfile]), set up by
   [`deploy/nginx.conf`][deploy/nginx.conf]
 - Runs as a non-root user, with a read-only filesystem and no Linux
   capabilities
@@ -137,7 +153,7 @@ nothing set up.
   fails, it tries again an hour later, and the site keeps the last prices
 - Runs as a non-root user with a read-only filesystem, and only reaches out to
   Universalis and GitHub (for Teamcraft's recipes)
-- `docker compose logs prices` shows what it did
+- `docker compose --project-directory current logs prices` shows what it did
 
 ## The orders service
 
@@ -162,8 +178,8 @@ replies going to the visitor.
   again when it restarts
 - Runs as a non-root user with a read-only filesystem, and only reaches out to
   Postmark
-- `docker compose logs orders` shows each order and message it sent, and any
-  it turned away
+- `docker compose --project-directory current logs orders` shows each order
+  and message it sent, and any it turned away
 
 Two things about Postmark:
 
@@ -172,6 +188,7 @@ Two things about Postmark:
 - Each order is two emails, yours and the buyer's copy, and both count
   towards your Postmark plan. Each message is one email.
 
+[Releases]: https://github.com/jaygtel/ffxivshop/wiki/Releases
 [Settings and secrets]: https://github.com/jaygtel/ffxivshop/wiki/Settings-and-secrets
 [secrets]: https://github.com/jaygtel/ffxivshop/wiki/Settings-and-secrets#secrets
 [orders by email]: https://github.com/jaygtel/ffxivshop/wiki/Settings-and-secrets#orders-by-email
@@ -190,3 +207,4 @@ Two things about Postmark:
 [deploy/nginx.conf]: https://github.com/jaygtel/ffxivshop/blob/main/deploy/nginx.conf
 
 [Postmark]: https://postmarkapp.com
+[releases page]: https://github.com/jaygtel/ffxivshop/releases
