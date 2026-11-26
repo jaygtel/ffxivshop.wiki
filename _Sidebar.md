@@ -14,11 +14,13 @@
 - [Running it without the container][]
 - [Making changes][]
 - [Build check][]
+- [Keeping up to date][]
 - [Your own main branch][]
 
 **The server**
 
 - [Hosting on your server][]
+- [Releases][]
 - [Updating the site][]
 
 **Reference**
@@ -43,8 +45,10 @@
 [Running it without the container]: https://github.com/jaygtel/ffxivshop/wiki/Running-it-without-the-container
 [Making changes]: https://github.com/jaygtel/ffxivshop/wiki/Making-changes
 [Build check]: https://github.com/jaygtel/ffxivshop/wiki/Build-check
+[Keeping up to date]: https://github.com/jaygtel/ffxivshop/wiki/Keeping-up-to-date
 [Your own main branch]: https://github.com/jaygtel/ffxivshop/wiki/Your-own-main-branch
 [Hosting on your server]: https://github.com/jaygtel/ffxivshop/wiki/Hosting-on-your-server
+[Releases]: https://github.com/jaygtel/ffxivshop/wiki/Releases
 [Updating the site]: https://github.com/jaygtel/ffxivshop/wiki/Updating-the-site
 [Site design]: https://github.com/jaygtel/ffxivshop/wiki/Site-design
 [Assets]: https://github.com/jaygtel/ffxivshop/wiki/Assets
