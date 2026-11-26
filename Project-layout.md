@@ -4,8 +4,9 @@ to read more about it.
 | Path | What it's for | More |
 | --- | --- | --- |
 | [`shop.toml`][shop.toml] | the shop's details: edit this | [Editing the shop][] |
-| [`Dockerfile`][Dockerfile] | the dev container and the server's three images (eight stages) | [Developing in the dev container][], [Hosting on your server][] |
-| [`compose.yaml`][compose.yaml] | runs the site, the prices service and the orders service on your server | [Hosting on your server][] |
+| [`Dockerfile`][Dockerfile] | the dev container and the server's three images (nine stages), from base images pinned by digest | [Developing in the dev container][], [Hosting on your server][] |
+| [`compose.yaml`][compose.yaml] | runs the site, the prices service and the orders service on your server, with each release's images tagged with its version | [Hosting on your server][] |
+| [`deploy/deploy.sh`][deploy/deploy.sh] | builds and starts a published release on your server, and nothing else | [Updating the site][] |
 | [`deploy/nginx.conf`][deploy/nginx.conf] | the web server's settings, inside the site's container | [The container][the container] |
 | [`deploy/traefik/`][deploy/traefik/] | the Traefik route for aetherandallure.com | [The Traefik config][the traefik config] |
 | [`.env.example`][.env.example] | template for `.env` (your Discord name and email, the settings for orders and contact messages, and the Postmark token) | [Settings and secrets][] |
@@ -13,11 +14,14 @@ to read more about it.
 | [`.dockerignore`][.dockerignore] | keeps `.env` and other files out of Docker builds | [Settings and secrets][] |
 | [`.devcontainer/`][.devcontainer/] | dev container settings and setup script | [Developing in the dev container][] |
 | [`.zed/`][.zed/] | Zed project settings and tasks | [Day to day][day to day] |
-| [`.github/workflows/`][.github/workflows/] | the build check GitHub runs on pull requests into `main` | [Build check][] |
+| [`.github/workflows/`][.github/workflows/] | the build check GitHub runs on pull requests into `main`, the Release workflow, and the weekly versions check | [Build check][], [Releases][], [Keeping up to date][] |
+| [`.github/scripts/`][.github/scripts/] | the versions check, and the Release workflow's check of the version | [Keeping up to date][], [Releases][] |
+| [`.github/dependabot.yml`][.github/dependabot.yml] | Dependabot's weekly updates to the crates, Rust, base images and actions | [Keeping up to date][] |
+| [`.github/release.yml`][.github/release.yml] | how a release's notes are sorted | [Releases][] |
 | [`.githooks/`][.githooks/] | the git hook that guards your own `main` branch | [Your own main branch][] |
 | [`rust-toolchain.toml`][rust-toolchain.toml] | the Rust version and components | [What's in the container][whats in the container] |
 | [`rustfmt.toml`][rustfmt.toml] | how rustfmt formats the code | [Day to day][day to day] |
-| [`Cargo.toml`][Cargo.toml], [`Cargo.lock`][Cargo.lock] | the Rust packages (the site, shop-tools and the orders service) and the exact crate versions | |
+| [`Cargo.toml`][Cargo.toml], [`Cargo.lock`][Cargo.lock] | the Rust packages (the site, shop-tools and the orders service), the version of each release, and the exact crate versions | [Releases][] |
 | [`index.html`][index.html], [`Trunk.toml`][Trunk.toml] | page shell, and Trunk's build and `trunk serve` settings | [Assets][], [Trying orders by email][trying orders by email] |
 | [`build.rs`][build.rs] | fills in and checks `shop.toml` at build time | [Editing the shop][] |
 | [`src/main.rs`][src/main.rs] | starts the site | |
@@ -46,6 +50,9 @@ to read more about it.
 [day to day]: https://github.com/jaygtel/ffxivshop/wiki/Developing-in-the-dev-container#day-to-day
 [whats in the container]: https://github.com/jaygtel/ffxivshop/wiki/Developing-in-the-dev-container#whats-in-the-container
 [Build check]: https://github.com/jaygtel/ffxivshop/wiki/Build-check
+[Releases]: https://github.com/jaygtel/ffxivshop/wiki/Releases
+[Keeping up to date]: https://github.com/jaygtel/ffxivshop/wiki/Keeping-up-to-date
+[Updating the site]: https://github.com/jaygtel/ffxivshop/wiki/Updating-the-site
 [Your own main branch]: https://github.com/jaygtel/ffxivshop/wiki/Your-own-main-branch
 [Hosting on your server]: https://github.com/jaygtel/ffxivshop/wiki/Hosting-on-your-server
 [the traefik config]: https://github.com/jaygtel/ffxivshop/wiki/Hosting-on-your-server#the-traefik-config
@@ -64,12 +71,16 @@ to read more about it.
 [compose.yaml]: https://github.com/jaygtel/ffxivshop/blob/main/compose.yaml
 [deploy/nginx.conf]: https://github.com/jaygtel/ffxivshop/blob/main/deploy/nginx.conf
 [deploy/traefik/]: https://github.com/jaygtel/ffxivshop/tree/main/deploy/traefik
+[deploy/deploy.sh]: https://github.com/jaygtel/ffxivshop/blob/main/deploy/deploy.sh
 [.env.example]: https://github.com/jaygtel/ffxivshop/blob/main/.env.example
 [.gitignore]: https://github.com/jaygtel/ffxivshop/blob/main/.gitignore
 [.dockerignore]: https://github.com/jaygtel/ffxivshop/blob/main/.dockerignore
 [.devcontainer/]: https://github.com/jaygtel/ffxivshop/tree/main/.devcontainer
 [.zed/]: https://github.com/jaygtel/ffxivshop/tree/main/.zed
 [.github/workflows/]: https://github.com/jaygtel/ffxivshop/tree/main/.github/workflows
+[.github/scripts/]: https://github.com/jaygtel/ffxivshop/tree/main/.github/scripts
+[.github/dependabot.yml]: https://github.com/jaygtel/ffxivshop/blob/main/.github/dependabot.yml
+[.github/release.yml]: https://github.com/jaygtel/ffxivshop/blob/main/.github/release.yml
 [.githooks/]: https://github.com/jaygtel/ffxivshop/tree/main/.githooks
 [rust-toolchain.toml]: https://github.com/jaygtel/ffxivshop/blob/main/rust-toolchain.toml
 [rustfmt.toml]: https://github.com/jaygtel/ffxivshop/blob/main/rustfmt.toml
