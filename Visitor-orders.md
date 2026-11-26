@@ -8,12 +8,11 @@ send it.
 The order panel offers two ways to send it:
 
 - **Send by email** sends the order to the orders service on your server,
-  which emails it to you with a copy to the buyer (see
-  [The orders service][the orders service]). It needs their character's name,
-  world and email. The panel then shows "Order sent" and the order number,
-  such as `AA-2611-7K3Q`, for 10 seconds, and goes back to an empty order. The
-  items, the note and the tick go; the name, world and email stay for next
-  time.
+  which emails it to you (see [The orders service][the orders service]). It
+  needs their character's name, world and email. The panel then shows "Order
+  sent", the order number, such as `AA-2611-7K3Q`, and that you'll reply to
+  their email, for 10 seconds, and goes back to an empty order. The items,
+  the note and the tick go; the name, world and email stay for next time.
 - **Copy for Discord** copies the order as a message, for the buyer to paste
   into a Discord message to you. Nothing is sent from the site. Without a
   Discord name in `.env`, the button says **Copy as a message** instead.
@@ -31,8 +30,11 @@ and world, the buyer's email and note, and whether they'll bring the
 materials. Its subject is like `Order AA-2611-7K3Q from Mira Ashwood
 (Cerberus)`.
 
-The buyer gets the same email as their copy. To answer them, reply to all, or
-write to the email address in the order.
+The buyer gets no copy: nobody has confirmed the address they gave, so the
+site sends nothing to it. To answer them, reply to the email. Its Reply-To is
+their address, and your reply carries the receipt, so that's their copy. A
+buyer who wants a copy straight away can use **Copy for Discord** before they
+send the order.
 
 The orders service works the prices out again itself, from `shop.toml` and
 this week's market prices, so the email always has the shop's own prices,
@@ -42,7 +44,7 @@ whatever the page sent.
 
 - A box that people can't see catches most bots: an order with it filled in
   is turned away.
-- At most 3 orders an hour come from one visitor or go to one email address,
+- At most 3 orders an hour come from one visitor or with one email address,
   and the shop takes at most 20 a day. Both can be changed (see
   [Settings and secrets][orders by email]).
 - The note can be up to 200 characters, with no links in it.
