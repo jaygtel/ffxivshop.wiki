@@ -159,8 +159,8 @@ nothing set up.
 
 `aether-allure-orders` takes the orders sent with **Send by email** (see
 [Visitor orders][]), which the site's nginx passes on to it. It emails each one
-through Postmark: to your `ORDER_EMAIL_TO`, with a copy to the buyer, from your
-`ORDER_EMAIL_FROM`. Then it tells the page the order's number.
+through Postmark to your `ORDER_EMAIL_TO`, from your `ORDER_EMAIL_FROM`, with
+replies going to the buyer. Then it tells the page the order's number.
 
 It takes the contact page's messages the same way (see
 [Messages from the contact page][messages from the contact page]), and emails
