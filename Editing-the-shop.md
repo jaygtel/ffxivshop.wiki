@@ -23,11 +23,17 @@ Ready times are written like `"now"`, `"45m"`, `"6h"`, `"2d"`, `"1d 12h"` or
 On your server, the prices the site shows come from the market board and
 update every week (see
 [Prices from the market board][prices from the market board]). The prices
-written here are used wherever the market has none, so keep them filled in.
-Three settings keep an item's market prices in check:
+written here are used wherever the market has none, so keep them filled in,
+and no lower than the item's `min_price`. Three settings keep an item's market
+prices in check:
 
-- `min_price`: its price never goes below this;
-- `min_price_own_mats`: nor does its price with the buyer's own materials;
+- `min_price`: its price never goes below this. Make it what the item's
+  materials cost, plus your margin (see
+  [Prices from the market board][prices from the market board]). Every item
+  priced from the market needs one before the site goes live: with
+  `demo = false`, the build stops without it;
+- `min_price_own_mats`: nor does its price with the buyer's own materials.
+  Make it your margin on its own;
 - `auto_price = false`: it always has the prices written here.
 
 For example:
@@ -38,6 +44,8 @@ name = "Courtly Lover's Rapier"
 category = "arms"
 price = 380_000
 price_own_mats = 90_000
+min_price = 82_300
+min_price_own_mats = 13_800
 ready = "2d"
 hq = true
 
