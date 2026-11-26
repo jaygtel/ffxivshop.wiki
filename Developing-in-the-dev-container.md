@@ -93,12 +93,14 @@ Defined by the `dev` stage of the [`Dockerfile`][Dockerfile], on Debian 13
   Binaryen), so builds never download tools
 - leptosfmt, git, a C compiler, curl, nano and sudo (no password)
 
-The versions of Trunk, wasm-bindgen, Binaryen and leptosfmt are set in the
-`Dockerfile` (`TRUNK_VERSION`, `WASM_BINDGEN_VERSION`, `BINARYEN_VERSION` and
-`LEPTOSFMT_VERSION`).
+The versions of Trunk, Binaryen and leptosfmt are set in the `Dockerfile`
+(`TRUNK_VERSION`, `BINARYEN_VERSION` and `LEPTOSFMT_VERSION`), and the weekly
+versions check says when there are newer ones (see [Keeping up to date][]).
+wasm-bindgen is built from crates.io at whatever version `Cargo.lock` has.
 
-Downloads are checked against the publishers' SHA-256 checksums. Both Intel/AMD
-(x86_64) and ARM (Apple Silicon) machines are supported.
+Trunk's and Binaryen's downloads are checked against their SHA-256 checksums,
+and cargo checks every crate it downloads. Both Intel/AMD (x86_64) and ARM
+(Apple Silicon) machines are supported.
 
 Build output, downloaded crates and your git settings live in Docker volumes
 named `aether-allure-*`, so rebuilding the container is quick and keeps them.
@@ -134,13 +136,12 @@ docker kill <name>
 
 - **Port 8080 in use:** change `forwardPorts` and `TRUNK_SERVE_PORT` in
   `.devcontainer/devcontainer.json`.
-- **New Rust version:** change `channel` in `rust-toolchain.toml` and
-  `RUST_VERSION` in the Dockerfile to match.
-- **Updated wasm-bindgen:** if `cargo update` changes its version in
-  `Cargo.lock`, update `WASM_BINDGEN_VERSION` and its two checksums in the
-  Dockerfile (from the `.sha256sum` files on its
-  [GitHub release][wasm-bindgen releases]). Otherwise Trunk downloads the
-  matching version itself, which still works.
+- **New Rust version:** Dependabot's weekly rust-and-images pull request
+  changes `channel` in `rust-toolchain.toml` and the Rust image in the
+  Dockerfile together (see [Keeping up to date][]). To do it by hand, change
+  both, with the new image's digest.
+- **Updated wasm-bindgen:** nothing to do. The Dockerfile builds the
+  wasm-bindgen tool at whatever version `Cargo.lock` has.
 - **Start fresh:** with the container stopped, `docker volume rm` the
   `aether-allure-*` volumes:
 
@@ -153,6 +154,7 @@ docker kill <name>
 [Settings and secrets]: https://github.com/jaygtel/ffxivshop/wiki/Settings-and-secrets
 [Adding items]: https://github.com/jaygtel/ffxivshop/wiki/Adding-items
 [Making changes]: https://github.com/jaygtel/ffxivshop/wiki/Making-changes
+[Keeping up to date]: https://github.com/jaygtel/ffxivshop/wiki/Keeping-up-to-date
 [prices from the market board]: https://github.com/jaygtel/ffxivshop/wiki/Adding-items#prices-from-the-market-board
 [orders by email]: https://github.com/jaygtel/ffxivshop/wiki/Settings-and-secrets#orders-by-email
 [messages from the contact page]: https://github.com/jaygtel/ffxivshop/wiki/Settings-and-secrets#messages-from-the-contact-page
@@ -168,4 +170,3 @@ docker kill <name>
 [rust-toolchain.toml]: https://github.com/jaygtel/ffxivshop/blob/main/rust-toolchain.toml
 [Cargo.lock]: https://github.com/jaygtel/ffxivshop/blob/main/Cargo.lock
 
-[wasm-bindgen releases]: https://github.com/wasm-bindgen/wasm-bindgen/releases
