@@ -46,8 +46,8 @@ same way, with a name of its own that starts with `SHOP_`.
   - on your computer, the build reads `.env` directly, and `trunk serve`
     rebuilds by itself when you save it;
   - on the server, Docker Compose reads `.env` and passes the values to the
-    build (`args:` in [`compose.yaml`][compose.yaml]), so run
-    `docker compose up -d --build` after changing it (see
+    build (`args:` in [`compose.yaml`][compose.yaml]), so run `./deploy.sh`
+    after changing it, which builds the release that's running again (see
     [Updating the site][]). If that build stops, the site that's already
     running carries on as it was.
 - Keep a `.env` on your computer even if you leave the values empty. Without
@@ -85,8 +85,7 @@ These are optional:
 Until these and `POSTMARK_SERVER_TOKEN` (below) are set, the order panel says
 sending by email isn't ready. They aren't built into the site: the orders
 service reads them when it starts (`environment:` in `compose.yaml`). On the
-server, run `docker compose up -d --build` after changing them, as for any
-change to `.env`.
+server, run `./deploy.sh` after changing them, as for any change to `.env`.
 
 On your computer, the orders service only needs `ORDER_EMAIL_FROM` and
 `ORDER_EMAIL_TO`: it saves each email to a file instead of sending it (see
@@ -120,8 +119,8 @@ Messages are counted apart from orders. Until both addresses and
 `POSTMARK_SERVER_TOKEN` (below) are set, the contact page says sending
 messages isn't ready yet, while orders carry on as before. Like the order
 settings, the orders service reads these when it starts, so on the server run
-`docker compose up -d --build` after changing them. On your computer it only
-needs the two addresses, and saves each message to a file.
+`./deploy.sh` after changing them. On your computer it only needs the two
+addresses, and saves each message to a file.
 
 ## Secrets
 
