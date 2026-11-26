@@ -64,6 +64,9 @@ shop" notice:
 demo = false
 ```
 
+On the server, that goes live with the next release, `v1.0.0` (see
+[Releases][]).
+
 ## Your Discord name and email
 
 Your Discord name and email aren't written in `shop.toml`. They come from
@@ -76,5 +79,6 @@ site never shows the examples.
 [Adding items]: https://github.com/jaygtel/ffxivshop/wiki/Adding-items
 [prices from the market board]: https://github.com/jaygtel/ffxivshop/wiki/Adding-items#prices-from-the-market-board
 [Settings and secrets]: https://github.com/jaygtel/ffxivshop/wiki/Settings-and-secrets
+[Releases]: https://github.com/jaygtel/ffxivshop/wiki/Releases
 
 [shop.toml]: https://github.com/jaygtel/ffxivshop/blob/main/shop.toml
