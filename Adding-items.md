@@ -59,6 +59,13 @@ them when it opens, so they change without a rebuild. For each item:
   materials off each one. When the materials cost as much as the price or
   more, and the item has no `min_price_own_mats`, the page shows "Ask" for it.
 
+To work out an item's `min_price`, see what its materials cost: the
+**Materials** column when you run
+`cargo run -p shop-tools -- prices --json /tmp/prices.json`, which leaves
+`shop.toml` as it is. Add your margin, and round up. The floors in
+`shop.toml` now are the materials plus 20%, and `min_price_own_mats` is the
+20% on its own.
+
 The prices in `shop.toml` are used wherever the market has none: for an item
 nobody is selling, or for the price with your own materials when one of the
 materials isn't listed. Items with `auto_price = false` always use the prices
