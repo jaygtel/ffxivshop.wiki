@@ -2,9 +2,11 @@
 every pull request into `main`. It builds the site, the prices service and the
 orders service the same way the server does, from the `site`, `prices` and
 `orders` stages of the [`Dockerfile`][Dockerfile], and keeps nothing. It never
-deploys: the server only updates when you run `docker compose up -d --build`
-there (see [Updating the site][]). It doesn't run the tests either; those are
-yours to run before you open a pull request (see [Making changes][]).
+deploys: the server only runs published releases (see [Releases][]), and the
+Release workflow runs these same builds on the commit it's about to release.
+Dependabot's pull requests are built the same way (see
+[Keeping up to date][]). It doesn't run the tests; those are yours to run
+before you open a pull request (see [Making changes][]).
 
 Your real Discord name and email stay in the server's `.env` and never go to
 GitHub, so the check builds with stand-ins. That way it still passes once you
@@ -37,7 +39,8 @@ before you carry on with it. If the check fails, the pull request's
 **Details** link shows where. Fix it on the branch and push, and the check
 runs again.
 
-[Updating the site]: https://github.com/jaygtel/ffxivshop/wiki/Updating-the-site
+[Releases]: https://github.com/jaygtel/ffxivshop/wiki/Releases
+[Keeping up to date]: https://github.com/jaygtel/ffxivshop/wiki/Keeping-up-to-date
 [Making changes]: https://github.com/jaygtel/ffxivshop/wiki/Making-changes
 [Settings and secrets]: https://github.com/jaygtel/ffxivshop/wiki/Settings-and-secrets
 
