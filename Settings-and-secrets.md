@@ -33,28 +33,28 @@ discord = "${SHOP_DISCORD:-your.discord.name}"
 email = "${SHOP_EMAIL:-commissions@example.com}"
 ```
 
-When an example is used, the build says so with a warning. Once the site is
-live (`demo = false`), it stops instead and lists what to set, so visitors
-never see the examples. Any double-quoted value in `shop.toml` can work the
-same way, with a name of its own that starts with `SHOP_`.
+When an example is used, the build says so with a warning, and a sample
+shop's notice says which details are examples. The live site
+(`demo = false`) never shows an example: it leaves out anything `.env`
+doesn't set. Any double-quoted value in `shop.toml` can work the same way,
+with a name of its own that starts with `SHOP_`, as long as it's also passed
+to the site under `environment:` in [`compose.yaml`][compose.yaml].
+`cargo test --workspace` fails until it is.
 
 - These aren't secrets: every visitor sees them on the contact card. Keeping
-  them in `.env` keeps them out of the code and GitHub.
+  them in `.env` keeps them out of the code, GitHub and the images.
 - Only names that start with `SHOP_` are read, and whatever they hold is
   published on the page. So never give a real secret a `SHOP_` name.
-- The values are built into the site:
-  - on your computer, the build reads `.env` directly, and `trunk serve`
-    rebuilds by itself when you save it;
-  - on the server, Docker Compose reads `.env` and passes the values to the
-    build (`args:` in [`compose.yaml`][compose.yaml]), so run `./deploy.sh`
-    after changing it, which builds the release that's running again (see
-    [Updating the site][]). If that build stops, the site that's already
-    running carries on as it was.
+- They aren't built into the site. The page fills them in when it opens, with
+  [`src/details.rs`][src/details.rs] and [`src/vars.rs`][src/vars.rs]:
+  - on the server, from `/details.json`, which the site's container writes
+    from `.env` each time it starts
+    ([`deploy/details.sh`][deploy/details.sh]). After changing them, run
+    `docker compose up -d` (see [Updating the site][]);
+  - on your computer, from the values [`build.rs`][build.rs] reads in `.env`,
+    and `trunk serve` rebuilds by itself when you save it.
 - Keep a `.env` on your computer even if you leave the values empty. Without
   one, every build has to recompile the shop.
-
-The `${SHOP_…}` values are filled in when the site is built, by
-[`build.rs`][build.rs] using [`src/vars.rs`][src/vars.rs].
 
 ## Orders by email
 
@@ -84,7 +84,8 @@ These are optional:
 Until these and `POSTMARK_SERVER_TOKEN` (below) are set, the order panel says
 sending by email isn't ready. They aren't built into the site: the orders
 service reads them when it starts (`environment:` in `compose.yaml`). On the
-server, run `./deploy.sh` after changing them, as for any change to `.env`.
+server, run `docker compose up -d` after changing them, as for any change to
+`.env`.
 
 On your computer, the orders service only needs `ORDER_EMAIL_FROM` and
 `ORDER_EMAIL_TO`: it saves each email to a file instead of sending it (see
@@ -118,8 +119,8 @@ Messages are counted apart from orders. Until both addresses and
 `POSTMARK_SERVER_TOKEN` (below) are set, the contact page says sending
 messages isn't ready yet, while orders carry on as before. Like the order
 settings, the orders service reads these when it starts, so on the server run
-`./deploy.sh` after changing them. On your computer it only needs the two
-addresses, and saves each message to a file.
+`docker compose up -d` after changing them. On your computer it only needs the
+two addresses, and saves each message to a file.
 
 ## Secrets
 
@@ -154,4 +155,6 @@ own config. Never copy them into this repository.
 [shop.toml]: https://github.com/jaygtel/ffxivshop/blob/main/shop.toml
 [compose.yaml]: https://github.com/jaygtel/ffxivshop/blob/main/compose.yaml
 [src/vars.rs]: https://github.com/jaygtel/ffxivshop/blob/main/src/vars.rs
+[src/details.rs]: https://github.com/jaygtel/ffxivshop/blob/main/src/details.rs
+[deploy/details.sh]: https://github.com/jaygtel/ffxivshop/blob/main/deploy/details.sh
 [build.rs]: https://github.com/jaygtel/ffxivshop/blob/main/build.rs
