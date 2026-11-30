@@ -42,9 +42,9 @@ assets/
 ```
 
 `trunk build --release` puts the built site in `dist/` (see
-[Developing in the dev container][day to day]). On the server, the
-[`Dockerfile`][Dockerfile] builds it and nginx serves it (see
-[Hosting on your server][the container]).
+[Developing in the dev container][day to day]). For each release, GitHub
+builds it with the [`Dockerfile`][Dockerfile], and on the server nginx serves
+it (see [Hosting on your server][the container]).
 
 [Site design]: https://github.com/jaygtel/ffxivshop/wiki/Site-design
 [License and credits]: https://github.com/jaygtel/ffxivshop/wiki/License-and-credits
