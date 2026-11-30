@@ -4,7 +4,7 @@ commented:
 | Section | What it controls |
 | --- | --- |
 | `[site]` | The site address and the copyright notice in the footer |
-| `[shop]` | Name, owner, open/busy/closed status, crafter levels, ordering steps |
+| `[shop]` | Name, owner, crafter levels, ordering steps, and whether it's the live site (whether you're taking orders comes from `.env`) |
 | `[location]` | The house where buyers collect orders: world, district, ward and plot |
 | `[contact]` | `/tell`, friend request, message book, Discord, email, other links (your Discord name and email come from `.env`), the reply-time note (shown on the contact page too), and whether the order panel offers **Send by email** |
 | `[[category]]` | The tabs above the item list |
@@ -63,8 +63,12 @@ prices off it, so the page always shows "Ask" for it.
 ## Mistakes and going live
 
 If something in `shop.toml` is wrong, the build stops and says exactly what to
-fix. When your own details are in, set `demo = false` to remove the "sample
-shop" notice:
+fix.
+
+`demo = false` under `[shop]` makes it the live site: there's no "sample shop"
+notice, and the page never shows an example in place of your Discord name or
+email. That's how it's set now. With `demo = true`, the page says it's a sample
+shop, for trying the site out before your own details are in.
 
 ```toml
 [shop]
@@ -72,8 +76,11 @@ shop" notice:
 demo = false
 ```
 
-On the server, that goes live with the next release, `v1.0.0` (see
-[Releases][]).
+Whether you're taking orders isn't in `shop.toml`. You open and close the shop
+with `SHOP_STATUS` in `.env`, without a new release (see
+[Settings and secrets][open, busy or closed]). Going live means putting your
+real listings in, releasing them as `v1.0.0` (see [Releases][]), then opening
+the shop.
 
 ## Your Discord name and email
 
@@ -81,12 +88,13 @@ Your Discord name and email aren't written in `shop.toml`. They come from
 `.env` (`SHOP_DISCORD` and `SHOP_EMAIL`), so they stay out of the code and
 GitHub; see [Settings and secrets][]. The page still shows them on its contact
 card, as it has to. If one isn't set, a sample shop shows an example in its
-place. Once you set `demo = false`, the page leaves it out instead, so the
+place. With `demo = false`, as now, the page leaves it out instead, so the
 live site never shows the examples.
 
 [Adding items]: https://github.com/jaygtel/ffxivshop/wiki/Adding-items
 [prices from the market board]: https://github.com/jaygtel/ffxivshop/wiki/Adding-items#prices-from-the-market-board
 [Settings and secrets]: https://github.com/jaygtel/ffxivshop/wiki/Settings-and-secrets
+[open, busy or closed]: https://github.com/jaygtel/ffxivshop/wiki/Settings-and-secrets#open-busy-or-closed
 [Releases]: https://github.com/jaygtel/ffxivshop/wiki/Releases
 
 [shop.toml]: https://github.com/jaygtel/ffxivshop/blob/main/shop.toml
