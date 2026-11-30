@@ -1,7 +1,8 @@
-`.env` holds your shop details that shouldn't live in the code, the settings
-for orders by email and the contact page, and the project's secrets. Make it
-from the template, [`.env.example`][.env.example], on your computer and on the
-server, then fill in the values:
+`.env` holds your shop details that shouldn't live in the code, whether the
+shop takes orders, the settings for orders by email and the contact page, and
+the project's secrets. Make it from the template,
+[`.env.example`][.env.example], on your computer and on the server, then fill
+in the values:
 
 ```sh
 cp .env.example .env
@@ -55,6 +56,36 @@ to the site under `environment:` in [`compose.yaml`][compose.yaml].
     and `trunk serve` rebuilds by itself when you save it.
 - Keep a `.env` on your computer even if you leave the values empty. Without
   one, every build has to recompile the shop.
+
+## Open, busy or closed
+
+`SHOP_STATUS` says whether the shop takes orders: `open`, `busy` or `closed`.
+`SHOP_STATUS_NOTE` is a line beside it, in your own words:
+
+```dotenv
+SHOP_STATUS=closed
+SHOP_STATUS_NOTE=Back on 12 February
+```
+
+- Left empty, the shop is open, with no note. A status that isn't `open`,
+  `busy` or `closed` counts as closed, so a mistake never opens the shop; the
+  orders service's log and the browser's console say what was wrong.
+- The homepage shows the status, with the note beside it. While the shop is
+  busy, everything else works as usual.
+- While it's closed, the wares and prices stay on show, but the **Add**
+  buttons are hidden and the order panel says the shop is closed. The shop
+  page starts with "Closed for orders." and your note, or "Please check back
+  soon." without one, and the homepage's button says **Browse the Shop**
+  instead of **Order Now**. The orders service turns orders away too, so
+  nothing gets round the page. The contact page and Request a craft keep
+  working.
+- They aren't in [`shop.toml`][shop.toml], so opening and closing the shop
+  needs no new release. On the server, change them in `.env` and run
+  `docker compose up -d` (see [Updating the site][]). On your computer,
+  `trunk serve` shows the shop as your `.env` says.
+- Like the shop details, every visitor sees them, and they reach the page the
+  same way, through `/details.json`. The orders service is given
+  `SHOP_STATUS` too.
 
 ## Orders by email
 
