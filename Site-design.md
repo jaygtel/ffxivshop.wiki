@@ -39,16 +39,17 @@ If the favicon's design changes, remake the ICO too.
 
 ## The hero
 
-The homepage is a full-screen hero built like the coming-soon page: the
-emblem floating over a panel of dark glass framed in gold, holding «Master
-Artisan», the shop's name in shimmering gold, the divider, whether orders are
-open (where the coming-soon page says "Coming soon"), the tagline and status
-note, and an **Order Now** button that opens the shop page. Its words
-come from [`shop.toml`][shop.toml] (`title`, `name`, `status`, `tagline`,
-`status_note`). On shorter screens (most laptops, small phones, phones on
-their side) it gets more compact, so it always fits on one screen. On the shop
-page, the crafting jobs and their levels (`[shop.crafters]`) sit just above
-the wares window.
+The homepage is a full-screen hero built like the coming-soon page: the emblem
+floating over a panel of dark glass framed in gold, holding «Master Artisan»,
+the shop's name in shimmering gold, the divider, whether orders are open
+(where the coming-soon page says "Coming soon"), the tagline and status note,
+and an **Order Now** button that opens the shop page (**Browse the Shop**
+while the shop is closed). Its words come from [`shop.toml`][shop.toml]
+(`title`, `name` and `tagline`), and the status and its note from `.env` (see
+[Settings and secrets][open, busy or closed]). On shorter screens (most
+laptops, small phones, phones on their side) it gets more compact, so it
+always fits on one screen. On the shop page, the crafting jobs and their
+levels (`[shop.crafters]`) sit just above the wares window.
 
 The hero is built in [`src/components/hero.rs`][src/components/hero.rs].
 
@@ -170,6 +171,7 @@ Where all these files live, and where the build puts them, is on [Assets][].
 [src/components/site_nav.rs]: https://github.com/jaygtel/ffxivshop/blob/main/src/components/site_nav.rs
 [src/pages/]: https://github.com/jaygtel/ffxivshop/tree/main/src/pages
 [messages from the contact page]: https://github.com/jaygtel/ffxivshop/wiki/Visitor-orders#messages-from-the-contact-page
+[open, busy or closed]: https://github.com/jaygtel/ffxivshop/wiki/Settings-and-secrets#open-busy-or-closed
 [deploy/nginx.conf]: https://github.com/jaygtel/ffxivshop/blob/main/deploy/nginx.conf
 [assets/css/main.css]: https://github.com/jaygtel/ffxivshop/blob/main/assets/css/main.css
 [assets/img/logo.svg]: https://github.com/jaygtel/ffxivshop/blob/main/assets/img/logo.svg
