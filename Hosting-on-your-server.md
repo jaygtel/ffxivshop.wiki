@@ -6,9 +6,10 @@ browser ─HTTPS─▶ Cloudflare ─HTTPS─▶ Traefik (websecure) ─HTTP─�
 
 Traefik handles HTTPS with your Cloudflare Origin certificate, as it does for
 your other sites. Nothing in this project requests, renews or stores
-certificates. The server builds the images from a published release (see
-[Releases][]), never from a copy of the repository, so it only needs Docker
-and curl. There are three containers:
+certificates. The server runs the images GitHub builds for each published
+release, pulled from Docker Hub (see [Releases][]). It never builds anything
+or keeps a copy of the repository, so it only needs Docker and curl. There are
+three containers:
 
 - **the site** (`aether-allure-site`): nginx serving the built site (see
   [The container][the container]);
@@ -47,54 +48,52 @@ network, which Compose makes, so nothing outside can reach them.
 
 ## First deploy
 
-The server keeps no copy of the repository: everything it runs is built from
-a published release (see [Releases][]). Make a folder for the shop, download
-`deploy.sh` from the release you're deploying, here `v1.0.0` (the
-[Releases page][releases page] lists them), and check it against the
-release's checksums:
+The server keeps no copy of the repository: it runs the images of a published
+release (see [Releases][]). Make a folder for the shop, and download the
+release's `compose.yaml` and the template for `.env`, here from `v1.0.0` (the
+[Releases page][releases page] lists them):
 
 ```sh
 mkdir -p /srv/aether-allure
 cd /srv/aether-allure
-base=https://github.com/jaygtel/ffxivshop/releases/download/v1.0.0
-curl -fsSL -O "$base/deploy.sh" -O "$base/SHA256SUMS"
-sha256sum --check --ignore-missing SHA256SUMS && rm SHA256SUMS
-chmod +x deploy.sh
-./deploy.sh v1.0.0
+curl -fsSLO https://github.com/jaygtel/ffxivshop/releases/download/v1.0.0/compose.yaml
+curl -fsSL -o .env https://raw.githubusercontent.com/jaygtel/ffxivshop/v1.0.0/.env.example
+chmod 600 .env
 ```
 
-The first run downloads and checks the release, unpacks it into
-`releases/v1.0.0`, and makes `.env` from its `.env.example`. Fill in your
-details and the email settings (see [Settings and secrets][]), then run it
-again:
+Fill in your details and the email settings in `.env` (see
+[Settings and secrets][]), then start it:
 
 ```sh
-./deploy.sh v1.0.0
+docker compose up -d
 ```
 
-The first build compiles the site, shop-tools and the orders service, and
-takes several minutes. If SHOP_DISCORD or SHOP_EMAIL isn't set in `.env`, a
-live shop (`demo = false`) stops the build and says which, while a sample shop
-(`demo = true`) builds with the examples from [`shop.toml`][shop.toml] and a
-warning. Either way, fill them in in `.env` and run `./deploy.sh` again.
+Docker pulls the three images from Docker Hub and starts them. Nothing is
+built on the server. If SHOP_DISCORD or SHOP_EMAIL isn't set in `.env`, a
+sample shop (`demo = true`) shows the example from [`shop.toml`][shop.toml] in
+its place, and a live shop (`demo = false`) leaves it out. Either way, the
+site's log says which: fill them in in `.env` and run `docker compose up -d`
+again.
 
 The site's container joins your existing `traefik_proxy` network and publishes
 no ports on the server; Traefik reaches it by name through Docker's DNS (this
 is set up in [`compose.yaml`][compose.yaml]). Then give Traefik the route by
-copying the dynamic config into the folder its file provider reads:
+copying the dynamic config from the release into the folder its file
+provider reads:
 
 ```sh
-cp current/deploy/traefik/aether-allure.yml /path/to/traefik/dynamic/
+curl -fsSL -o /path/to/traefik/dynamic/aether-allure.yml https://raw.githubusercontent.com/jaygtel/ffxivshop/v1.0.0/deploy/traefik/aether-allure.yml
 ```
 
 Traefik loads it straight away if the file provider has `watch: true`;
 otherwise restart Traefik. To check:
 
 ```sh
-docker compose --project-directory current ps            # the site's STATUS should end in (healthy)
+docker compose ps            # the site's STATUS should end in (healthy)
 curl -I https://aetherandallure.com
-docker compose --project-directory current logs prices   # the prices it worked out
-docker compose --project-directory current logs orders   # should say it's taking orders and messages
+docker compose logs site     # which shop details the page was given
+docker compose logs prices   # the prices it worked out
+docker compose logs orders   # should say it's taking orders and messages
 ```
 
 If Traefik answers with "Bad Gateway", check that the site can be reached by
@@ -135,6 +134,10 @@ entry point has a different name, change `websecure` in the file.
   so changes show up straight away
 - Serves `/prices.json` from the prices service's volume. Until that file
   exists, the site uses the prices in `shop.toml`
+- Each time it starts, writes your Discord name and email from `.env` into
+  `/details.json` (with [`deploy/details.sh`][deploy/details.sh]), and serves
+  it. The page fills them in from it when it opens (see
+  [Settings and secrets][])
 - Passes `/api/order` and `/api/contact` on to the orders service. If that's
   down, an order or a message gets an error, and the page says it could not
   be sent
@@ -153,7 +156,7 @@ nothing set up.
   fails, it tries again an hour later, and the site keeps the last prices
 - Runs as a non-root user with a read-only filesystem, and only reaches out to
   Universalis and GitHub (for Teamcraft's recipes)
-- `docker compose --project-directory current logs prices` shows what it did
+- `docker compose logs prices` shows what it did
 
 ## The orders service
 
@@ -178,15 +181,15 @@ replies going to the visitor.
   again when it restarts
 - Runs as a non-root user with a read-only filesystem, and only reaches out to
   Postmark
-- `docker compose --project-directory current logs orders` shows each order
-  and message it sent, and any it turned away
+- `docker compose logs orders` shows each order and message it sent, and any
+  it turned away
 
 Two things about Postmark:
 
 - While your Postmark account is waiting for approval, Postmark only sends to
   addresses on your own domain, so try it with one of those.
-- Each order is two emails, yours and the buyer's copy, and both count
-  towards your Postmark plan. Each message is one email.
+- Each order and each message is one email, and counts towards your
+  Postmark plan.
 
 [Releases]: https://github.com/jaygtel/ffxivshop/wiki/Releases
 [Settings and secrets]: https://github.com/jaygtel/ffxivshop/wiki/Settings-and-secrets
@@ -205,6 +208,7 @@ Two things about Postmark:
 [deploy/traefik/aether-allure.yml]: https://github.com/jaygtel/ffxivshop/blob/main/deploy/traefik/aether-allure.yml
 [Dockerfile]: https://github.com/jaygtel/ffxivshop/blob/main/Dockerfile
 [deploy/nginx.conf]: https://github.com/jaygtel/ffxivshop/blob/main/deploy/nginx.conf
+[deploy/details.sh]: https://github.com/jaygtel/ffxivshop/blob/main/deploy/details.sh
 
 [Postmark]: https://postmarkapp.com
 [releases page]: https://github.com/jaygtel/ffxivshop/releases
