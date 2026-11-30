@@ -14,8 +14,8 @@ live. Numbers to the right of the one you raise go back to 0: after `v1.2.3`
 come `v1.2.4`, `v1.3.0` and `v2.0.0`.
 
 Until the site goes live, releases are `v0.…`, starting with `v0.1.0`. Going
-live is `v1.0.0`, the first release with `demo = false` (see
-[Editing the shop][going live]).
+live is `v1.0.0`: the release with your real listings, after which you open
+the shop (see [Editing the shop][going live]).
 
 A version with a hyphen, like `v1.3.0-rc.1`, is a pre-release, for trying
 something out. It gets images and a `compose.yaml` like any other release, but
