@@ -6,7 +6,7 @@ to read more about it.
 | [`shop.toml`][shop.toml] | the shop's details: edit this | [Editing the shop][] |
 | [`Dockerfile`][Dockerfile] | the dev container and the server's three images (nine stages), from base images pinned by digest | [Developing in the dev container][], [Hosting on your server][] |
 | [`compose.yaml`][compose.yaml] | runs the site, the prices service and the orders service on your server, from their images on Docker Hub; each release has a copy with its images pinned | [Hosting on your server][], [Updating the site][] |
-| [`deploy/details.sh`][deploy/details.sh] | writes your Discord name and email from `.env` into `/details.json` each time the site's container starts | [The container][the container] |
+| [`deploy/details.sh`][deploy/details.sh] | writes your Discord name and email, and whether the shop is open, from `.env` into `/details.json` each time the site's container starts | [The container][the container] |
 | [`deploy/nginx.conf`][deploy/nginx.conf] | the web server's settings, inside the site's container | [The container][the container] |
 | [`deploy/traefik/`][deploy/traefik/] | the Traefik route for aetherandallure.com | [The Traefik config][the traefik config] |
 | [`.env.example`][.env.example] | template for `.env` (your Discord name and email, the settings for orders and contact messages, and the Postmark token) | [Settings and secrets][] |
@@ -28,7 +28,7 @@ to read more about it.
 | [`src/app.rs`][src/app.rs] | puts the site together: the sky, the navigation bar and the page for the address | [Pages and navigation][pages and navigation] |
 | [`src/model.rs`][src/model.rs] | reads and checks `shop.toml` | [Editing the shop][] |
 | [`src/prices.rs`][src/prices.rs] | reads this week's market prices (`prices.json`) when the site opens | [Prices from the market board][prices from the market board] |
-| [`src/details.rs`][src/details.rs] | reads your Discord name and email (`details.json`) when the site opens | [Settings and secrets][] |
+| [`src/details.rs`][src/details.rs] | reads your Discord name and email, and whether the shop is open (`details.json`), when the site opens | [Settings and secrets][] |
 | [`src/vars.rs`][src/vars.rs] | fills in `shop.toml`'s `${SHOP_…}` values | [Settings and secrets][] |
 | [`src/order.rs`][src/order.rs] | the visitor's order, and the message they copy | [Visitor orders][] |
 | [`src/basket.rs`][src/basket.rs] | the order's sums and checks, shared with the orders service | [Visitor orders][] |
