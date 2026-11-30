@@ -62,7 +62,9 @@ chmod 600 .env
 ```
 
 Fill in your details and the email settings in `.env` (see
-[Settings and secrets][]), then start it:
+[Settings and secrets][]). Until you're ready to take orders, set
+`SHOP_STATUS=closed` there too (see
+[Settings and secrets][open, busy or closed]). Then start it:
 
 ```sh
 docker compose up -d
@@ -134,10 +136,10 @@ entry point has a different name, change `websecure` in the file.
   so changes show up straight away
 - Serves `/prices.json` from the prices service's volume. Until that file
   exists, the site uses the prices in `shop.toml`
-- Each time it starts, writes your Discord name and email from `.env` into
-  `/details.json` (with [`deploy/details.sh`][deploy/details.sh]), and serves
-  it. The page fills them in from it when it opens (see
-  [Settings and secrets][])
+- Each time it starts, writes your Discord name and email, and whether the
+  shop is open, from `.env` into `/details.json` (with
+  [`deploy/details.sh`][deploy/details.sh]), and serves it. The page fills
+  them in from it when it opens (see [Settings and secrets][])
 - Passes `/api/order` and `/api/contact` on to the orders service. If that's
   down, an order or a message gets an error, and the page says it could not
   be sent
@@ -174,6 +176,9 @@ replies going to the visitor.
   Until they're set, the order panel says sending by email isn't ready, and
   the contact page says the same of messages. Orders and messages are each
   ready once their own addresses are set
+- While the shop is closed (`SHOP_STATUS`, see
+  [Settings and secrets][open, busy or closed]), it turns orders away, and
+  its log says so when it starts. Messages still go through
 - It's the only container given the Postmark token, and only when it starts
 - Reads this week's prices from the `prices` volume, so the email has the
   prices the order panel showed
@@ -193,6 +198,7 @@ Two things about Postmark:
 
 [Releases]: https://github.com/jaygtel/ffxivshop/wiki/Releases
 [Settings and secrets]: https://github.com/jaygtel/ffxivshop/wiki/Settings-and-secrets
+[open, busy or closed]: https://github.com/jaygtel/ffxivshop/wiki/Settings-and-secrets#open-busy-or-closed
 [secrets]: https://github.com/jaygtel/ffxivshop/wiki/Settings-and-secrets#secrets
 [orders by email]: https://github.com/jaygtel/ffxivshop/wiki/Settings-and-secrets#orders-by-email
 [Updating the site]: https://github.com/jaygtel/ffxivshop/wiki/Updating-the-site
