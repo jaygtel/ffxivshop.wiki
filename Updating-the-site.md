@@ -1,75 +1,77 @@
 The server only runs published releases. To put merged changes live, make a
-release of `main` (see [Releases][]), then deploy it from the shop's folder on
-the server, the one with your `.env` and `deploy.sh` in it (see
-[Hosting on your server][]):
+release of `main` (see [Releases][]). Then, in the shop's folder on the
+server, the one with your `.env` in it (see [Hosting on your server][]),
+download the release's `compose.yaml` and start it:
 
 ```sh
 cd /srv/aether-allure
-./deploy.sh v1.2.3
+curl -fsSLO https://github.com/jaygtel/ffxivshop/releases/download/v1.2.3/compose.yaml
+docker compose up -d
 ```
 
-`deploy.sh` checks the release on GitHub, refusing drafts and pre-releases,
-downloads its bundle, checks it against the release's `SHA256SUMS`, unpacks it
-into `releases/v1.2.3`, and builds and restarts all three containers from
-there with your `.env`. The prices service works out the prices again straight
-away. Compiled dependencies are cached between builds, so updates are quick,
-and if a build fails, the site that's running carries on as it was.
+The release's notes start with the same two commands. Docker pulls the
+release's images from Docker Hub, by their digests, and restarts the
+containers whose image or settings changed, with your `.env`. The prices
+service works out the prices again straight away. Nothing is built on the
+server, so an update only takes as long as the download.
 
-When it's done, it says how to go back, and whether the release changed the
-Traefik config, which you then copy again (see
-[The Traefik config][the traefik config]), or came with a newer `deploy.sh`,
-which it tells you how to take.
+If a release changes the Traefik config, copy it across again from that
+release (see [The Traefik config][the traefik config]):
+
+```sh
+curl -fsSL -o /path/to/traefik/dynamic/aether-allure.yml https://raw.githubusercontent.com/jaygtel/ffxivshop/v1.2.3/deploy/traefik/aether-allure.yml
+```
 
 ## After changing .env
 
-Run `deploy.sh` on its own. It builds and restarts the release that's running,
-with the new values: the `SHOP_…` values are built into the site, and the
-orders service reads its settings when it starts (see
+Run `docker compose up -d` again in the shop's folder. It restarts the
+containers whose settings changed: the site reads your Discord name and email
+each time it starts, and the orders service reads its settings (see
 [Settings and secrets][]).
 
 ```sh
-./deploy.sh
+docker compose up -d
 ```
 
 ## Going back
 
-Each release keeps its folder and its images, so going back to an earlier one
-is quick:
+Download the earlier release's `compose.yaml` and start it. Docker still has
+its images unless you've cleared them, and pulls them again if not.
 
 ```sh
-./deploy.sh v1.2.2
+curl -fsSLO https://github.com/jaygtel/ffxivshop/releases/download/v1.2.2/compose.yaml
+docker compose up -d
 ```
 
-`current` always points at the folder of the release that's running. Clear
-out releases you're sure you won't go back to, and their images:
+Clear out images you're sure you won't go back to:
 
 ```sh
-rm -rf releases/v1.1.0
 docker image prune -a
 ```
 
 ## Security fixes in the base images
 
 The nginx, Rust and Debian base images are pinned by digest, so every build of
-a release uses the same ones, and `docker compose build --pull` changes
-nothing. Their security fixes arrive as Dependabot pull requests instead (see
-[Keeping up to date][]). Merge them, and they reach the server with your next
-release.
+a release uses the same ones. Their security fixes arrive as Dependabot pull
+requests (see [Keeping up to date][]). Merge them, and they reach the server
+with your next release.
 
 ## Logs and stopping
 
-From the shop's folder, `docker compose --project-directory current logs -f`
-follows all three containers' logs. nginx's shows visitors with Traefik's
-address (Traefik's access log has the real ones). The prices service's shows
-the prices it worked out, and the orders service's each order and message it
-sent or turned away. Add a service's name to see only its log. `down` stops
-them all.
+From the shop's folder, `docker compose logs -f` follows all three containers'
+logs. The site's starts with the shop details it was given from `.env`, and
+any that were empty. After that, nginx's shows visitors with Traefik's address
+(Traefik's access log has the real ones). The prices service's shows the
+prices it worked out, and the orders service's each order and message it sent
+or turned away. Add a service's name to see only its log. `down` stops them
+all.
 
 ```sh
-docker compose --project-directory current logs -f
-docker compose --project-directory current logs prices
-docker compose --project-directory current logs orders
-docker compose --project-directory current down
+docker compose logs -f
+docker compose logs site
+docker compose logs prices
+docker compose logs orders
+docker compose down
 ```
 
 [Releases]: https://github.com/jaygtel/ffxivshop/wiki/Releases
