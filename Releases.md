@@ -1,7 +1,10 @@
-The server only ever builds a published release, never a copy of the
-repository. A release is a numbered version of `main`, with notes and a bundle
-of its source that the server builds from. Once it's published, it can't
-change: GitHub locks its files and its tag.
+A release is a numbered version of `main`. GitHub builds its three images (the
+site, the prices service and the orders service) and pushes them to Docker
+Hub, and the server runs them. The server never builds anything, and never
+runs a copy of the repository. Each release has notes and one file, a
+[`compose.yaml`][compose.yaml] with its images pinned, which is all the server
+needs beside its `.env`. Once a release is published, it can't change: GitHub
+locks its file and its tag.
 
 ## Version numbers
 
@@ -15,7 +18,8 @@ live is `v1.0.0`, the first release with `demo = false` (see
 [Editing the shop][going live]).
 
 A version with a hyphen, like `v1.3.0-rc.1`, is a pre-release, for trying
-something out on GitHub. `deploy.sh` never deploys one.
+something out. It gets images and a `compose.yaml` like any other release, but
+it isn't marked as the latest one.
 
 ## Making a release
 
@@ -32,51 +36,89 @@ something out on GitHub. `deploy.sh` never deploys one.
    selected, and run it. The [Release workflow][release.yml]:
    - checks the version: a version number, matched by `Cargo.lock`, not
      released yet, and newer than the latest release;
-   - builds that commit the same way as the [Build check][];
-   - makes a draft release with its notes and three files.
+   - builds the three images from that commit, the same way as the
+     [Build check][];
+   - once all three have built, pushes them to Docker Hub, tagged with the
+     version;
+   - makes a draft release with its notes and one file, `compose.yaml`, with
+     each image pinned by its version and its digest (made by
+     [`release_compose.sh`][release_compose.sh]).
 
-3. Open the draft on the [Releases page][releases page]. Its notes list the
-   pull requests merged since the last release, sorted by their labels (see
-   [`.github/release.yml`][release notes]); edit them if you like. Its files
-   are:
-   - `aether-allure-v1.2.3.tar.gz`: the source the server builds;
-   - `deploy.sh`: the script that deploys it;
-   - `SHA256SUMS`: the checksums of both.
+3. Open the draft on the [Releases page][releases page]. Its notes start with
+   the two commands that put it live, then list the pull requests merged since
+   the last release, sorted by their labels (see
+   [`.github/release.yml`][release notes]). Edit them if you like.
 
 4. Publish it. Leave **Set as the latest release** ticked. GitHub creates the
-   release's tag then, and from that moment the release, its tag and its files
+   release's tag then, and from that moment the release, its tag and its file
    can't be changed or deleted. A mistake is put right in the next release.
 
-5. Deploy it on the server (see [Updating the site][]).
+5. Put it live on the server (see [Updating the site][]).
 
 If the workflow stops, its run on the [Actions tab][release runs] says why,
-for example that the version has been released already. It makes nothing
-until every check has passed.
+for example that the version has been released already, or that the Docker
+Hub settings below are missing. It pushes nothing until all three images have
+built, and makes no draft until they're pushed.
+
+Each version's images can only be pushed once (see below). If a run stops
+after pushing them, or you delete a draft, raise the version before you run it
+again.
+
+## Docker Hub
+
+The images are in three public repositories on Docker Hub:
+`jgtel/aether-allure-site`, `jgtel/aether-allure-prices` and
+`jgtel/aether-allure-orders`. They hold nothing secret. Your Discord name and
+email, the settings for orders and the Postmark token stay in the server's
+`.env`, and reach the containers when they start (see
+[Settings and secrets][]). As the repositories are public, the server pulls
+the images without signing in.
+
+The Release workflow signs in to Docker Hub with two settings, under
+**Settings → Secrets and variables → Actions** on GitHub:
+
+- the variable `DOCKERHUB_USERNAME`: your Docker Hub username;
+- the secret `DOCKERHUB_TOKEN`: a Docker Hub personal access token with
+  **Repo Read & Write** access, so it can push images but not delete them.
+
+Only the Release workflow uses them; the [Build check][] needs no secrets. To
+replace the token, make a new one on Docker Hub (your avatar → **Account
+settings → Personal access tokens**), give it to GitHub, then delete the old
+one on Docker Hub. If the token has an expiry date, do this before it runs
+out.
+
+```sh
+gh secret set DOCKERHUB_TOKEN --repo jaygtel/ffxivshop
+```
+
+`gh` asks you to paste the token, so it isn't shown or kept in your shell's
+history.
 
 ## What keeps a release safe
 
 - **Protect release tags**, a ruleset on the repository: tags that start with
   `v` can't be moved or deleted, by anyone.
 - **Release immutability** (Settings → General → Releases): once a release is
-  published, its files and its tag are locked.
-- `SHA256SUMS`: `deploy.sh` checks the bundle against it before unpacking
-  anything.
-- An attestation: the Release workflow records on GitHub that it made the
-  bundle and `deploy.sh`, from which commit. If GitHub's CLI is installed and
-  signed in on the server, `deploy.sh` checks that record too. Anyone can
-  check a download themselves:
-
-  ```sh
-  gh attestation verify aether-allure-v1.2.3.tar.gz --repo jaygtel/ffxivshop
-  ```
+  published, its file and its tag are locked.
+- **Digests**: the release's `compose.yaml` names each image by its digest as
+  well as its version, so the server runs exactly the images the Release
+  workflow built.
+- **Immutable tags** on Docker Hub (each repository's **Settings → General →
+  Tag mutability settings**, set to **All tags are immutable**): once a
+  version is pushed, it can't be replaced or deleted.
+- The token can't delete anything, and only the Release workflow, run by hand
+  from `main`, is given it.
 
 [going live]: https://github.com/jaygtel/ffxivshop/wiki/Editing-the-shop#mistakes-and-going-live
 [Making changes]: https://github.com/jaygtel/ffxivshop/wiki/Making-changes
 [Build check]: https://github.com/jaygtel/ffxivshop/wiki/Build-check
 [Updating the site]: https://github.com/jaygtel/ffxivshop/wiki/Updating-the-site
+[Settings and secrets]: https://github.com/jaygtel/ffxivshop/wiki/Settings-and-secrets
 
+[compose.yaml]: https://github.com/jaygtel/ffxivshop/blob/main/compose.yaml
 [Cargo.toml]: https://github.com/jaygtel/ffxivshop/blob/main/Cargo.toml
 [release.yml]: https://github.com/jaygtel/ffxivshop/blob/main/.github/workflows/release.yml
+[release_compose.sh]: https://github.com/jaygtel/ffxivshop/blob/main/.github/scripts/release_compose.sh
 [release notes]: https://github.com/jaygtel/ffxivshop/blob/main/.github/release.yml
 
 [releases page]: https://github.com/jaygtel/ffxivshop/releases
