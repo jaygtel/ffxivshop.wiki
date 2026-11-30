@@ -13,7 +13,7 @@ server. Every page is also listed in the sidebar.
 | --- | --- |
 | [Editing the shop][] | What each part of [`shop.toml`][shop.toml] controls, prices, ready times and going live |
 | [Adding items][] | Looking items up, and setting prices from the market board, with shop-tools |
-| [Settings and secrets][] | `.env`: your Discord name and email, the settings for orders by email and the contact page, and the Postmark token |
+| [Settings and secrets][] | `.env`: your Discord name and email, whether the shop is open, the settings for orders by email and the contact page, and the Postmark token |
 | [Item links and icons][] | Eorzea Database links, tooltips, icons and where the item data comes from |
 | [Visitor orders][] | How a visitor's order is kept in their browser, then sent by email or copied for Discord, and how the contact page's messages reach you |
 
@@ -34,7 +34,7 @@ server. Every page is also listed in the sidebar.
 | --- | --- |
 | [Hosting on your server][] | What the server needs, the first deploy, Traefik, and the site, prices and orders containers |
 | [Releases][] | Version numbers, making a release, and what keeps it safe |
-| [Updating the site][] | Putting a new release live, going back to an earlier one, and the logs |
+| [Updating the site][] | Putting a new release live, opening and closing the shop, going back to an earlier one, and the logs |
 
 ## Reference
 
