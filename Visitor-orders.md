@@ -21,6 +21,16 @@ If an order can't be sent, the panel says so and suggests copying it for
 Discord instead. To offer only the copy, set `send_by_email = false` under
 `[contact]` in [`shop.toml`][shop.toml] (see [Editing the shop][]).
 
+## While the shop is closed
+
+While the shop is closed (`SHOP_STATUS=closed`, see
+[Settings and secrets][open, busy or closed]), visitors can still look through
+the wares and prices, but there's no **Add**, and the order panel says the
+shop is closed and points to Request a craft and the contact page. An order
+already saved in their browser stays there for when you open again. The orders
+service turns away any order sent anyway, such as from a page opened before
+you closed. Messages from the contact page still go through.
+
 ## The email
 
 Each order reaches you as an email that looks like the order panel's slip,
@@ -122,6 +132,7 @@ How prices and "Ask" add up in the order total is on
 [Editing the shop]: https://github.com/jaygtel/ffxivshop/wiki/Editing-the-shop
 [ready times and prices]: https://github.com/jaygtel/ffxivshop/wiki/Editing-the-shop#ready-times-and-prices
 [orders by email]: https://github.com/jaygtel/ffxivshop/wiki/Settings-and-secrets#orders-by-email
+[open, busy or closed]: https://github.com/jaygtel/ffxivshop/wiki/Settings-and-secrets#open-busy-or-closed
 [messages settings]: https://github.com/jaygtel/ffxivshop/wiki/Settings-and-secrets#messages-from-the-contact-page
 [the orders service]: https://github.com/jaygtel/ffxivshop/wiki/Hosting-on-your-server#the-orders-service
 
