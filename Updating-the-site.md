@@ -25,13 +25,18 @@ curl -fsSL -o /path/to/traefik/dynamic/aether-allure.yml https://raw.githubuserc
 ## After changing .env
 
 Run `docker compose up -d` again in the shop's folder. It restarts the
-containers whose settings changed: the site reads your Discord name and email
-each time it starts, and the orders service reads its settings (see
-[Settings and secrets][]).
+containers whose settings changed: the site reads your Discord name and email,
+and whether the shop is open, each time it starts, and the orders service reads
+its settings (see [Settings and secrets][]).
 
 ```sh
 docker compose up -d
 ```
+
+That's how you open and close the shop, with no new release: set
+`SHOP_STATUS` to `open`, `busy` or `closed` in `.env`, and `SHOP_STATUS_NOTE`
+to a line in your own words if you like (see
+[Settings and secrets][open, busy or closed]), then run it.
 
 ## Going back
 
@@ -77,5 +82,6 @@ docker compose down
 [Releases]: https://github.com/jaygtel/ffxivshop/wiki/Releases
 [Hosting on your server]: https://github.com/jaygtel/ffxivshop/wiki/Hosting-on-your-server
 [Settings and secrets]: https://github.com/jaygtel/ffxivshop/wiki/Settings-and-secrets
+[open, busy or closed]: https://github.com/jaygtel/ffxivshop/wiki/Settings-and-secrets#open-busy-or-closed
 [Keeping up to date]: https://github.com/jaygtel/ffxivshop/wiki/Keeping-up-to-date
 [the traefik config]: https://github.com/jaygtel/ffxivshop/wiki/Hosting-on-your-server#the-traefik-config
