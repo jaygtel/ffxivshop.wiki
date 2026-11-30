@@ -1,18 +1,16 @@
 [`.github/workflows/build.yml`][.github/workflows/build.yml] runs on GitHub for
 every pull request into `main`. It builds the site, the prices service and the
-orders service the same way the server does, from the `site`, `prices` and
-`orders` stages of the [`Dockerfile`][Dockerfile], and keeps nothing. It never
-deploys: the server only runs published releases (see [Releases][]), and the
-Release workflow runs these same builds on the commit it's about to release.
-Dependabot's pull requests are built the same way (see
-[Keeping up to date][]). It doesn't run the tests; those are yours to run
-before you open a pull request (see [Making changes][]).
+orders service the same way the Release workflow does, from the `site`,
+`prices` and `orders` stages of the [`Dockerfile`][Dockerfile], and keeps
+nothing. It never pushes or deploys anything: only the Release workflow pushes
+images, for each release (see [Releases][]). Dependabot's pull requests are
+built the same way (see [Keeping up to date][]). It doesn't run the tests;
+those are yours to run before you open a pull request (see [Making changes][]).
 
-Your real Discord name and email stay in the server's `.env` and never go to
-GitHub, so the check builds with stand-ins. That way it still passes once you
-set `demo = false` (see [Settings and secrets][]). The orders service's
-settings and the Postmark token are only read when it runs on the server, so
-the check doesn't need them.
+Nothing from `.env` is needed to build. Your Discord name and email, the
+orders service's settings and the Postmark token are only read when the
+containers start on the server (see [Settings and secrets][]), so the check
+has no secrets and needs none.
 
 Every run is listed on the [Actions tab][build runs].
 
