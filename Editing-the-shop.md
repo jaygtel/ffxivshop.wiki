@@ -80,9 +80,9 @@ On the server, that goes live with the next release, `v1.0.0` (see
 Your Discord name and email aren't written in `shop.toml`. They come from
 `.env` (`SHOP_DISCORD` and `SHOP_EMAIL`), so they stay out of the code and
 GitHub; see [Settings and secrets][]. The page still shows them on its contact
-card, as it has to. If one isn't set, the page shows an example in its place.
-Once you set `demo = false`, the build stops rather than do that, so the live
-site never shows the examples.
+card, as it has to. If one isn't set, a sample shop shows an example in its
+place. Once you set `demo = false`, the page leaves it out instead, so the
+live site never shows the examples.
 
 [Adding items]: https://github.com/jaygtel/ffxivshop/wiki/Adding-items
 [prices from the market board]: https://github.com/jaygtel/ffxivshop/wiki/Adding-items#prices-from-the-market-board
