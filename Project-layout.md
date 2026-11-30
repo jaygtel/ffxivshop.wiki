@@ -5,8 +5,8 @@ to read more about it.
 | --- | --- | --- |
 | [`shop.toml`][shop.toml] | the shop's details: edit this | [Editing the shop][] |
 | [`Dockerfile`][Dockerfile] | the dev container and the server's three images (nine stages), from base images pinned by digest | [Developing in the dev container][], [Hosting on your server][] |
-| [`compose.yaml`][compose.yaml] | runs the site, the prices service and the orders service on your server, with each release's images tagged with its version | [Hosting on your server][] |
-| [`deploy/deploy.sh`][deploy/deploy.sh] | builds and starts a published release on your server, and nothing else | [Updating the site][] |
+| [`compose.yaml`][compose.yaml] | runs the site, the prices service and the orders service on your server, from their images on Docker Hub; each release has a copy with its images pinned | [Hosting on your server][], [Updating the site][] |
+| [`deploy/details.sh`][deploy/details.sh] | writes your Discord name and email from `.env` into `/details.json` each time the site's container starts | [The container][the container] |
 | [`deploy/nginx.conf`][deploy/nginx.conf] | the web server's settings, inside the site's container | [The container][the container] |
 | [`deploy/traefik/`][deploy/traefik/] | the Traefik route for aetherandallure.com | [The Traefik config][the traefik config] |
 | [`.env.example`][.env.example] | template for `.env` (your Discord name and email, the settings for orders and contact messages, and the Postmark token) | [Settings and secrets][] |
@@ -15,7 +15,7 @@ to read more about it.
 | [`.devcontainer/`][.devcontainer/] | dev container settings and setup script | [Developing in the dev container][] |
 | [`.zed/`][.zed/] | Zed project settings and tasks | [Day to day][day to day] |
 | [`.github/workflows/`][.github/workflows/] | the build check GitHub runs on pull requests into `main`, the Release workflow, and the weekly versions check | [Build check][], [Releases][], [Keeping up to date][] |
-| [`.github/scripts/`][.github/scripts/] | the versions check, and the Release workflow's check of the version | [Keeping up to date][], [Releases][] |
+| [`.github/scripts/`][.github/scripts/] | the versions check, and the Release workflow's check of the version and its copy of `compose.yaml` with the images pinned | [Keeping up to date][], [Releases][] |
 | [`.github/dependabot.yml`][.github/dependabot.yml] | Dependabot's weekly updates to the crates, Rust, base images and actions | [Keeping up to date][] |
 | [`.github/release.yml`][.github/release.yml] | how a release's notes are sorted | [Releases][] |
 | [`.githooks/`][.githooks/] | the git hook that guards your own `main` branch | [Your own main branch][] |
@@ -23,12 +23,13 @@ to read more about it.
 | [`rustfmt.toml`][rustfmt.toml] | how rustfmt formats the code | [Day to day][day to day] |
 | [`Cargo.toml`][Cargo.toml], [`Cargo.lock`][Cargo.lock] | the Rust packages (the site, shop-tools and the orders service), the version of each release, and the exact crate versions | [Releases][] |
 | [`index.html`][index.html], [`Trunk.toml`][Trunk.toml] | page shell, and Trunk's build and `trunk serve` settings | [Assets][], [Trying orders by email][trying orders by email] |
-| [`build.rs`][build.rs] | fills in and checks `shop.toml` at build time | [Editing the shop][] |
+| [`build.rs`][build.rs] | checks `shop.toml` at build time | [Editing the shop][] |
 | [`src/main.rs`][src/main.rs] | starts the site | |
 | [`src/app.rs`][src/app.rs] | puts the site together: the sky, the navigation bar and the page for the address | [Pages and navigation][pages and navigation] |
 | [`src/model.rs`][src/model.rs] | reads and checks `shop.toml` | [Editing the shop][] |
 | [`src/prices.rs`][src/prices.rs] | reads this week's market prices (`prices.json`) when the site opens | [Prices from the market board][prices from the market board] |
-| [`src/vars.rs`][src/vars.rs] | fills in `shop.toml`'s `${SHOP_…}` values from `.env` | [Settings and secrets][] |
+| [`src/details.rs`][src/details.rs] | reads your Discord name and email (`details.json`) when the site opens | [Settings and secrets][] |
+| [`src/vars.rs`][src/vars.rs] | fills in `shop.toml`'s `${SHOP_…}` values | [Settings and secrets][] |
 | [`src/order.rs`][src/order.rs] | the visitor's order, and the message they copy | [Visitor orders][] |
 | [`src/basket.rs`][src/basket.rs] | the order's sums and checks, shared with the orders service | [Visitor orders][] |
 | [`src/message.rs`][src/message.rs] | a message from the contact page and its checks, shared with the orders service | [Messages from the contact page][messages from the contact page] |
@@ -71,7 +72,7 @@ to read more about it.
 [compose.yaml]: https://github.com/jaygtel/ffxivshop/blob/main/compose.yaml
 [deploy/nginx.conf]: https://github.com/jaygtel/ffxivshop/blob/main/deploy/nginx.conf
 [deploy/traefik/]: https://github.com/jaygtel/ffxivshop/tree/main/deploy/traefik
-[deploy/deploy.sh]: https://github.com/jaygtel/ffxivshop/blob/main/deploy/deploy.sh
+[deploy/details.sh]: https://github.com/jaygtel/ffxivshop/blob/main/deploy/details.sh
 [.env.example]: https://github.com/jaygtel/ffxivshop/blob/main/.env.example
 [.gitignore]: https://github.com/jaygtel/ffxivshop/blob/main/.gitignore
 [.dockerignore]: https://github.com/jaygtel/ffxivshop/blob/main/.dockerignore
@@ -93,6 +94,7 @@ to read more about it.
 [src/app.rs]: https://github.com/jaygtel/ffxivshop/blob/main/src/app.rs
 [src/model.rs]: https://github.com/jaygtel/ffxivshop/blob/main/src/model.rs
 [src/prices.rs]: https://github.com/jaygtel/ffxivshop/blob/main/src/prices.rs
+[src/details.rs]: https://github.com/jaygtel/ffxivshop/blob/main/src/details.rs
 [src/vars.rs]: https://github.com/jaygtel/ffxivshop/blob/main/src/vars.rs
 [src/order.rs]: https://github.com/jaygtel/ffxivshop/blob/main/src/order.rs
 [src/basket.rs]: https://github.com/jaygtel/ffxivshop/blob/main/src/basket.rs
