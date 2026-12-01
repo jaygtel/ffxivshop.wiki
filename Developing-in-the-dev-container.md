@@ -43,6 +43,7 @@ and Windows). They're set up in [`.zed/tasks.json`][.zed/tasks.json]:
 | `shop-tools: write market prices into shop.toml` | Writes the market board's prices into `shop.toml` (see [Prices from the market board][prices from the market board]) |
 | `shop-tools: show market prices in trunk serve` | Writes today's market prices for the page `trunk serve` shows |
 | `orders service: save emails to files` | Runs the orders service, so **Send by email** and the contact page work in `trunk serve` (see below) |
+| `tales service` | Runs the tales service, so the Tales pages work in `trunk serve` (see below) |
 | `shop-tools: find selected item` | Searches for the item name you've selected |
 | `leptosfmt: format view! macros` | Formats Leptos `view!` blocks, then everything else |
 
@@ -80,6 +81,27 @@ random characters, such as `message-20261124-1152-3fa9c1d2.html`.
   again.
 - `trunk serve` leaves `target/` alone, so saving an email doesn't reload the
   page.
+
+## Trying the Tales pages
+
+The Tales pages need the tales service. Put Ghost's Content API key in `.env`
+as `GHOST_CONTENT_API_KEY` (see [Settings and secrets][tales from eorzea]).
+Then run the `tales service` task next to `trunk serve`, and wait for it to
+say "Answering the Tales pages on 127.0.0.1:8082". The first time, it builds
+the service first, which takes a few minutes. `trunk serve` passes the cards,
+tales and pictures the pages ask for on to it (the `[[proxy]]` entries in
+[`Trunk.toml`][Trunk.toml]).
+
+It reads the published tales from Ghost through
+`https://cms.aetherandallure.com`, so `trunk serve` shows the same tales as
+the live site.
+
+- Without it, the Tales pages say the tales cannot be loaded.
+- `trunk serve` answers the Tales pages themselves, so there they have no
+  link-preview tags of their own. Those only come on the server, where nginx
+  passes the pages on to the tales service too.
+- After changing the tales service's code, stop the task (ctrl-c) and run it
+  again.
 
 ## What's in the container
 
@@ -158,6 +180,7 @@ docker kill <name>
 [prices from the market board]: https://github.com/jaygtel/ffxivshop/wiki/Adding-items#prices-from-the-market-board
 [orders by email]: https://github.com/jaygtel/ffxivshop/wiki/Settings-and-secrets#orders-by-email
 [messages from the contact page]: https://github.com/jaygtel/ffxivshop/wiki/Settings-and-secrets#messages-from-the-contact-page
+[tales from eorzea]: https://github.com/jaygtel/ffxivshop/wiki/Settings-and-secrets#tales-from-eorzea
 
 [.devcontainer/]: https://github.com/jaygtel/ffxivshop/tree/main/.devcontainer
 [.devcontainer/devcontainer.json]: https://github.com/jaygtel/ffxivshop/blob/main/.devcontainer/devcontainer.json
