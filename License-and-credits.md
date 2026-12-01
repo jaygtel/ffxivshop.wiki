@@ -1,8 +1,9 @@
 The project holds material under different terms. The code is © 2026 Jason
 Telford, released under the [BSD 3-Clause License][LICENSE]. The logos,
 artwork and branding are © 2026 Jason Telford too, but they are **not** under
-that licence: all rights reserved. The fonts and the FINAL FANTASY XIV material
-belong to others and keep their own terms.
+that licence: all rights reserved. So are the tales on Tales From Eorzea. The
+fonts and the FINAL FANTASY XIV material belong to others and keep their own
+terms.
 
 | Material | Terms |
 | --- | --- |
@@ -22,7 +23,8 @@ Everything in the repository is under the BSD 3-Clause License, apart from the
 material in the sections below. That covers:
 
 - the Rust application code: [`src/`][src/], [`build.rs`][build.rs], the
-  orders service in [`orders/`][orders/] and the Cargo files;
+  orders service in [`orders/`][orders/], the tales service in
+  [`tales/`][tales/] and the Cargo files;
 - the JavaScript and development tools:
   [`assets/js/intro.js`][assets/js/intro.js], shop-tools in [`tools/`][tools/],
   the [`Dockerfile`][Dockerfile], [`compose.yaml`][compose.yaml],
@@ -43,6 +45,8 @@ Telford's written permission.
 - the hero picture, [`hero.svg`][assets/img/hero.svg], and the link preview
   image, [`og-card.png`][assets/img/og-card.png], which is also the
   [README][docs/README.md]'s banner;
+- the Tales card, [`tales-card.png`][assets/img/tales-card.png], the link
+  preview image for Tales From Eorzea;
 - the emblem, corner pieces and divider drawn inline in
   [`src/components/hero.rs`][src/components/hero.rs], and the windows' corner
   pieces in `main.css`;
@@ -56,9 +60,21 @@ The code that draws or loads them is still under the BSD licence. If you reuse
 it, put your own name, logo and artwork in their place, and don't present your
 site as Aether & Allure. What each picture is for is on [Site design][].
 
-The lettering in `hero.svg`, `og-card.png` and the intro is drawn from Cinzel
-and Cormorant Garamond. The fonts' licence covers the fonts, not the artwork
-drawn with them.
+The lettering in `hero.svg`, `og-card.png`, `tales-card.png` and the intro is
+drawn from Cinzel and Cormorant Garamond. The fonts' licence covers the fonts,
+not the artwork drawn with them.
+
+## The tales
+
+© Jason Telford. All rights reserved. The tales on Tales From Eorzea, and
+Sigrid Halvorsen's profile shown with them, are written and kept in Ghost, not
+in the repository (see [Tales][]). The BSD 3-Clause License doesn't cover them,
+and no one may copy, change or reuse them without Jason Telford's written
+permission. Screenshots of the game in them are Square Enix's (see
+[below][final fantasy xiv]).
+
+The tales service in [`tales/`][tales/] only reads the published tales from
+Ghost and passes them on. Its code stays under the BSD licence.
 
 ## Fonts
 
@@ -87,6 +103,8 @@ Telford's copyright covers:
 - the names of the crafting and gathering jobs, and other game terms;
 - the item icons, which visitors' browsers load from [XIVAPI][XIVAPI] (they
   aren't kept in the repository);
+- screenshots of the game in the tales, which the tales service passes on from
+  Ghost (they aren't kept in the repository either);
 - the [Eorzea Database][Eorzea Database] that item names link to, and its
   tooltips, which load from Square Enix's own servers.
 
@@ -117,12 +135,16 @@ data.
 
 The Rust crates in [`Cargo.lock`][Cargo.lock], and the tools that build and
 serve the site (such as Trunk, wasm-bindgen, Binaryen, nginx and Debian, set in
-the `Dockerfile`), keep their own licences.
+the `Dockerfile`), keep their own licences. So do Ghost, where the tales are
+written, and the MySQL database it keeps them in, both set in
+[`deploy/ghost/compose.yaml`][deploy/ghost/compose.yaml].
 
 [Site design]: https://github.com/jaygtel/ffxivshop/wiki/Site-design
 [the look]: https://github.com/jaygtel/ffxivshop/wiki/Site-design#the-look
 [Item links and icons]: https://github.com/jaygtel/ffxivshop/wiki/Item-links-and-icons
 [Adding items]: https://github.com/jaygtel/ffxivshop/wiki/Adding-items
+[Tales]: https://github.com/jaygtel/ffxivshop/wiki/Tales
+[final fantasy xiv]: https://github.com/jaygtel/ffxivshop/wiki/License-and-credits#final-fantasy-xiv
 
 [LICENSE]: https://github.com/jaygtel/ffxivshop/blob/main/LICENSE
 [docs/NOTICE.md]: https://github.com/jaygtel/ffxivshop/blob/main/docs/NOTICE.md
@@ -132,9 +154,11 @@ the `Dockerfile`), keep their own licences.
 [assets/js/intro.js]: https://github.com/jaygtel/ffxivshop/blob/main/assets/js/intro.js
 [tools/]: https://github.com/jaygtel/ffxivshop/tree/main/tools
 [orders/]: https://github.com/jaygtel/ffxivshop/tree/main/orders
+[tales/]: https://github.com/jaygtel/ffxivshop/tree/main/tales
 [Dockerfile]: https://github.com/jaygtel/ffxivshop/blob/main/Dockerfile
 [compose.yaml]: https://github.com/jaygtel/ffxivshop/blob/main/compose.yaml
 [deploy/]: https://github.com/jaygtel/ffxivshop/tree/main/deploy
+[deploy/ghost/compose.yaml]: https://github.com/jaygtel/ffxivshop/blob/main/deploy/ghost/compose.yaml
 [assets/css/main.css]: https://github.com/jaygtel/ffxivshop/blob/main/assets/css/main.css
 [assets/img/]: https://github.com/jaygtel/ffxivshop/tree/main/assets/img
 [assets/img/email/]: https://github.com/jaygtel/ffxivshop/tree/main/assets/img/email
@@ -144,6 +168,7 @@ the `Dockerfile`), keep their own licences.
 [assets/img/apple-touch-icon.png]: https://github.com/jaygtel/ffxivshop/blob/main/assets/img/apple-touch-icon.png
 [assets/img/hero.svg]: https://github.com/jaygtel/ffxivshop/blob/main/assets/img/hero.svg
 [assets/img/og-card.png]: https://github.com/jaygtel/ffxivshop/blob/main/assets/img/og-card.png
+[assets/img/tales-card.png]: https://github.com/jaygtel/ffxivshop/blob/main/assets/img/tales-card.png
 [src/components/hero.rs]: https://github.com/jaygtel/ffxivshop/blob/main/src/components/hero.rs
 [assets/fonts/]: https://github.com/jaygtel/ffxivshop/tree/main/assets/fonts
 [OFL-Cinzel.txt]: https://github.com/jaygtel/ffxivshop/blob/main/assets/fonts/OFL-Cinzel.txt
