@@ -14,6 +14,7 @@ each of these that has something newer, assigned to you and labelled
 | crates | every crate in `Cargo.lock`, within what `Cargo.toml` allows, like `cargo update` |
 | rust-and-images | the Rust version in `rust-toolchain.toml`, and the rust, nginx and Debian images the `Dockerfile` starts from, with their digests |
 | actions | the actions in `.github/workflows` |
+| ghost | the Ghost and MySQL images in `deploy/ghost/compose.yaml`, with their digests |
 
 Crates and actions are only offered once they've been out for a week, which
 keeps out most hijacked releases, and the nginx and Debian images three days
@@ -21,6 +22,13 @@ after they're pushed. The Rust image and `rust-toolchain.toml` don't wait, so
 they always match. nginx stays on its stable branch, the even versions such as
 1.30 and 1.32: Dependabot skips the odd ones, which are nginx's mainline
 branch.
+
+Ghost and MySQL wait three days as well. MySQL stays on 8.4 and Ghost on 6: a
+new major version of either is planned work, as Ghost only supports MySQL 8,
+and a new Ghost can change what the tales service relies on. Ghost isn't part
+of the releases, so merging its pull request changes nothing on the server
+until you update Ghost there (see
+[Keeping Ghost running][keeping ghost running]).
 
 The [Build check][] builds each pull request. If it passes, look over the
 changes and merge it as usual (see [Making changes][]). Merging one leaves the
@@ -59,6 +67,7 @@ has, so it follows Dependabot's crate updates by itself.
 [Releases]: https://github.com/jaygtel/ffxivshop/wiki/Releases
 [Build check]: https://github.com/jaygtel/ffxivshop/wiki/Build-check
 [Making changes]: https://github.com/jaygtel/ffxivshop/wiki/Making-changes
+[keeping ghost running]: https://github.com/jaygtel/ffxivshop/wiki/Hosting-on-your-server#keeping-ghost-running
 
 [dependabot.yml]: https://github.com/jaygtel/ffxivshop/blob/main/.github/dependabot.yml
 [versions.yml]: https://github.com/jaygtel/ffxivshop/blob/main/.github/workflows/versions.yml
