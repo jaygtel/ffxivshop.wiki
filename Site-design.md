@@ -32,9 +32,9 @@ Firefox) still use it: the `sizes="32x32"` on the ICO's link in
 If the favicon's design changes, remake the ICO too.
 
 ```html
-<link rel="icon" href="favicon.ico" sizes="32x32">
-<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 ```
 
 ## The hero
@@ -71,14 +71,15 @@ coming-soon page (none of it moves with reduced motion).
 
 ## Pages and navigation
 
-The site has three pages: the homepage, aetherandallure.com, which is the
+The site has four pages: the homepage, aetherandallure.com, which is the
 hero; the shop, aetherandallure.com/shop, with the wares, the order, Request a
-craft and Collection; and the contact page, aetherandallure.com/contact, with a
-form for sending you a message (see
+craft and Collection; Tales From Eorzea, aetherandallure.com/tales, Sigrid's
+journal, with each tale on a page of its own (see [Tales][]); and the contact
+page, aetherandallure.com/contact, with a form for sending you a message (see
 [Messages from the contact page][messages from the contact page]). The
 homepage has no navigation bar, so nothing distracts from the hero, and Order
-Now leads to the shop. The footer's Contact link, on every page, is the
-homepage's way to the contact page.
+Now leads to the shop. The footer's Tales and Contact links, on every page,
+are the homepage's way to those pages.
 
 Every other page has the navigation bar at the very top, scrolling away with
 the page: dark glass with a very slight shadow, and a gold line along its foot
@@ -91,13 +92,25 @@ both lead to the homepage.
 Narrower than that, the bar holds only the emblem, which opens the menu: a
 panel framed exactly like the hero's, filling the screen below the bar and
 holding the name, the divider and the page links. While it's open, the top of
-its frame takes the place of the bar's gold line. Tapping the emblem again,
-choosing a page or pressing Escape closes it, and the page behind it doesn't
-scroll while it's open.
+its frame takes the place of the bar's gold line. On short screens, such as
+phones on their side, it lists the pages side by side, so all four fit.
+Tapping the emblem again, choosing a page or pressing Escape closes it, and
+the page behind it doesn't scroll while it's open.
 
 The contact page is one window, "Send me a message", in a narrower column
 than the shop's, with the footer under it. The name and email sit side by
 side where the form is wide enough, and one above the other on phones.
+
+The Tales page has Sigrid's line under its title, then a card for each tale,
+newest first, 12 at a time, with an **Older tales** button for the rest. Each
+card is a small gold-framed window with the tale's picture, its title, date,
+reading time and summary, and the whole card opens the tale. The cards sit one
+to a row on phones, two on tablets and three on wide screens. A tale's page is
+one window, with its text in a column about 70 characters wide. Its pictures
+are framed in gold, and its galleries, quotes, callouts and dividers are drawn
+in the site's own colours. Sigrid's profile and the tales either side of it
+come at its foot. A tale with spoilers opens behind a note, "This tale has
+spoilers.", until **Show the tale** is chosen.
 
 Moving between pages doesn't reload the site, so the order, the search, the
 sort and a message being written stay as they were, and Back and Forward work
@@ -109,7 +122,7 @@ menu in [`src/components/site_nav.rs`][src/components/site_nav.rs].
 1. Add the page's file to `src/pages/`. In `src/pages/mod.rs`, add a `mod`
    and a `pub use` line for it, and add its name and address to `PAGES`,
    which puts it in the navigation. `PAGES` has its length in its type
-   (`[(&str, &str); 3]`), so raise that number by one.
+   (`[(&str, &str); 4]`), so raise that number by one.
 2. Add its route to `src/app.rs`, beside the others:
 
    ```rust
@@ -138,25 +151,31 @@ when the link is shared on Discord and elsewhere: the coming-soon page's
 preview card, with the shop's name, «Master Artisan», the tagline and the web
 address.
 
+[`assets/img/tales-card.png`][assets/img/tales-card.png] is the Tales card,
+made the same way, with "Tales From Eorzea", Sigrid's line and the Tales
+page's address. It's the preview image for the Tales page, and for any tale
+without a picture of its own (see [Link previews][link previews]).
+
 ## Back to top button
 
-On the shop page, once the first screen has scrolled away, a **Back to top**
-button fades into the bottom-right corner. On wide windows (about 1376px and
-up) the margin beside the page has room for it, so it shows straight away. On
-narrower windows it would cover the page as it scrolls past, so it waits until
-you reach the very bottom, where it sits in the empty space below the footer.
-It's always hidden on the first screen, on the homepage, and whenever the page
-is stacked (960px wide and under).
+On the shop page and each tale's page, once the first screen has scrolled
+away, a **Back to top** button fades into the bottom-right corner. On wide
+windows (about 1376px and up for the shop, and about 1180px for a tale, whose
+window is narrower) the margin beside the page has room for it, so it shows
+straight away. On narrower windows it would cover the page as it scrolls past,
+so it waits until you reach the very bottom, where it sits in the empty space
+below the footer. It's always hidden on the first screen, on the homepage, and
+whenever the page is stacked (960px wide and under).
 
 The button is built in [`src/components/back_to_top.rs`][src/components/back_to_top.rs].
 
 ## Lettering and licences
 
-The letterforms in `hero.svg`, `og-card.png` and the intro are drawn from
-Cinzel and Cormorant Garamond. The fonts keep their own SIL Open Font License,
-which covers the fonts, not the artwork drawn with them.
+The letterforms in `hero.svg`, `og-card.png`, `tales-card.png` and the intro
+are drawn from Cinzel and Cormorant Garamond. The fonts keep their own SIL Open
+Font License, which covers the fonts, not the artwork drawn with them.
 
-The emblem, favicons, hero picture, link preview image, corner pieces and
+The emblem, favicons, hero picture, link preview images, corner pieces and
 divider are © 2026 Jason Telford, all rights reserved: unlike the code that
 draws them, they aren't under the BSD licence. See [License and credits][].
 
@@ -164,6 +183,8 @@ Where all these files live, and where the build puts them, is on [Assets][].
 
 [License and credits]: https://github.com/jaygtel/ffxivshop/wiki/License-and-credits
 [Assets]: https://github.com/jaygtel/ffxivshop/wiki/Assets
+[Tales]: https://github.com/jaygtel/ffxivshop/wiki/Tales
+[link previews]: https://github.com/jaygtel/ffxivshop/wiki/Tales#link-previews
 
 [src/components/sky.rs]: https://github.com/jaygtel/ffxivshop/blob/main/src/components/sky.rs
 [src/components/hero.rs]: https://github.com/jaygtel/ffxivshop/blob/main/src/components/hero.rs
@@ -180,6 +201,7 @@ Where all these files live, and where the build puts them, is on [Assets][].
 [assets/img/favicon.ico]: https://github.com/jaygtel/ffxivshop/blob/main/assets/img/favicon.ico
 [assets/img/hero.svg]: https://github.com/jaygtel/ffxivshop/blob/main/assets/img/hero.svg
 [assets/img/og-card.png]: https://github.com/jaygtel/ffxivshop/blob/main/assets/img/og-card.png
+[assets/img/tales-card.png]: https://github.com/jaygtel/ffxivshop/blob/main/assets/img/tales-card.png
 [assets/js/intro.js]: https://github.com/jaygtel/ffxivshop/blob/main/assets/js/intro.js
 [index.html]: https://github.com/jaygtel/ffxivshop/blob/main/index.html
 [shop.toml]: https://github.com/jaygtel/ffxivshop/blob/main/shop.toml
