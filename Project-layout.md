@@ -4,25 +4,26 @@ to read more about it.
 | Path | What it's for | More |
 | --- | --- | --- |
 | [`shop.toml`][shop.toml] | the shop's details: edit this | [Editing the shop][] |
-| [`Dockerfile`][Dockerfile] | the dev container and the server's three images (nine stages), from base images pinned by digest | [Developing in the dev container][], [Hosting on your server][] |
-| [`compose.yaml`][compose.yaml] | runs the site, the prices service and the orders service on your server, from their images on Docker Hub; each release has a copy with its images pinned | [Hosting on your server][], [Updating the site][] |
+| [`Dockerfile`][Dockerfile] | the dev container and the server's four images (eleven stages), from base images pinned by digest | [Developing in the dev container][], [Hosting on your server][] |
+| [`compose.yaml`][compose.yaml] | runs the site, the prices service, the orders service and the tales service on your server, from their images on Docker Hub; each release has a copy with its images pinned | [Hosting on your server][], [Updating the site][] |
 | [`deploy/details.sh`][deploy/details.sh] | writes your Discord name and email, and whether the shop is open, from `.env` into `/details.json` each time the site's container starts | [The container][the container] |
 | [`deploy/nginx.conf`][deploy/nginx.conf] | the web server's settings, inside the site's container | [The container][the container] |
-| [`deploy/traefik/`][deploy/traefik/] | the Traefik route for aetherandallure.com | [The Traefik config][the traefik config] |
-| [`.env.example`][.env.example] | template for `.env` (your Discord name and email, the settings for orders and contact messages, and the Postmark token) | [Settings and secrets][] |
+| [`deploy/traefik/`][deploy/traefik/] | the Traefik routes for aetherandallure.com, and for Ghost at cms.aetherandallure.com | [The Traefik config][the traefik config], [Ghost][ghost] |
+| [`deploy/ghost/`][deploy/ghost/] | Ghost and its MySQL database, where you write Tales From Eorzea: their own Compose file and `.env` template, apart from the shop's releases | [Ghost][ghost] |
+| [`.env.example`][.env.example] | template for `.env` (your Discord name and email, the settings for orders and contact messages, the Postmark token and Ghost's Content API key) | [Settings and secrets][] |
 | [`.gitignore`][.gitignore] | keeps `.env`, build output and a few other local files out of git | [Settings and secrets][] |
 | [`.dockerignore`][.dockerignore] | keeps `.env` and other files out of Docker builds | [Settings and secrets][] |
 | [`.devcontainer/`][.devcontainer/] | dev container settings and setup script | [Developing in the dev container][] |
 | [`.zed/`][.zed/] | Zed project settings and tasks | [Day to day][day to day] |
 | [`.github/workflows/`][.github/workflows/] | the build check GitHub runs on pull requests into `main`, the Release workflow, and the weekly versions check | [Build check][], [Releases][], [Keeping up to date][] |
 | [`.github/scripts/`][.github/scripts/] | the versions check, and the Release workflow's check of the version and its copy of `compose.yaml` with the images pinned | [Keeping up to date][], [Releases][] |
-| [`.github/dependabot.yml`][.github/dependabot.yml] | Dependabot's weekly updates to the crates, Rust, base images and actions | [Keeping up to date][] |
+| [`.github/dependabot.yml`][.github/dependabot.yml] | Dependabot's weekly updates to the crates, Rust, base images, actions, and Ghost's images | [Keeping up to date][] |
 | [`.github/release.yml`][.github/release.yml] | how a release's notes are sorted | [Releases][] |
 | [`.githooks/`][.githooks/] | the git hook that guards your own `main` branch | [Your own main branch][] |
 | [`rust-toolchain.toml`][rust-toolchain.toml] | the Rust version and components | [What's in the container][whats in the container] |
 | [`rustfmt.toml`][rustfmt.toml] | how rustfmt formats the code | [Day to day][day to day] |
-| [`Cargo.toml`][Cargo.toml], [`Cargo.lock`][Cargo.lock] | the Rust packages (the site, shop-tools and the orders service), the version of each release, and the exact crate versions | [Releases][] |
-| [`index.html`][index.html], [`Trunk.toml`][Trunk.toml] | page shell, and Trunk's build and `trunk serve` settings | [Assets][], [Trying orders by email][trying orders by email] |
+| [`Cargo.toml`][Cargo.toml], [`Cargo.lock`][Cargo.lock] | the Rust packages (the site, shop-tools, the orders service and the tales service), the version of each release, and the exact crate versions | [Releases][] |
+| [`index.html`][index.html], [`Trunk.toml`][Trunk.toml] | page shell, and Trunk's build and `trunk serve` settings | [Assets][], [Trying orders by email][trying orders by email], [Trying the Tales pages][trying the tales pages] |
 | [`build.rs`][build.rs] | checks `shop.toml` at build time | [Editing the shop][] |
 | [`src/main.rs`][src/main.rs] | starts the site | |
 | [`src/app.rs`][src/app.rs] | puts the site together: the sky, the navigation bar and the page for the address | [Pages and navigation][pages and navigation] |
@@ -33,14 +34,16 @@ to read more about it.
 | [`src/order.rs`][src/order.rs] | the visitor's order, and the message they copy | [Visitor orders][] |
 | [`src/basket.rs`][src/basket.rs] | the order's sums and checks, shared with the orders service | [Visitor orders][] |
 | [`src/message.rs`][src/message.rs] | a message from the contact page and its checks, shared with the orders service | [Messages from the contact page][messages from the contact page] |
-| [`src/browser.rs`][src/browser.rs] | small wrappers around the browser features the site uses, sending orders and messages included | |
-| [`src/pages/`][src/pages/] | the pages: the homepage, the shop and the contact page | [Pages and navigation][pages and navigation] |
+| [`src/tales.rs`][src/tales.rs] | a tale and its card, and the Tales pages' addresses and titles, shared with the tales service | [Tales][] |
+| [`src/browser.rs`][src/browser.rs] | small wrappers around the browser features the site uses, sending orders and messages and reading the tales included | |
+| [`src/pages/`][src/pages/] | the pages: the homepage, the shop, the Tales pages and the contact page | [Pages and navigation][pages and navigation] |
 | [`src/components/`][src/components/] | the parts of the pages, the navigation bar included | [Site design][] |
 | [`assets/`][assets/] | stylesheet, fonts, images (the emails' too) and the intro, by type | [Assets][] |
 | [`tools/`][tools/] | shop-tools: looks items up, and works out prices from the market board | [Adding items][] |
 | [`orders/`][orders/] | the orders service, which emails the orders sent with **Send by email** and the contact page's messages | [The orders service][the orders service] |
+| [`tales/`][tales/] | the tales service, which reads Tales From Eorzea from Ghost for the Tales pages | [The tales service][the tales service] |
 | [`LICENSE`][LICENSE] | the BSD 3-Clause License, which covers the code | [License and credits][] |
-| [`docs/`][docs/] | the [README][docs/README.md], and [`NOTICE.md`][docs/NOTICE.md], which lists what falls under each licence: the code, the artwork and branding, the fonts and the game material | [License and credits][], [Documents][documents] |
+| [`docs/`][docs/] | the [README][docs/README.md], and [`NOTICE.md`][docs/NOTICE.md], which lists what falls under each licence: the code, the artwork and branding, the tales, the fonts and the game material | [License and credits][], [Documents][documents] |
 
 [Editing the shop]: https://github.com/jaygtel/ffxivshop/wiki/Editing-the-shop
 [Adding items]: https://github.com/jaygtel/ffxivshop/wiki/Adding-items
@@ -59,8 +62,12 @@ to read more about it.
 [the traefik config]: https://github.com/jaygtel/ffxivshop/wiki/Hosting-on-your-server#the-traefik-config
 [the container]: https://github.com/jaygtel/ffxivshop/wiki/Hosting-on-your-server#the-container
 [the orders service]: https://github.com/jaygtel/ffxivshop/wiki/Hosting-on-your-server#the-orders-service
+[the tales service]: https://github.com/jaygtel/ffxivshop/wiki/Hosting-on-your-server#the-tales-service
+[ghost]: https://github.com/jaygtel/ffxivshop/wiki/Hosting-on-your-server#ghost
 [prices from the market board]: https://github.com/jaygtel/ffxivshop/wiki/Adding-items#prices-from-the-market-board
 [trying orders by email]: https://github.com/jaygtel/ffxivshop/wiki/Developing-in-the-dev-container#trying-orders-by-email
+[trying the tales pages]: https://github.com/jaygtel/ffxivshop/wiki/Developing-in-the-dev-container#trying-the-tales-pages
+[Tales]: https://github.com/jaygtel/ffxivshop/wiki/Tales
 [Site design]: https://github.com/jaygtel/ffxivshop/wiki/Site-design
 [Assets]: https://github.com/jaygtel/ffxivshop/wiki/Assets
 [License and credits]: https://github.com/jaygtel/ffxivshop/wiki/License-and-credits
@@ -72,6 +79,7 @@ to read more about it.
 [compose.yaml]: https://github.com/jaygtel/ffxivshop/blob/main/compose.yaml
 [deploy/nginx.conf]: https://github.com/jaygtel/ffxivshop/blob/main/deploy/nginx.conf
 [deploy/traefik/]: https://github.com/jaygtel/ffxivshop/tree/main/deploy/traefik
+[deploy/ghost/]: https://github.com/jaygtel/ffxivshop/tree/main/deploy/ghost
 [deploy/details.sh]: https://github.com/jaygtel/ffxivshop/blob/main/deploy/details.sh
 [.env.example]: https://github.com/jaygtel/ffxivshop/blob/main/.env.example
 [.gitignore]: https://github.com/jaygtel/ffxivshop/blob/main/.gitignore
@@ -99,6 +107,7 @@ to read more about it.
 [src/order.rs]: https://github.com/jaygtel/ffxivshop/blob/main/src/order.rs
 [src/basket.rs]: https://github.com/jaygtel/ffxivshop/blob/main/src/basket.rs
 [src/message.rs]: https://github.com/jaygtel/ffxivshop/blob/main/src/message.rs
+[src/tales.rs]: https://github.com/jaygtel/ffxivshop/blob/main/src/tales.rs
 [src/browser.rs]: https://github.com/jaygtel/ffxivshop/blob/main/src/browser.rs
 [src/pages/]: https://github.com/jaygtel/ffxivshop/tree/main/src/pages
 [src/components/]: https://github.com/jaygtel/ffxivshop/tree/main/src/components
@@ -106,6 +115,7 @@ to read more about it.
 [assets/]: https://github.com/jaygtel/ffxivshop/tree/main/assets
 [tools/]: https://github.com/jaygtel/ffxivshop/tree/main/tools
 [orders/]: https://github.com/jaygtel/ffxivshop/tree/main/orders
+[tales/]: https://github.com/jaygtel/ffxivshop/tree/main/tales
 [LICENSE]: https://github.com/jaygtel/ffxivshop/blob/main/LICENSE
 [docs/]: https://github.com/jaygtel/ffxivshop/tree/main/docs
 [docs/README.md]: https://github.com/jaygtel/ffxivshop/blob/main/docs/README.md
