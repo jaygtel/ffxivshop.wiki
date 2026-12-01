@@ -9,7 +9,7 @@ your other sites. Nothing in this project requests, renews or stores
 certificates. The server runs the images GitHub builds for each published
 release, pulled from Docker Hub (see [Releases][]). It never builds anything
 or keeps a copy of the repository, so it only needs Docker and curl. There are
-three containers:
+four containers:
 
 - **the site** (`aether-allure-site`): nginx serving the built site (see
   [The container][the container]);
@@ -17,10 +17,17 @@ three containers:
   the market board every week (see [The prices service][the prices service]);
 - **the orders service** (`aether-allure-orders`): emails the orders sent with
   **Send by email**, and the messages sent from the contact page (see
-  [The orders service][the orders service]).
+  [The orders service][the orders service]);
+- **the tales service** (`aether-allure-tales`): reads Tales From Eorzea from
+  Ghost for the site's Tales pages (see [The tales service][the tales service]).
 
-Only the site joins Traefik's network. The other two stay on the project's own
-network, which Compose makes, so nothing outside can reach them.
+The site joins Traefik's network, so Traefik can reach it. The tales service
+joins it too, but only to reach Ghost: Traefik has no route to it. The prices
+and orders services stay on the project's own network, which Compose makes,
+so nothing outside can reach them.
+
+Ghost, where you write the tales, runs beside them with its database, as a
+Compose project of its own (see [Ghost][ghost]).
 
 ## What you need
 
@@ -45,6 +52,9 @@ network, which Compose makes, so nothing outside can reach them.
     come from, confirmed in Postmark;
   - the server able to connect out to Postmark on port 587, or on 2525 if your
     host blocks 587 (set `POSTMARK_SMTP_PORT=2525` in `.env`).
+- For Tales From Eorzea, Ghost and its database, set up as described in
+  [Ghost][ghost], with a proxied `cms` DNS record in Cloudflare and a Postmark
+  server of their own for Ghost's emails.
 
 ## First deploy
 
@@ -70,12 +80,14 @@ Fill in your details and the email settings in `.env` (see
 docker compose up -d
 ```
 
-Docker pulls the three images from Docker Hub and starts them. Nothing is
+Docker pulls the four images from Docker Hub and starts them. Nothing is
 built on the server. If SHOP_DISCORD or SHOP_EMAIL isn't set in `.env`, a
 sample shop (`demo = true`) shows the example from [`shop.toml`][shop.toml] in
 its place, and a live shop (`demo = false`) leaves it out. Either way, the
 site's log says which: fill them in in `.env` and run `docker compose up -d`
-again.
+again. In the same way, until `GHOST_CONTENT_API_KEY` is set, the Tales pages
+say the tales cannot be loaded, and the tales service's log says why (see
+[Settings and secrets][tales settings]).
 
 The site's container joins your existing `traefik_proxy` network and publishes
 no ports on the server; Traefik reaches it by name through Docker's DNS (this
@@ -96,6 +108,7 @@ curl -I https://aetherandallure.com
 docker compose logs site     # which shop details the page was given
 docker compose logs prices   # the prices it worked out
 docker compose logs orders   # should say it's taking orders and messages
+docker compose logs tales    # should say it's answering the Tales pages
 ```
 
 If Traefik answers with "Bad Gateway", check that the site can be reached by
@@ -120,6 +133,9 @@ Both routers have `tls: {}` and no `certResolver`, so Traefik serves the
 certificate it already has and never contacts Let's Encrypt. If your HTTPS
 entry point has a different name, change `websecure` in the file.
 
+Ghost's routes, for `cms.aetherandallure.com`, are in a file of their own,
+[`deploy/traefik/cms.yml`][deploy/traefik/cms.yml] (see [Ghost][ghost]).
+
 ## The container
 
 - nginx (`nginx/nginx-unprivileged`, Alpine, at the version on the `site`
@@ -143,6 +159,10 @@ entry point has a different name, change `websecure` in the file.
 - Passes `/api/order` and `/api/contact` on to the orders service. If that's
   down, an order or a message gets an error, and the page says it could not
   be sent
+- Passes `/tales`, each tale's page (`/tales/<slug>`), their pictures and
+  `/api/tales/` on to the tales service, which says for itself how long
+  browsers keep what it sends. If that's down, the Tales pages say the tales
+  cannot be loaded, answered as 503 so search engines come back later
 - Lets other sites load the fonts, so the emails can use them
 - Has a health check, and its logs are capped at 30 MB
 
@@ -196,22 +216,161 @@ Two things about Postmark:
 - Each order and each message is one email, and counts towards your
   Postmark plan.
 
+## The tales service
+
+`aether-allure-tales` gives the site its Tales pages (see [Tales][]). It reads
+the published tales from Ghost's Content API and cleans them. Then it answers
+the cards and tales the pages show, and their pictures, which the site's nginx
+passes on to it. It also writes each Tales page's own title, description and
+link-preview tags into the site's `index.html`, so a shared tale shows its own
+title, summary and picture.
+
+- Its settings come from `.env` (see [Settings and secrets][tales settings]).
+  Until `GHOST_CONTENT_API_KEY` is set, the Tales pages say the tales cannot
+  be loaded
+- It's the only container given the key
+- Reaches Ghost by name on the `traefik_proxy` network, at
+  `http://aether-allure-ghost:2368`. Traefik has no route to it, so nothing
+  reaches it from outside
+- Keeps each answer from Ghost for a minute, so a tale shows up, changes or
+  goes within a minute of publishing, editing or unpublishing it. If Ghost
+  can't be reached, it keeps showing what it last read, for up to a day
+- Only asks Ghost for tales it knows are published, so mistyped addresses
+  never count against Ghost's limit on failed requests
+- Browsers keep the pictures for a year, as a picture's address changes
+  whenever the picture does. They check the cards and tales on every visit.
+  Those answers say `X-Robots-Tag: noindex`, and the pages carry their own
+  canonical address, so search engines list the pages instead
+- Runs as a non-root user with a read-only filesystem, and only reaches out to
+  Ghost
+- `docker compose logs tales` shows when it couldn't read the tales, and why
+
+## Ghost
+
+You write Tales From Eorzea in Ghost, at `https://cms.aetherandallure.com/ghost`
+(see [Tales][]). Ghost and its MySQL database run as a Compose project of their
+own, from [`deploy/ghost/`][deploy/ghost], apart from the shop's releases, the
+way Traefik is:
+
+```text
+browser ─HTTPS─▶ Cloudflare ─HTTPS─▶ Traefik (websecure) ─HTTP─▶ aether-allure-ghost:2368
+```
+
+Traefik only lets Ghost's editor, previews and uploads through (see
+[`deploy/traefik/cms.yml`][deploy/traefik/cms.yml]). Every other address on
+cms.aetherandallure.com goes to aetherandallure.com/tales, and an address with
+one part, such as `/the-first-tale/`, to that tale's page, so Ghost's own
+website never shows. Every answer from cms.aetherandallure.com says
+`X-Robots-Tag: noindex, nofollow`, so search engines leave it out.
+
+### Setting it up
+
+1. In Postmark, make a server for Ghost (Tales CMS, say) and turn on SMTP for
+   its transactional stream. Ghost signs in with that server's Server Token,
+   from its API Tokens tab.
+2. In Cloudflare, add a `cms` DNS record, a CNAME to `aetherandallure.com`,
+   proxied. Then add a Cache Rule (Caching → Cache Rules) for Hostname equals
+   `cms.aetherandallure.com`, set to Bypass cache, so Cloudflare never keeps a
+   copy of anything from Ghost, such as the files behind its access code.
+3. Make Ghost's folder and its `.env`:
+
+   ```sh
+   mkdir -p /opt/docker/tales
+   cd /opt/docker/tales
+   curl -fsSLO https://raw.githubusercontent.com/jaygtel/ffxivshop/main/deploy/ghost/compose.yaml
+   curl -fsSL -o .env https://raw.githubusercontent.com/jaygtel/ffxivshop/main/deploy/ghost/.env.example
+   chmod 600 .env
+   ```
+
+   Fill in `.env` as its comments say: two long random passwords for the
+   database (`openssl rand -hex 32` makes one), the Server Token in both
+   `GHOST_SMTP_USER` and `GHOST_SMTP_PASS`, and `GHOST_MAIL_FROM`, the sender
+   of Ghost's emails, on a domain you've confirmed in Postmark. MySQL only
+   reads the passwords when it first sets up, so keep a copy of `.env` with
+   your backups.
+4. Start it. The first start sets up the database, which takes a minute or
+   two:
+
+   ```sh
+   docker compose up -d
+   docker compose ps     # both should end in (healthy)
+   ```
+
+5. Give Traefik Ghost's routes:
+
+   ```sh
+   curl -fsSL -o /path/to/traefik/dynamic/cms.yml https://raw.githubusercontent.com/jaygtel/ffxivshop/main/deploy/traefik/cms.yml
+   ```
+
+6. Open `https://cms.aetherandallure.com/ghost` straight away and make your
+   account. Until you do, anyone who opens it can.
+
+### Ghost's settings
+
+Once you're signed in, change these in Ghost's settings (Ghost's own choice in
+brackets):
+
+- **Site timezone:** Europe/London (UTC), so each tale's date is the day it
+  went out in London.
+- **Membership → Access:** make the site private, with an access code only
+  you know (public). Previews of tales then ask for the code, and the editor
+  enters it for you. Let nobody subscribe and nobody comment (anyone can do
+  both).
+- **Membership → Analytics:** turn off outbound link tagging, which would add
+  `?ref=cms.aetherandallure.com` to the links in your tales, and member
+  sources and email opens and clicks (all on).
+- **Growth:** turn off Network and Ghost Explore (both on).
+- **Advanced → Integrations:** add a custom integration called Tales service.
+  Its **Content API key** goes in the shop's `.env`, as
+  `GHOST_CONTENT_API_KEY` (see [Settings and secrets][tales settings]), and is
+  all the tales service needs. Its Admin API key isn't used.
+- Delete Ghost's sample post and page (Coming soon, and About this site).
+  They're published, so they would show on the Tales page.
+
+### Keeping Ghost running
+
+- Ghost emails you a code when you sign in from a new browser or device. If
+  codes stop arriving, check the activity of Ghost's server in Postmark.
+- Dependabot offers newer Ghost and MySQL images in one pull request (see
+  [Keeping up to date][]). Merging it changes nothing on the server until you
+  back up, then fetch the compose file again and pull:
+
+  ```sh
+  cd /opt/docker/tales
+  curl -fsSLO https://raw.githubusercontent.com/jaygtel/ffxivshop/main/deploy/ghost/compose.yaml
+  docker compose pull && docker compose up -d
+  ```
+
+- Your tales, their pictures and Ghost's settings live in the project's two
+  volumes, `aether-allure-ghost_ghost-db` and
+  `aether-allure-ghost_ghost-content`, not in git. Back both up somewhere
+  other than the server. Ghost's own export (Settings → Advanced) is a handy
+  extra copy of the words, though not of the pictures.
+- `docker compose logs ghost` shows Ghost's log.
+
 [Releases]: https://github.com/jaygtel/ffxivshop/wiki/Releases
 [Settings and secrets]: https://github.com/jaygtel/ffxivshop/wiki/Settings-and-secrets
 [open, busy or closed]: https://github.com/jaygtel/ffxivshop/wiki/Settings-and-secrets#open-busy-or-closed
 [secrets]: https://github.com/jaygtel/ffxivshop/wiki/Settings-and-secrets#secrets
 [orders by email]: https://github.com/jaygtel/ffxivshop/wiki/Settings-and-secrets#orders-by-email
+[tales settings]: https://github.com/jaygtel/ffxivshop/wiki/Settings-and-secrets#tales-from-eorzea
 [Updating the site]: https://github.com/jaygtel/ffxivshop/wiki/Updating-the-site
+[Keeping up to date]: https://github.com/jaygtel/ffxivshop/wiki/Keeping-up-to-date
+[Tales]: https://github.com/jaygtel/ffxivshop/wiki/Tales
 [Visitor orders]: https://github.com/jaygtel/ffxivshop/wiki/Visitor-orders
 [messages from the contact page]: https://github.com/jaygtel/ffxivshop/wiki/Visitor-orders#messages-from-the-contact-page
 [prices from the market board]: https://github.com/jaygtel/ffxivshop/wiki/Adding-items#prices-from-the-market-board
 [the container]: https://github.com/jaygtel/ffxivshop/wiki/Hosting-on-your-server#the-container
 [the prices service]: https://github.com/jaygtel/ffxivshop/wiki/Hosting-on-your-server#the-prices-service
 [the orders service]: https://github.com/jaygtel/ffxivshop/wiki/Hosting-on-your-server#the-orders-service
+[the tales service]: https://github.com/jaygtel/ffxivshop/wiki/Hosting-on-your-server#the-tales-service
+[ghost]: https://github.com/jaygtel/ffxivshop/wiki/Hosting-on-your-server#ghost
 
 [shop.toml]: https://github.com/jaygtel/ffxivshop/blob/main/shop.toml
 [compose.yaml]: https://github.com/jaygtel/ffxivshop/blob/main/compose.yaml
 [deploy/traefik/aether-allure.yml]: https://github.com/jaygtel/ffxivshop/blob/main/deploy/traefik/aether-allure.yml
+[deploy/traefik/cms.yml]: https://github.com/jaygtel/ffxivshop/blob/main/deploy/traefik/cms.yml
+[deploy/ghost]: https://github.com/jaygtel/ffxivshop/tree/main/deploy/ghost
 [Dockerfile]: https://github.com/jaygtel/ffxivshop/blob/main/Dockerfile
 [deploy/nginx.conf]: https://github.com/jaygtel/ffxivshop/blob/main/deploy/nginx.conf
 [deploy/details.sh]: https://github.com/jaygtel/ffxivshop/blob/main/deploy/details.sh
