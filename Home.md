@@ -1,11 +1,13 @@
 The website for **Aether & Allure**, Sigrid Halvorsen's crafting shop in
-FINAL FANTASY XIV, at [aetherandallure.com][aetherandallure.com]. It's written
-in Rust and compiled to WebAssembly with [Leptos][Leptos], built with
-[Trunk][Trunk], and runs in Docker containers on your own server. The code is
-kept on [GitHub][repository].
+FINAL FANTASY XIV, at [aetherandallure.com][aetherandallure.com], and for
+**Tales From Eorzea**, her journal of her journey through Evercold. It's
+written in Rust and compiled to WebAssembly with [Leptos][Leptos], built with
+[Trunk][Trunk], and runs in Docker containers on your own server. The tales
+are written in [Ghost][Ghost], which runs beside it. The code is kept on
+[GitHub][repository].
 
-This wiki explains how to edit the shop, work on the site and run it on your
-server. Every page is also listed in the sidebar.
+This wiki explains how to edit the shop, write tales, work on the site and run
+it on your server. Every page is also listed in the sidebar.
 
 ## The shop
 
@@ -13,9 +15,15 @@ server. Every page is also listed in the sidebar.
 | --- | --- |
 | [Editing the shop][] | What each part of [`shop.toml`][shop.toml] controls, prices, ready times and going live |
 | [Adding items][] | Looking items up, and setting prices from the market board, with shop-tools |
-| [Settings and secrets][] | `.env`: your Discord name and email, whether the shop is open, the settings for orders by email and the contact page, and the Postmark token |
+| [Settings and secrets][] | `.env`: your Discord name and email, whether the shop is open, the settings for orders by email and the contact page, the Postmark token and Ghost's Content API key |
 | [Item links and icons][] | Eorzea Database links, tooltips, icons and where the item data comes from |
 | [Visitor orders][] | How a visitor's order is kept in their browser, then sent by email or copied for Discord, and how the contact page's messages reach you |
+
+## Tales From Eorzea
+
+| Page | What it covers |
+| --- | --- |
+| [Tales][] | Writing, previewing and publishing a tale in Ghost, spoilers, and link previews |
 
 ## Working on the site
 
@@ -32,7 +40,7 @@ server. Every page is also listed in the sidebar.
 
 | Page | What it covers |
 | --- | --- |
-| [Hosting on your server][] | What the server needs, the first deploy, Traefik, and the site, prices and orders containers |
+| [Hosting on your server][] | What the server needs, the first deploy, Traefik, the site, prices, orders and tales containers, and Ghost |
 | [Releases][] | Version numbers, making a release, and what keeps it safe |
 | [Updating the site][] | Putting a new release live, opening and closing the shop, going back to an earlier one, and the logs |
 
@@ -40,16 +48,17 @@ server. Every page is also listed in the sidebar.
 
 | Page | What it covers |
 | --- | --- |
-| [Site design][] | The look, fonts, logo, icons, hero, intro and link preview image, the pages and the navigation |
+| [Site design][] | The look, fonts, logo, icons, hero, intro and link preview images, the pages and the navigation |
 | [Assets][] | Where the site's files live, and where the build puts them |
 | [Project layout][] | What each file and folder in the repository is for |
-| [License and credits][] | Which licence covers the code, the art and branding, the fonts and the game material |
+| [License and credits][] | Which licence covers the code, the art and branding, the tales, the fonts and the game material |
 
 [Editing the shop]: https://github.com/jaygtel/ffxivshop/wiki/Editing-the-shop
 [Adding items]: https://github.com/jaygtel/ffxivshop/wiki/Adding-items
 [Settings and secrets]: https://github.com/jaygtel/ffxivshop/wiki/Settings-and-secrets
 [Item links and icons]: https://github.com/jaygtel/ffxivshop/wiki/Item-links-and-icons
 [Visitor orders]: https://github.com/jaygtel/ffxivshop/wiki/Visitor-orders
+[Tales]: https://github.com/jaygtel/ffxivshop/wiki/Tales
 [Developing in the dev container]: https://github.com/jaygtel/ffxivshop/wiki/Developing-in-the-dev-container
 [Running it without the container]: https://github.com/jaygtel/ffxivshop/wiki/Running-it-without-the-container
 [Making changes]: https://github.com/jaygtel/ffxivshop/wiki/Making-changes
@@ -70,3 +79,4 @@ server. Every page is also listed in the sidebar.
 [aetherandallure.com]: https://aetherandallure.com
 [Leptos]: https://leptos.dev
 [Trunk]: https://trunkrs.dev
+[Ghost]: https://ghost.org
