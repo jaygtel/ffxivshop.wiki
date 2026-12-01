@@ -1,6 +1,6 @@
 `.env` holds your shop details that shouldn't live in the code, whether the
-shop takes orders, the settings for orders by email and the contact page, and
-the project's secrets. Make it from the template,
+shop takes orders, the settings for orders by email, the contact page and
+Tales From Eorzea, and the project's secrets. Make it from the template,
 [`.env.example`][.env.example], on your computer and on the server, then fill
 in the values:
 
@@ -153,6 +153,36 @@ settings, the orders service reads these when it starts, so on the server run
 `docker compose up -d` after changing them. On your computer it only needs the
 two addresses, and saves each message to a file.
 
+## Tales From Eorzea
+
+These tell the tales service how to read the tales from Ghost (see [Tales][]
+and [Hosting on your server][the tales service]):
+
+```dotenv
+GHOST_CONTENT_API_KEY=your-content-api-key
+GHOST_URL=
+```
+
+- `GHOST_CONTENT_API_KEY` is the Content API key of the Tales service
+  integration in Ghost (Settings → Advanced → Integrations → Tales service).
+  Until it's set, the Tales pages say the tales cannot be loaded, and the
+  tales service's log says so.
+- Ghost makes Content API keys safe to show in a browser, as they can only
+  read what's published. This one stays on the server anyway: only the tales
+  service's container is given it, when it starts, and it never goes into an
+  image or the page.
+- `GHOST_URL` is optional: where the tales service reads Ghost. Left out, it's
+  Ghost's own container on the server, `http://aether-allure-ghost:2368`. On
+  your computer, the "tales service" task reads Ghost through
+  `https://cms.aetherandallure.com` instead (see
+  [Developing in the dev container][trying the tales pages]).
+- The tales service reads these when it starts, so on the server run
+  `docker compose up -d` after changing them.
+
+Ghost's own settings, such as its database passwords and its Postmark token,
+aren't in this `.env`. They're in Ghost's own, in Ghost's folder (see
+[Hosting on your server][ghost]).
+
 ## Secrets
 
 The project has one secret, `POSTMARK_SERVER_TOKEN`: the token the orders
@@ -179,6 +209,10 @@ own config. Never copy them into this repository.
 [Visitor orders]: https://github.com/jaygtel/ffxivshop/wiki/Visitor-orders
 [trying orders by email]: https://github.com/jaygtel/ffxivshop/wiki/Developing-in-the-dev-container#trying-orders-by-email
 [messages from the contact page]: https://github.com/jaygtel/ffxivshop/wiki/Visitor-orders#messages-from-the-contact-page
+[Tales]: https://github.com/jaygtel/ffxivshop/wiki/Tales
+[the tales service]: https://github.com/jaygtel/ffxivshop/wiki/Hosting-on-your-server#the-tales-service
+[ghost]: https://github.com/jaygtel/ffxivshop/wiki/Hosting-on-your-server#ghost
+[trying the tales pages]: https://github.com/jaygtel/ffxivshop/wiki/Developing-in-the-dev-container#trying-the-tales-pages
 
 [.env.example]: https://github.com/jaygtel/ffxivshop/blob/main/.env.example
 [.gitignore]: https://github.com/jaygtel/ffxivshop/blob/main/.gitignore
