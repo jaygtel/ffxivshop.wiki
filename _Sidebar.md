@@ -8,6 +8,10 @@
 - [Item links and icons][]
 - [Visitor orders][]
 
+**Tales From Eorzea**
+
+- [Tales][]
+
 **Working on the site**
 
 - [Developing in the dev container][]
@@ -41,6 +45,7 @@
 [Settings and secrets]: https://github.com/jaygtel/ffxivshop/wiki/Settings-and-secrets
 [Item links and icons]: https://github.com/jaygtel/ffxivshop/wiki/Item-links-and-icons
 [Visitor orders]: https://github.com/jaygtel/ffxivshop/wiki/Visitor-orders
+[Tales]: https://github.com/jaygtel/ffxivshop/wiki/Tales
 [Developing in the dev container]: https://github.com/jaygtel/ffxivshop/wiki/Developing-in-the-dev-container
 [Running it without the container]: https://github.com/jaygtel/ffxivshop/wiki/Running-it-without-the-container
 [Making changes]: https://github.com/jaygtel/ffxivshop/wiki/Making-changes
