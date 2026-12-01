@@ -22,12 +22,14 @@ release (see [The Traefik config][the traefik config]):
 curl -fsSL -o /path/to/traefik/dynamic/aether-allure.yml https://raw.githubusercontent.com/jaygtel/ffxivshop/v1.2.3/deploy/traefik/aether-allure.yml
 ```
 
+Ghost's routes, in `cms.yml`, are copied the same way when they change.
+
 ## After changing .env
 
 Run `docker compose up -d` again in the shop's folder. It restarts the
 containers whose settings changed: the site reads your Discord name and email,
-and whether the shop is open, each time it starts, and the orders service reads
-its settings (see [Settings and secrets][]).
+and whether the shop is open, each time it starts, and the orders and tales
+services read their settings (see [Settings and secrets][]).
 
 ```sh
 docker compose up -d
@@ -61,21 +63,28 @@ a release uses the same ones. Their security fixes arrive as Dependabot pull
 requests (see [Keeping up to date][]). Merge them, and they reach the server
 with your next release.
 
+## Ghost
+
+Ghost isn't part of the shop's releases, so a release never changes it. It's
+updated on its own, from Dependabot's pull requests (see
+[Keeping Ghost running][keeping ghost running]).
+
 ## Logs and stopping
 
-From the shop's folder, `docker compose logs -f` follows all three containers'
+From the shop's folder, `docker compose logs -f` follows all four containers'
 logs. The site's starts with the shop details it was given from `.env`, and
 any that were empty. After that, nginx's shows visitors with Traefik's address
 (Traefik's access log has the real ones). The prices service's shows the
-prices it worked out, and the orders service's each order and message it sent
-or turned away. Add a service's name to see only its log. `down` stops them
-all.
+prices it worked out, the orders service's each order and message it sent or
+turned away, and the tales service's any time it couldn't read the tales from
+Ghost. Add a service's name to see only its log. `down` stops them all.
 
 ```sh
 docker compose logs -f
 docker compose logs site
 docker compose logs prices
 docker compose logs orders
+docker compose logs tales
 docker compose down
 ```
 
@@ -85,3 +94,4 @@ docker compose down
 [open, busy or closed]: https://github.com/jaygtel/ffxivshop/wiki/Settings-and-secrets#open-busy-or-closed
 [Keeping up to date]: https://github.com/jaygtel/ffxivshop/wiki/Keeping-up-to-date
 [the traefik config]: https://github.com/jaygtel/ffxivshop/wiki/Hosting-on-your-server#the-traefik-config
+[keeping ghost running]: https://github.com/jaygtel/ffxivshop/wiki/Hosting-on-your-server#keeping-ghost-running
