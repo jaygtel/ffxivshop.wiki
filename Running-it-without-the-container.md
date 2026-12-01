@@ -33,6 +33,14 @@ message in `target/emails` instead of sending it (see
 cargo run -p shop-orders -- --prices dist/prices.json --save-to target/emails --assets http://localhost:8080
 ```
 
+To see the Tales pages, run the tales service the same way. It reads the
+published tales from Ghost through cms.aetherandallure.com, with the Content
+API key from your `.env` (see [Trying the Tales pages][trying the tales pages]):
+
+```sh
+GHOST_URL=https://cms.aetherandallure.com cargo run -p shop-tales
+```
+
 Make your `.env` too, as described in [Settings and secrets][]. When your
 change is ready, see [Making changes][].
 
@@ -40,6 +48,7 @@ change is ready, see [Making changes][].
 [Settings and secrets]: https://github.com/jaygtel/ffxivshop/wiki/Settings-and-secrets
 [Making changes]: https://github.com/jaygtel/ffxivshop/wiki/Making-changes
 [trying orders by email]: https://github.com/jaygtel/ffxivshop/wiki/Developing-in-the-dev-container#trying-orders-by-email
+[trying the tales pages]: https://github.com/jaygtel/ffxivshop/wiki/Developing-in-the-dev-container#trying-the-tales-pages
 
 [rust-toolchain.toml]: https://github.com/jaygtel/ffxivshop/blob/main/rust-toolchain.toml
 [shop.toml]: https://github.com/jaygtel/ffxivshop/blob/main/shop.toml
