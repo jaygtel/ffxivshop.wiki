@@ -1,7 +1,7 @@
-A release is a numbered version of `main`. GitHub builds its three images (the
-site, the prices service and the orders service) and pushes them to Docker
-Hub, and the server runs them. The server never builds anything, and never
-runs a copy of the repository. Each release has notes and one file, a
+A release is a numbered version of `main`. GitHub builds its four images (the
+site, the prices service, the orders service and the tales service) and pushes
+them to Docker Hub, and the server runs them. The server never builds anything,
+and never runs a copy of the repository. Each release has notes and one file, a
 [`compose.yaml`][compose.yaml] with its images pinned, which is all the server
 needs beside its `.env`. Once a release is published, it can't change: GitHub
 locks its file and its tag.
@@ -25,8 +25,8 @@ it isn't marked as the latest one.
 
 1. In a pull request (see [Making changes][]), set the version in
    [`Cargo.toml`][Cargo.toml], under `[workspace.package]`. It's the version
-   of the site, shop-tools and the orders service alike. Then bring
-   `Cargo.lock` into line with it, and merge as usual:
+   of the site, shop-tools, the orders service and the tales service alike.
+   Then bring `Cargo.lock` into line with it, and merge as usual:
 
    ```sh
    cargo update --workspace
@@ -36,9 +36,9 @@ it isn't marked as the latest one.
    selected, and run it. The [Release workflow][release.yml]:
    - checks the version: a version number, matched by `Cargo.lock`, not
      released yet, and newer than the latest release;
-   - builds the three images from that commit, the same way as the
+   - builds the four images from that commit, the same way as the
      [Build check][];
-   - once all three have built, pushes them to Docker Hub, tagged with the
+   - once all four have built, pushes them to Docker Hub, tagged with the
      version;
    - makes a draft release with its notes and one file, `compose.yaml`, with
      each image pinned by its version and its digest (made by
@@ -57,22 +57,27 @@ it isn't marked as the latest one.
 
 If the workflow stops, its run on the [Actions tab][release runs] says why,
 for example that the version has been released already, or that the Docker
-Hub settings below are missing. It pushes nothing until all three images have
+Hub settings below are missing. It pushes nothing until all four images have
 built, and makes no draft until they're pushed.
 
-Each version's images can only be pushed once (see below). If a run stops
-after pushing them, or you delete a draft, raise the version before you run it
-again.
+If a run stops before pushing anything, for example when a download fails
+while it builds, run it again as it is: open the run and choose **Re-run
+failed jobs**. Each version's images can only be pushed once (see below), so
+if a run stops after pushing them, or you delete a draft, raise the version
+before you run it again.
 
 ## Docker Hub
 
-The images are in three public repositories on Docker Hub:
-`jgtel/aether-allure-site`, `jgtel/aether-allure-prices` and
-`jgtel/aether-allure-orders`. They hold nothing secret. Your Discord name and
-email, the settings for orders and the Postmark token stay in the server's
-`.env`, and reach the containers when they start (see
-[Settings and secrets][]). As the repositories are public, the server pulls
-the images without signing in.
+The images are in four public repositories on Docker Hub:
+`jgtel/aether-allure-site`, `jgtel/aether-allure-prices`,
+`jgtel/aether-allure-orders` and `jgtel/aether-allure-tales`. They hold
+nothing secret. Your Discord name and email, the settings for orders, the
+Postmark token and Ghost's Content API key stay in the server's `.env`, and
+reach the containers when they start (see [Settings and secrets][]). As the
+repositories are public, the server pulls the images without signing in.
+
+A new image needs its repository made on Docker Hub by hand, public and with
+immutable tags (see below), before the first release that pushes it.
 
 The Release workflow signs in to Docker Hub with two settings, under
 **Settings → Secrets and variables → Actions** on GitHub:
