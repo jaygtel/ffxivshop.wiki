@@ -106,11 +106,13 @@ newest first, 12 at a time, with an **Older tales** button for the rest. Each
 card is a small gold-framed window with the tale's picture, its title, date,
 reading time and summary, and the whole card opens the tale. The cards sit one
 to a row on phones, two on tablets and three on wide screens. A tale's page is
-one window, with its text in a column about 70 characters wide. Its pictures
-are framed in gold, and its galleries, quotes, callouts and dividers are drawn
-in the site's own colours. Sigrid's profile and the tales either side of it
-come at its foot. A tale with spoilers opens behind a note, "This tale has
-spoilers.", until **Show the tale** is chosen.
+one window, with its text in a column about 70 characters wide. From 961px
+wide, its title and byline are centred over the text, with the title's diamond
+just before its first word. Narrower than that, both stay at the left, as in
+every other window. Its pictures are framed in gold, and its galleries, quotes,
+callouts and dividers are drawn in the site's own colours. Sigrid's profile and
+the tales either side of it come at its foot. A tale with spoilers opens behind
+a note, "This tale has spoilers.", until **Show the tale** is chosen.
 
 Moving between pages doesn't reload the site, so the order, the search, the
 sort and a message being written stay as they were, and Back and Forward work
