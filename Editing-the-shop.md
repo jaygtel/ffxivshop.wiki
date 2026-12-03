@@ -7,6 +7,7 @@ commented:
 | `[shop]` | Name, owner, crafter levels, ordering steps, and whether it's the live site (whether you're taking orders comes from `.env`) |
 | `[location]` | The house where buyers collect orders: world, district, ward and plot |
 | `[contact]` | `/tell`, friend request, message book, Discord, email, other links (your Discord name and email come from `.env`), the reply-time note (shown on the contact page too), and whether the order panel offers **Send by email** |
+| `[social]` | The footer's links to your Discord, X and Lodestone profiles (they come from `.env` too) |
 | `[[category]]` | The tabs above the item list |
 | `[prices]` | How far under the market board's cheapest listing the prices go |
 | `[[item]]` | One per listing: name, category, price in gil, ready time, HQ, notes, and limits on its market prices |
@@ -90,6 +91,11 @@ GitHub; see [Settings and secrets][]. The page still shows them on its contact
 card, as it has to. If one isn't set, a sample shop shows an example in its
 place. With `demo = false`, as now, the page leaves it out instead, so the
 live site never shows the examples.
+
+The footer's links to your profiles work the same way. `[social]` reads them
+from `.env` (`SHOP_DISCORD_PROFILE`, `SHOP_X_PROFILE` and
+`SHOP_LODESTONE_PROFILE`), a sample shop links to its examples where one isn't
+set, and the live site leaves that icon out.
 
 [Adding items]: https://github.com/jaygtel/ffxivshop/wiki/Adding-items
 [prices from the market board]: https://github.com/jaygtel/ffxivshop/wiki/Adding-items#prices-from-the-market-board
