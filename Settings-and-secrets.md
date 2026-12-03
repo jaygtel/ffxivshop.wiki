@@ -34,6 +34,20 @@ discord = "${SHOP_DISCORD:-your.discord.name}"
 email = "${SHOP_EMAIL:-commissions@example.com}"
 ```
 
+The icons in every page's footer link to your profiles, set the same way:
+`SHOP_DISCORD_PROFILE` for your Discord profile (`https://discord.com/users/`
+and your user ID), `SHOP_X_PROFILE` for your X profile and
+`SHOP_LODESTONE_PROFILE` for your character's page on the Lodestone.
+`shop.toml`'s `[social]` part reads them. Each needs a whole web address,
+starting `https://`, and one left empty has no icon on the live site (see
+[Site design][the footer]).
+
+```dotenv
+SHOP_DISCORD_PROFILE=https://discord.com/users/your-user-id
+SHOP_X_PROFILE=https://x.com/your-handle
+SHOP_LODESTONE_PROFILE=https://eu.finalfantasyxiv.com/lodestone/character/your-character-id/
+```
+
 When an example is used, the build says so with a warning, and a sample
 shop's notice says which details are examples. The live site
 (`demo = false`) never shows an example: it leaves out anything `.env`
@@ -42,8 +56,9 @@ with a name of its own that starts with `SHOP_`, as long as it's also passed
 to the site under `environment:` in [`compose.yaml`][compose.yaml].
 `cargo test --workspace` fails until it is.
 
-- These aren't secrets: every visitor sees them on the contact card. Keeping
-  them in `.env` keeps them out of the code, GitHub and the images.
+- These aren't secrets: every visitor sees them on the contact card and in
+  the footer. Keeping them in `.env` keeps them out of the code, GitHub and
+  the images.
 - Only names that start with `SHOP_` are read, and whatever they hold is
   published on the page. So never give a real secret a `SHOP_` name.
 - They aren't built into the site. The page fills them in when it opens, with
@@ -206,6 +221,7 @@ Your Cloudflare Origin certificate and its private key belong with Traefik's
 own config. Never copy them into this repository.
 
 [Updating the site]: https://github.com/jaygtel/ffxivshop/wiki/Updating-the-site
+[the footer]: https://github.com/jaygtel/ffxivshop/wiki/Site-design#the-footer
 [Visitor orders]: https://github.com/jaygtel/ffxivshop/wiki/Visitor-orders
 [trying orders by email]: https://github.com/jaygtel/ffxivshop/wiki/Developing-in-the-dev-container#trying-orders-by-email
 [messages from the contact page]: https://github.com/jaygtel/ffxivshop/wiki/Visitor-orders#messages-from-the-contact-page
