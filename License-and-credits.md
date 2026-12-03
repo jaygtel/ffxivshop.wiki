@@ -2,8 +2,8 @@ The project holds material under different terms. The code is © 2026 Jason
 Telford, released under the [BSD 3-Clause License][LICENSE]. The logos,
 artwork and branding are © 2026 Jason Telford too, but they are **not** under
 that licence: all rights reserved. So are the tales on Tales From Eorzea. The
-fonts and the FINAL FANTASY XIV material belong to others and keep their own
-terms.
+fonts, Discord's and X's marks and the FINAL FANTASY XIV material belong to
+others and keep their own terms.
 
 | Material | Terms |
 | --- | --- |
@@ -13,6 +13,7 @@ terms.
 | Original logos and artwork | All rights reserved |
 | Original branding and visual identity | All rights reserved |
 | Third-party fonts | Their own SIL Open Font License 1.1 |
+| Third-party marks: Discord and X | Their owners' trademarks |
 | Third-party game data and assets | Their respective terms |
 
 [`docs/NOTICE.md`][docs/NOTICE.md] in the repository lists what falls under each.
@@ -88,6 +89,21 @@ License 1.1 rather than the BSD licence (see [`assets/fonts`][assets/fonts/]):
 | Alegreya Sans | 2013 The Alegreya Sans Project Authors | [`OFL-Alegreya-Sans.txt`][OFL-Alegreya-Sans.txt] |
 
 Where each font is used is on [Site design][the look].
+
+## Discord's and X's marks
+
+The footer links to the shop's profiles on Discord and X with each site's
+mark, drawn inline in [`src/components/glyphs.rs`][src/components/glyphs.rs]
+(`DiscordIcon` and `XIcon`). The drawings come from [Simple Icons][], which
+releases them to the public domain under [CC0 1.0][]. The marks themselves are
+trademarks of their owners: Discord's of Discord Inc., and X's of X Corp.
+Neither the BSD licence nor Jason Telford's copyright covers them. The site
+shows them only to link to the shop's own profiles, and the shop is not
+affiliated with or endorsed by either company.
+
+The footer's other two icons, a profile card for the link to the Lodestone
+and an envelope for the email, are drawn for the shop in the same file. Like
+the shop's other small icons, they're under the BSD licence.
 
 ## FINAL FANTASY XIV
 
@@ -170,6 +186,7 @@ written, and the MySQL database it keeps them in, both set in
 [assets/img/og-card.png]: https://github.com/jaygtel/ffxivshop/blob/main/assets/img/og-card.png
 [assets/img/tales-card.png]: https://github.com/jaygtel/ffxivshop/blob/main/assets/img/tales-card.png
 [src/components/hero.rs]: https://github.com/jaygtel/ffxivshop/blob/main/src/components/hero.rs
+[src/components/glyphs.rs]: https://github.com/jaygtel/ffxivshop/blob/main/src/components/glyphs.rs
 [assets/fonts/]: https://github.com/jaygtel/ffxivshop/tree/main/assets/fonts
 [OFL-Cinzel.txt]: https://github.com/jaygtel/ffxivshop/blob/main/assets/fonts/OFL-Cinzel.txt
 [OFL-Cormorant-Garamond.txt]: https://github.com/jaygtel/ffxivshop/blob/main/assets/fonts/OFL-Cormorant-Garamond.txt
@@ -184,3 +201,5 @@ written, and the MySQL database it keeps them in, both set in
 [FFXIV Teamcraft]: https://github.com/ffxiv-teamcraft/ffxiv-teamcraft
 [Asvel]: https://github.com/Asvel/ffxiv-lodestone-item-id
 [Universalis]: https://universalis.app
+[Simple Icons]: https://simpleicons.org
+[CC0 1.0]: https://creativecommons.org/publicdomain/zero/1.0/
