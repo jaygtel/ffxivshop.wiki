@@ -81,12 +81,14 @@ docker compose up -d
 ```
 
 Docker pulls the four images from Docker Hub and starts them. Nothing is
-built on the server. If SHOP_DISCORD or SHOP_EMAIL isn't set in `.env`, a
-sample shop (`demo = true`) shows the example from [`shop.toml`][shop.toml] in
-its place, and a live shop (`demo = false`) leaves it out. Either way, the
-site's log says which: fill them in in `.env` and run `docker compose up -d`
-again. In the same way, until `GHOST_CONTENT_API_KEY` is set, the Tales pages
-say the tales cannot be loaded, and the tales service's log says why (see
+built on the server. If SHOP_DISCORD, SHOP_EMAIL or one of the footer's
+profile links (SHOP_DISCORD_PROFILE, SHOP_X_PROFILE and
+SHOP_LODESTONE_PROFILE) isn't set in `.env`, a sample shop (`demo = true`)
+shows the example from [`shop.toml`][shop.toml] in its place, and a live shop
+(`demo = false`) leaves it out. Either way, the site's log says which: fill
+them in in `.env` and run `docker compose up -d` again. In the same way,
+until `GHOST_CONTENT_API_KEY` is set, the Tales pages say the tales cannot be
+loaded, and the tales service's log says why (see
 [Settings and secrets][tales settings]).
 
 The site's container joins your existing `traefik_proxy` network and publishes
