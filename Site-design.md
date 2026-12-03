@@ -135,6 +135,44 @@ menu in [`src/components/site_nav.rs`][src/components/site_nav.rs].
    or the server won't find it. `cargo test --workspace` fails until every
    page is there.
 
+## The footer
+
+Every page ends with the footer, across the whole width of the window, in two
+bands. The upper band is the bar's dark glass, with the bar's gold line along
+its top and the emblem sitting on that line. The lower band, deeper night,
+holds the notices, word for word: the site design's copyright, the shop in
+game, and Square Enix's notice.
+
+From 961px wide the upper band has three columns, their first lines level:
+
+- on the left, the pages, the shop's profiles and a **Member Login** button;
+- in the middle, under the emblem, «Master Artisan», the shop's name and
+  divider, the tagline, whether orders are open and the note, as the homepage
+  shows them;
+- on the right, pictures of the four newest tales, each opening its tale,
+  with a box to subscribe to the mailing list under them, level with Member
+  Login.
+
+From 641px to 960px wide, phones on their side included, the columns become
+two panels in one place, with a diamond for each under them. The footer opens
+on the first: the pages, under a **Navigation** heading, and the tales side
+by side, with a fading gold line between them, the profiles beside the email
+box and Member Login beside **Subscribe**. The second panel has the middle
+column. Swiping either way, with a finger or the mouse, or choosing a diamond
+slides one panel out and the other in, and moving keyboard focus into the
+pages brings the first panel back. With reduced motion the panels switch
+without sliding. On phones all three columns stack, the middle one first.
+
+The profiles are icons in gold rings: Discord, X, your character on the
+Lodestone and your email. The links come from `.env` (see
+[Settings and secrets][shop details]), and a profile left empty has no icon
+on the live site. The Discord and X marks are drawn from Simple Icons (see
+[License and credits][]). Member Login and the subscribe box do nothing yet:
+they're in place for when members can log in and the mailing list is ready.
+
+The footer is built in [`src/components/footer.rs`][src/components/footer.rs],
+and its icons in [`src/components/glyphs.rs`][src/components/glyphs.rs].
+
 ## Hero picture and link preview
 
 [`assets/img/hero.svg`][assets/img/hero.svg] is the same lockup as a
@@ -161,13 +199,14 @@ without a picture of its own (see [Link previews][link previews]).
 ## Back to top button
 
 On the shop page and each tale's page, once the first screen has scrolled
-away, a **Back to top** button fades into the bottom-right corner. On wide
-windows (about 1376px and up for the shop, and about 1180px for a tale, whose
-window is narrower) the margin beside the page has room for it, so it shows
-straight away. On narrower windows it would cover the page as it scrolls past,
-so it waits until you reach the very bottom, where it sits in the empty space
-below the footer. It's always hidden on the first screen, on the homepage, and
-whenever the page is stacked (960px wide and under).
+away, a **Back to top** button fades into the bottom-right corner. On windows
+about 1376px wide and up, the margin beside the page and the footer's columns
+has room for it, so it shows straight away. On narrower windows it would cover
+the page or the footer's right-hand column as it scrolls past, so it waits
+until you reach the very bottom, where it sits over the footer's lower band,
+beside the notices. It's always hidden on the first screen, on the homepage,
+and whenever the page is stacked (960px wide and under), so it never meets the
+footer's panels.
 
 The button is built in [`src/components/back_to_top.rs`][src/components/back_to_top.rs].
 
@@ -191,10 +230,13 @@ Where all these files live, and where the build puts them, is on [Assets][].
 [src/components/sky.rs]: https://github.com/jaygtel/ffxivshop/blob/main/src/components/sky.rs
 [src/components/hero.rs]: https://github.com/jaygtel/ffxivshop/blob/main/src/components/hero.rs
 [src/components/back_to_top.rs]: https://github.com/jaygtel/ffxivshop/blob/main/src/components/back_to_top.rs
+[src/components/footer.rs]: https://github.com/jaygtel/ffxivshop/blob/main/src/components/footer.rs
+[src/components/glyphs.rs]: https://github.com/jaygtel/ffxivshop/blob/main/src/components/glyphs.rs
 [src/components/site_nav.rs]: https://github.com/jaygtel/ffxivshop/blob/main/src/components/site_nav.rs
 [src/pages/]: https://github.com/jaygtel/ffxivshop/tree/main/src/pages
 [messages from the contact page]: https://github.com/jaygtel/ffxivshop/wiki/Visitor-orders#messages-from-the-contact-page
 [open, busy or closed]: https://github.com/jaygtel/ffxivshop/wiki/Settings-and-secrets#open-busy-or-closed
+[shop details]: https://github.com/jaygtel/ffxivshop/wiki/Settings-and-secrets#shop-details
 [deploy/nginx.conf]: https://github.com/jaygtel/ffxivshop/blob/main/deploy/nginx.conf
 [assets/css/main.css]: https://github.com/jaygtel/ffxivshop/blob/main/assets/css/main.css
 [assets/img/logo.svg]: https://github.com/jaygtel/ffxivshop/blob/main/assets/img/logo.svg
