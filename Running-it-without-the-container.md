@@ -5,11 +5,15 @@ rather than in the [dev container][Developing in the dev container].
    [`rust-toolchain.toml`][rust-toolchain.toml] and installs the right
    version, components and WebAssembly target the first time you run `cargo`
    here (or run `rustup toolchain install`).
-2. Install Trunk:
+2. Install Trunk, at the version the dev container has:
 
    ```sh
-   cargo install --locked trunk
+   cargo install --locked "trunk@$(sed -n 's/^ARG TRUNK_VERSION=//p' Dockerfile)"
    ```
+
+   Trunk downloads Dart Sass, at the version [`Trunk.toml`][Trunk.toml] names,
+   the first time it builds the site (so it needs the internet that once), and
+   keeps it for next time. There's nothing else to install.
 
 3. Start the site. It opens at http://localhost:8080 and reloads whenever you
    save [`shop.toml`][shop.toml] or the code:
@@ -52,5 +56,6 @@ change is ready, see [Making changes][].
 
 [rust-toolchain.toml]: https://github.com/jaygtel/ffxivshop/blob/main/rust-toolchain.toml
 [shop.toml]: https://github.com/jaygtel/ffxivshop/blob/main/shop.toml
+[Trunk.toml]: https://github.com/jaygtel/ffxivshop/blob/main/Trunk.toml
 
 [rustup.rs]: https://rustup.rs
