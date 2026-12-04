@@ -107,6 +107,13 @@ Every branch merges back into the branch it was made from, so only finished
 work reaches `main`. GitHub only acts on `Closes #…` in pull requests into
 `main`, so put those lines in the pull request that goes into `main`.
 
+## Styles
+
+The site's styles are written in Sass, in [`assets/scss/`][assets/scss/].
+Change the partials there, never a CSS file: Trunk compiles them into the
+stylesheet the site serves. Which partial holds what, and how to use the named
+breakpoints, is on [Assets][the styles].
+
 ## Documents
 
 The repository's documents live in [`docs/`][docs/]: the
@@ -133,6 +140,8 @@ repository.
 [Documents]: https://github.com/jaygtel/ffxivshop/wiki/Making-changes#documents
 
 [issues]: https://github.com/jaygtel/ffxivshop/issues
+[the styles]: https://github.com/jaygtel/ffxivshop/wiki/Assets#the-styles
+[assets/scss/]: https://github.com/jaygtel/ffxivshop/tree/main/assets/scss
 [docs/]: https://github.com/jaygtel/ffxivshop/tree/main/docs
 [docs/README.md]: https://github.com/jaygtel/ffxivshop/blob/main/docs/README.md
 [docs/NOTICE.md]: https://github.com/jaygtel/ffxivshop/blob/main/docs/NOTICE.md
