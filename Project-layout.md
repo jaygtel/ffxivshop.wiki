@@ -23,7 +23,7 @@ to read more about it.
 | [`rust-toolchain.toml`][rust-toolchain.toml] | the Rust version and components | [What's in the container][whats in the container] |
 | [`rustfmt.toml`][rustfmt.toml] | how rustfmt formats the code | [Day to day][day to day] |
 | [`Cargo.toml`][Cargo.toml], [`Cargo.lock`][Cargo.lock] | the Rust packages (the site, shop-tools, the orders service and the tales service), the version of each release, and the exact crate versions | [Releases][] |
-| [`index.html`][index.html], [`Trunk.toml`][Trunk.toml] | page shell, and Trunk's build and `trunk serve` settings | [Assets][], [Trying orders by email][trying orders by email], [Trying the Tales pages][trying the tales pages] |
+| [`index.html`][index.html], [`Trunk.toml`][Trunk.toml] | page shell, and Trunk's build and `trunk serve` settings, with the dart-sass version | [Assets][], [Trying orders by email][trying orders by email], [Trying the Tales pages][trying the tales pages] |
 | [`build.rs`][build.rs] | checks `shop.toml` at build time | [Editing the shop][] |
 | [`src/main.rs`][src/main.rs] | starts the site | |
 | [`src/app.rs`][src/app.rs] | puts the site together: the sky, the navigation bar and the page for the address | [Pages and navigation][pages and navigation] |
@@ -38,7 +38,7 @@ to read more about it.
 | [`src/browser.rs`][src/browser.rs] | small wrappers around the browser features the site uses, sending orders and messages and reading the tales included | |
 | [`src/pages/`][src/pages/] | the pages: the homepage, the shop, the Tales pages and the contact page | [Pages and navigation][pages and navigation] |
 | [`src/components/`][src/components/] | the parts of the pages, the navigation bar included | [Site design][] |
-| [`assets/`][assets/] | stylesheet, fonts, images (the emails' too) and the intro, by type | [Assets][] |
+| [`assets/`][assets/] | the styles (in Sass), fonts, images (the emails' too) and the intro, by type | [Assets][] |
 | [`tools/`][tools/] | shop-tools: looks items up, and works out prices from the market board | [Adding items][] |
 | [`orders/`][orders/] | the orders service, which emails the orders sent with **Send by email** and the contact page's messages | [The orders service][the orders service] |
 | [`tales/`][tales/] | the tales service, which reads Tales From Eorzea from Ghost for the Tales pages | [The tales service][the tales service] |
