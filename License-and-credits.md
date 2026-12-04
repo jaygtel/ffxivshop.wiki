@@ -31,7 +31,7 @@ material in the sections below. That covers:
   the [`Dockerfile`][Dockerfile], [`compose.yaml`][compose.yaml],
   [`deploy/`][deploy/], the build check, the git hook, and the dev container
   and editor settings;
-- the CSS implementation: [`assets/css/main.css`][assets/css/main.css].
+- the CSS implementation, written in Sass: [`assets/scss/`][assets/scss/].
 
 ## Logos, artwork and branding
 
@@ -50,7 +50,7 @@ Telford's written permission.
   preview image for Tales From Eorzea;
 - the emblem, corner pieces and divider drawn inline in
   [`src/components/hero.rs`][src/components/hero.rs], and the windows' corner
-  pieces in `main.css`;
+  pieces in [`_window.scss`][assets/scss/components/_window.scss];
 - the emails' pictures in [`assets/img/email/`][assets/img/email/], used in
   the order receipt and the contact page's messages: the emblem, the divider,
   the diamond and the frame's corner pieces, drawn from the pieces above;
@@ -150,9 +150,9 @@ data.
 ## Other software
 
 The Rust crates in [`Cargo.lock`][Cargo.lock], and the tools that build and
-serve the site (such as Trunk, wasm-bindgen, Binaryen, nginx and Debian, set in
-the `Dockerfile`), keep their own licences. So do Ghost, where the tales are
-written, and the MySQL database it keeps them in, both set in
+serve the site (such as Trunk, wasm-bindgen, Binaryen, Dart Sass, nginx and
+Debian, set in the `Dockerfile`), keep their own licences. So do Ghost, where
+the tales are written, and the MySQL database it keeps them in, both set in
 [`deploy/ghost/compose.yaml`][deploy/ghost/compose.yaml].
 
 [Site design]: https://github.com/jaygtel/ffxivshop/wiki/Site-design
@@ -175,7 +175,8 @@ written, and the MySQL database it keeps them in, both set in
 [compose.yaml]: https://github.com/jaygtel/ffxivshop/blob/main/compose.yaml
 [deploy/]: https://github.com/jaygtel/ffxivshop/tree/main/deploy
 [deploy/ghost/compose.yaml]: https://github.com/jaygtel/ffxivshop/blob/main/deploy/ghost/compose.yaml
-[assets/css/main.css]: https://github.com/jaygtel/ffxivshop/blob/main/assets/css/main.css
+[assets/scss/]: https://github.com/jaygtel/ffxivshop/tree/main/assets/scss
+[assets/scss/components/_window.scss]: https://github.com/jaygtel/ffxivshop/blob/main/assets/scss/components/_window.scss
 [assets/img/]: https://github.com/jaygtel/ffxivshop/tree/main/assets/img
 [assets/img/email/]: https://github.com/jaygtel/ffxivshop/tree/main/assets/img/email
 [assets/img/logo.svg]: https://github.com/jaygtel/ffxivshop/blob/main/assets/img/logo.svg
