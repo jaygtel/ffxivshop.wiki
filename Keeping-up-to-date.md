@@ -49,14 +49,16 @@ waiting for Monday. Link each alert to the issue that fixes it: on the issue,
 
 ## The versions check
 
-A few pins are out of Dependabot's reach: Trunk, wasm-opt and leptosfmt in the
-`Dockerfile`, and crates whose newer versions need `Cargo.toml` changing,
-usually along with the code. The [Versions check][versions.yml] looks for
-these every Monday. If it finds any, it opens the issue **Newer versions to
-update by hand**, with the lines to change in the `Dockerfile` and the new
-checksums, worked out from the downloads and compared with any the project
-publishes. It updates that issue each week, and closes it once everything is
-up to date. It can also be run by hand from the [Actions tab][versions runs].
+A few pins are out of Dependabot's reach: Trunk, wasm-opt, dart-sass and
+leptosfmt in the `Dockerfile` (dart-sass's version is in `Trunk.toml` too), and
+crates whose newer versions need `Cargo.toml` changing, usually along with the
+code. The [Versions check][versions.yml] looks for these every Monday. If it
+finds any, it opens the issue **Newer versions to update by hand**, with the
+lines to change in the `Dockerfile` (and, for dart-sass, in `Trunk.toml`) and
+the new checksums, worked out from the downloads and compared with any the
+project publishes. It updates that issue each week, and closes it once
+everything is up to date. It can also be run by hand from the
+[Actions tab][versions runs].
 
 ## wasm-bindgen
 
