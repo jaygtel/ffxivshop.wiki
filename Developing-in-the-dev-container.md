@@ -111,18 +111,20 @@ Defined by the `dev` stage of the [`Dockerfile`][Dockerfile], on Debian 13
 - Rust, at the version set in [`rust-toolchain.toml`][rust-toolchain.toml],
   with rustfmt, clippy, rust-analyzer, rust-src and the
   `wasm32-unknown-unknown` target
-- Trunk, wasm-bindgen (matching [`Cargo.lock`][Cargo.lock]) and wasm-opt (from
-  Binaryen), so builds never download tools
+- Trunk, wasm-bindgen (matching [`Cargo.lock`][Cargo.lock]), wasm-opt (from
+  Binaryen) and dart-sass, so builds never download tools
 - leptosfmt, git, a C compiler, curl, nano and sudo (no password)
 
-The versions of Trunk, Binaryen and leptosfmt are set in the `Dockerfile`
-(`TRUNK_VERSION`, `BINARYEN_VERSION` and `LEPTOSFMT_VERSION`), and the weekly
-versions check says when there are newer ones (see [Keeping up to date][]).
-wasm-bindgen is built from crates.io at whatever version `Cargo.lock` has.
+The versions of Trunk, Binaryen, dart-sass and leptosfmt are set in the
+`Dockerfile` (`TRUNK_VERSION`, `BINARYEN_VERSION`, `DART_SASS_VERSION` and
+`LEPTOSFMT_VERSION`), and the weekly versions check says when there are newer
+ones (see [Keeping up to date][]). [`Trunk.toml`][Trunk.toml] names the same
+dart-sass version, so Trunk uses the container's rather than downloading its
+own. wasm-bindgen is built from crates.io at whatever version `Cargo.lock` has.
 
-Trunk's and Binaryen's downloads are checked against their SHA-256 checksums,
-and cargo checks every crate it downloads. Both Intel/AMD (x86_64) and ARM
-(Apple Silicon) machines are supported.
+Trunk's, Binaryen's and dart-sass's downloads are checked against their
+SHA-256 checksums, and cargo checks every crate it downloads. Both Intel/AMD
+(x86_64) and ARM (Apple Silicon) machines are supported.
 
 Build output, downloaded crates and your git settings live in Docker volumes
 named `aether-allure-*`, so rebuilding the container is quick and keeps them.
@@ -164,6 +166,9 @@ docker kill <name>
   both, with the new image's digest.
 - **Updated wasm-bindgen:** nothing to do. The Dockerfile builds the
   wasm-bindgen tool at whatever version `Cargo.lock` has.
+- **New dart-sass:** change `DART_SASS_VERSION` and its two checksums in the
+  Dockerfile, and `sass` in `Trunk.toml`, together. The weekly versions check
+  gives the lines, and the build stops if the two versions differ.
 - **Start fresh:** with the container stopped, `docker volume rm` the
   `aether-allure-*` volumes:
 
