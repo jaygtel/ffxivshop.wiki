@@ -7,7 +7,10 @@ windows framed in gold with gold corner pieces. Headings and labels are set in
 **Cinzel** and the hero's lines in **Cormorant Garamond** italic, the same
 fonts as the coming-soon page. Everything else, the text in the windows
 included, is set in **Alegreya Sans**, which reads easily at small sizes. The
-colours are listed at the top of [`assets/css/main.css`][assets/css/main.css].
+colours are listed in
+[`assets/scss/base/_custom-properties.scss`][assets/scss/base/_custom-properties.scss],
+and the rest of the styles are in [`assets/scss/`][assets/scss/] (see
+[The styles][the styles]).
 
 ## Logo and icons
 
@@ -134,6 +137,10 @@ menu in [`src/components/site_nav.rs`][src/components/site_nav.rs].
 3. Add its address to [`deploy/nginx.conf`][deploy/nginx.conf], like `/shop`'s,
    or the server won't find it. `cargo test --workspace` fails until every
    page is there.
+4. If the page needs styles of its own, add a partial for them to
+   [`assets/scss/pages/`][assets/scss/pages/], such as `_about.scss`, and load
+   it in that folder's `_index.scss` with `@use 'about';` (see
+   [The styles][the styles]).
 
 ## The footer
 
@@ -238,7 +245,10 @@ Where all these files live, and where the build puts them, is on [Assets][].
 [open, busy or closed]: https://github.com/jaygtel/ffxivshop/wiki/Settings-and-secrets#open-busy-or-closed
 [shop details]: https://github.com/jaygtel/ffxivshop/wiki/Settings-and-secrets#shop-details
 [deploy/nginx.conf]: https://github.com/jaygtel/ffxivshop/blob/main/deploy/nginx.conf
-[assets/css/main.css]: https://github.com/jaygtel/ffxivshop/blob/main/assets/css/main.css
+[assets/scss/base/_custom-properties.scss]: https://github.com/jaygtel/ffxivshop/blob/main/assets/scss/base/_custom-properties.scss
+[assets/scss/]: https://github.com/jaygtel/ffxivshop/tree/main/assets/scss
+[assets/scss/pages/]: https://github.com/jaygtel/ffxivshop/tree/main/assets/scss/pages
+[the styles]: https://github.com/jaygtel/ffxivshop/wiki/Assets#the-styles
 [assets/img/logo.svg]: https://github.com/jaygtel/ffxivshop/blob/main/assets/img/logo.svg
 [assets/img/favicon.svg]: https://github.com/jaygtel/ffxivshop/blob/main/assets/img/favicon.svg
 [assets/img/apple-touch-icon.png]: https://github.com/jaygtel/ffxivshop/blob/main/assets/img/apple-touch-icon.png
