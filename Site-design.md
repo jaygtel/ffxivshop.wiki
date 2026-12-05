@@ -167,8 +167,20 @@ by side, with a fading gold line between them, the profiles beside the email
 box and Member Login beside **Subscribe**. The second panel has the middle
 column. Swiping either way, with a finger or the mouse, or choosing a diamond
 slides one panel out and the other in, and moving keyboard focus into the
-pages brings the first panel back. With reduced motion the panels switch
-without sliding. On phones all three columns stack, the middle one first.
+pages brings the first panel back.
+
+On phones held upright (640px wide and under), the columns become three
+panels, one column each, with three diamonds. The footer opens on the pages,
+under the **Navigation** heading, with the profiles and Member Login. Next
+come the newest tale's picture (or the journal's line, before the first tale),
+the email box and **Subscribe**, then the middle column. Swiping left shows
+the next panel and swiping right the one before, going round from the middle
+column back to the pages, and moving keyboard focus into a panel brings it
+into view.
+
+At both sizes the footer keeps the tallest panel's height, so the page does
+not jump when the panels switch, and with reduced motion they switch without
+sliding.
 
 The profiles are icons in gold rings: Discord, X, your character on the
 Lodestone and your email. The links come from `.env` (see
