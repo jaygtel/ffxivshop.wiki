@@ -52,8 +52,8 @@ latest one, and its notes say what it is instead of how to put it live.
    with a **Release candidate** section instead, which says it doesn't go live
    on the server. Edit them if you like.
 
-4. Publish it. Leave **Set as the latest release** ticked, or for a release
-   candidate, **Set as a pre-release**, which the workflow ticks for you.
+4. Publish it. Under **Release label**, choose **Latest**. For a release
+   candidate, the workflow has already chosen **Pre-release**: leave it.
    GitHub creates the release's tag when it's published, and from that moment
    the release, its tag and its file can't be changed or deleted. A mistake is
    put right in the next release.
