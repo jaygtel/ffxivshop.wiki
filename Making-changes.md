@@ -1,6 +1,6 @@
 `main` is the only long-lived branch. It only changes through pull requests on
-GitHub, and a pull request can only be merged once GitHub has checked that the
-site builds (the [Build check][]).
+GitHub, and a pull request can only be merged once GitHub has checked the
+code, run the tests and built the site (the [Build check][]).
 
 ## Each change
 
@@ -48,11 +48,13 @@ site builds (the [Build check][]).
    When the pull request is merged, those issues close and their cards move
    to Done.
 
-6. GitHub builds the site for the pull request: this is the **Build** check
-   (see [Build check][]). Once it has passed, merge:
+6. GitHub checks the code, runs the tests and builds the site for the pull
+   request: this is the **Build** check (see [Build check][]). Once it has
+   passed, merge. `--required` makes the first command wait for the Build
+   check alone, not for [Audit][], which doesn't stop a merge:
 
    ```sh
-   gh pr checks feature/real-listings --watch
+   gh pr checks feature/real-listings --watch --required
    gh pr merge feature/real-listings --merge
    ```
 
@@ -132,6 +134,7 @@ repository.
 - [Project layout][]: what each file and folder in the repository is for
 
 [Build check]: https://github.com/jaygtel/ffxivshop/wiki/Build-check
+[Audit]: https://github.com/jaygtel/ffxivshop/wiki/Build-check#audit
 [Releases]: https://github.com/jaygtel/ffxivshop/wiki/Releases
 [Updating the site]: https://github.com/jaygtel/ffxivshop/wiki/Updating-the-site
 [Your own main branch]: https://github.com/jaygtel/ffxivshop/wiki/Your-own-main-branch
