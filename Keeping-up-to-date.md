@@ -30,11 +30,11 @@ of the releases, so merging its pull request changes nothing on the server
 until you update Ghost there (see
 [Keeping Ghost running][keeping ghost running]).
 
-The [Build check][] builds each pull request. If it passes, look over the
-changes and merge it as usual (see [Making changes][]). Merging one leaves the
-others out of date with `main`: comment `@dependabot rebase` on each, and
-Dependabot brings it up to date and the Build check runs again. If a check
-fails, its **Details** link shows where: fix `main` and comment
+The [Build check][] checks, tests and builds each pull request. If it passes,
+look over the changes and merge it as usual (see [Making changes][]). Merging
+one leaves the others out of date with `main`: comment `@dependabot rebase` on
+each, and Dependabot brings it up to date and the Build check runs again. If a
+check fails, its **Details** link shows where: fix `main` and comment
 `@dependabot recreate` on the pull request, or close it, and Dependabot tries
 again the next Monday.
 
