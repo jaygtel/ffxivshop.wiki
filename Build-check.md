@@ -1,12 +1,11 @@
 [`.github/workflows/build.yml`][.github/workflows/build.yml] runs on GitHub for
-every pull request into `main`. It builds the site, the prices service, the
-orders service and the tales service the same way the Release workflow does,
-from the `site`, `prices`, `orders` and `tales` stages of the
-[`Dockerfile`][Dockerfile], and keeps nothing. It never pushes or deploys
-anything: only the Release workflow pushes images, for each release (see
-[Releases][]). Dependabot's pull requests are built the same way (see
-[Keeping up to date][]). It doesn't run the tests; those are yours to run
-before you open a pull request (see [Making changes][]).
+every pull request into `main`. It checks the Rust code first, then builds
+the site, the prices service, the orders service and the tales service the
+same way the Release workflow does, from the `site`, `prices`, `orders` and
+`tales` stages of the [`Dockerfile`][Dockerfile], and keeps nothing. It never
+pushes or deploys anything: only the Release workflow pushes images, for each
+release (see [Releases][]). Dependabot's pull requests are checked the same
+way (see [Keeping up to date][]).
 
 Nothing from `.env` is needed to build. Your Discord name and email, the
 orders service's settings, the Postmark token and Ghost's Content API key are
@@ -14,6 +13,47 @@ only read when the containers start on the server (see
 [Settings and secrets][]), so the check has no secrets and needs none.
 
 Every run is listed on the [Actions tab][build runs].
+
+## What it checks
+
+The **Build** check looks at the Rust code before it builds anything, as that
+fails sooner:
+
+- the formatting, with rustfmt;
+- clippy, with every warning treated as an error: once for everything that
+  runs natively (the site's tests and `build.rs`, shop-tools, and the orders
+  and tales services), and once for the site as browsers run it, in
+  WebAssembly;
+- every test in the workspace, the same tests you run before you open a pull
+  request (see [Making changes][]).
+
+Clippy and the tests use exactly the crates in `Cargo.lock`, like the image
+builds. To run the same checks yourself:
+
+```sh
+cargo fmt --all --check
+cargo clippy --workspace --all-targets --locked -- -D warnings
+cargo clippy -p ffxiv-shop --target wasm32-unknown-unknown --locked -- -D warnings
+cargo test --workspace --locked
+```
+
+## Audit
+
+A second job, **Audit**, checks the crates in `Cargo.lock` against the RustSec
+advisory database, with cargo-audit. It fails if any of them has a known
+security problem, and only warns about lesser ones, such as a crate that's no
+longer maintained or a version that's been yanked. The ruleset doesn't require
+it, so it doesn't stop a merge: an advisory can appear on any day, whatever the
+pull request changes, and some need a decision rather than an update. When it
+fails, its **Details** link names the crate and the advisory. Fix it on a
+branch of its own, like any security alert (see
+[Keeping up to date][security alerts]). To check on your computer (the first
+line installs cargo-audit, and is only needed once):
+
+```sh
+cargo install --locked cargo-audit
+cargo audit
+```
 
 ## When a pull request can be merged
 
@@ -42,6 +82,7 @@ runs again.
 [Keeping up to date]: https://github.com/jaygtel/ffxivshop/wiki/Keeping-up-to-date
 [Making changes]: https://github.com/jaygtel/ffxivshop/wiki/Making-changes
 [Settings and secrets]: https://github.com/jaygtel/ffxivshop/wiki/Settings-and-secrets
+[security alerts]: https://github.com/jaygtel/ffxivshop/wiki/Keeping-up-to-date#security-alerts
 
 [.github/workflows/build.yml]: https://github.com/jaygtel/ffxivshop/blob/main/.github/workflows/build.yml
 [Dockerfile]: https://github.com/jaygtel/ffxivshop/blob/main/Dockerfile
