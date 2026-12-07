@@ -17,9 +17,10 @@ Until the site goes live, releases are `v0.…`, starting with `v0.1.0`. Going
 live is `v1.0.0`: the release with your real listings, after which you open
 the shop (see [Editing the shop][going live]).
 
-A version with a hyphen, like `v1.3.0-rc.1`, is a pre-release, for trying
-something out. It gets images and a `compose.yaml` like any other release, but
-it isn't marked as the latest one.
+A version with a hyphen, like `v1.3.0-rc.1`, is a pre-release: a release
+candidate, meant for development, which doesn't go live on the server. It gets
+images and a `compose.yaml` like any other release, but it isn't marked as the
+latest one, and its notes say what it is instead of how to put it live.
 
 ## Making a release
 
@@ -47,13 +48,18 @@ it isn't marked as the latest one.
 3. Open the draft on the [Releases page][releases page]. Its notes start with
    the two commands that put it live, then list the pull requests merged since
    the last release, sorted by their labels (see
-   [`.github/release.yml`][release notes]). Edit them if you like.
+   [`.github/release.yml`][release notes]). A release candidate's notes start
+   with a **Release candidate** section instead, which says it doesn't go live
+   on the server. Edit them if you like.
 
-4. Publish it. Leave **Set as the latest release** ticked. GitHub creates the
-   release's tag then, and from that moment the release, its tag and its file
-   can't be changed or deleted. A mistake is put right in the next release.
+4. Publish it. Leave **Set as the latest release** ticked, or for a release
+   candidate, **Set as a pre-release**, which the workflow ticks for you.
+   GitHub creates the release's tag when it's published, and from that moment
+   the release, its tag and its file can't be changed or deleted. A mistake is
+   put right in the next release.
 
-5. Put it live on the server (see [Updating the site][]).
+5. Put it live on the server (see [Updating the site][]). A release candidate
+   stays off the server.
 
 If the workflow stops, its run on the [Actions tab][release runs] says why,
 for example that the version has been released already, or that the Docker
