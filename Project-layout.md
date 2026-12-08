@@ -22,23 +22,24 @@ to read more about it.
 | [`.githooks/`][.githooks/] | the git hook that guards your own `main` branch | [Your own main branch][] |
 | [`rust-toolchain.toml`][rust-toolchain.toml] | the Rust version and components | [What's in the container][whats in the container] |
 | [`rustfmt.toml`][rustfmt.toml] | how rustfmt formats the code | [Day to day][day to day] |
-| [`Cargo.toml`][Cargo.toml], [`Cargo.lock`][Cargo.lock] | the Rust packages (the site, shop-tools, the orders service and the tales service), the version of each release, and the exact crate versions | [Releases][] |
+| [`Cargo.toml`][Cargo.toml], [`Cargo.lock`][Cargo.lock] | the Rust packages (the site, shop-core, shop-tools, the orders service and the tales service), the version of each release, and the exact crate versions | [Releases][] |
 | [`index.html`][index.html], [`Trunk.toml`][Trunk.toml] | page shell, and Trunk's build and `trunk serve` settings, with the dart-sass version | [Assets][], [Trying orders by email][trying orders by email], [Trying the Tales pages][trying the tales pages] |
 | [`build.rs`][build.rs] | checks `shop.toml` at build time | [Editing the shop][] |
 | [`src/main.rs`][src/main.rs] | starts the site | |
 | [`src/app.rs`][src/app.rs] | puts the site together: the sky, the navigation bar and the page for the address | [Pages and navigation][pages and navigation] |
-| [`src/model.rs`][src/model.rs] | reads and checks `shop.toml` | [Editing the shop][] |
-| [`src/prices.rs`][src/prices.rs] | reads this week's market prices (`prices.json`) when the site opens | [Prices from the market board][prices from the market board] |
 | [`src/details.rs`][src/details.rs] | reads your Discord name and email, and whether the shop is open (`details.json`), when the site opens | [Settings and secrets][] |
-| [`src/vars.rs`][src/vars.rs] | fills in `shop.toml`'s `${SHOP_…}` values | [Settings and secrets][] |
 | [`src/order.rs`][src/order.rs] | the visitor's order, and the message they copy | [Visitor orders][] |
-| [`src/basket.rs`][src/basket.rs] | the order's sums and checks, shared with the orders service | [Visitor orders][] |
-| [`src/message.rs`][src/message.rs] | a message from the contact page and its checks, shared with the orders service | [Messages from the contact page][messages from the contact page] |
-| [`src/tales.rs`][src/tales.rs] | a tale and its card, and the Tales pages' addresses and titles, shared with the tales service | [Tales][] |
 | [`src/browser.rs`][src/browser.rs] | small wrappers around the browser features the site uses, sending orders and messages and reading the tales included | |
 | [`src/pages/`][src/pages/] | the pages: the homepage, the shop, the Tales pages and the contact page | [Pages and navigation][pages and navigation] |
 | [`src/components/`][src/components/] | the parts of the pages, the navigation bar included | [Site design][] |
 | [`assets/`][assets/] | the styles (in Sass), fonts, images (the emails' too) and the intro, by type | [Assets][] |
+| [`core/`][core/] | shop-core: the code the site, `build.rs`, the orders service and the tales service share, so they read, price and check things the same way | |
+| [`core/src/model.rs`][core/src/model.rs] | reads and checks `shop.toml` | [Editing the shop][] |
+| [`core/src/prices.rs`][core/src/prices.rs] | reads this week's market prices (`prices.json`), for the site when it opens and for the orders service | [Prices from the market board][prices from the market board] |
+| [`core/src/vars.rs`][core/src/vars.rs] | fills in `shop.toml`'s `${SHOP_…}` values | [Settings and secrets][] |
+| [`core/src/basket.rs`][core/src/basket.rs] | the order's sums and checks, for the order panel and the orders service | [Visitor orders][] |
+| [`core/src/message.rs`][core/src/message.rs] | a message from the contact page and its checks, for the page and the orders service | [Messages from the contact page][messages from the contact page] |
+| [`core/src/tales.rs`][core/src/tales.rs] | a tale and its card, and the Tales pages' addresses and titles, for the pages and the tales service | [Tales][] |
 | [`tools/`][tools/] | shop-tools: looks items up, and works out prices from the market board | [Adding items][] |
 | [`orders/`][orders/] | the orders service, which emails the orders sent with **Send by email** and the contact page's messages | [The orders service][the orders service] |
 | [`tales/`][tales/] | the tales service, which reads Tales From Eorzea from Ghost for the Tales pages | [The tales service][the tales service] |
@@ -100,19 +101,20 @@ to read more about it.
 [build.rs]: https://github.com/jaygtel/ffxivshop/blob/main/build.rs
 [src/main.rs]: https://github.com/jaygtel/ffxivshop/blob/main/src/main.rs
 [src/app.rs]: https://github.com/jaygtel/ffxivshop/blob/main/src/app.rs
-[src/model.rs]: https://github.com/jaygtel/ffxivshop/blob/main/src/model.rs
-[src/prices.rs]: https://github.com/jaygtel/ffxivshop/blob/main/src/prices.rs
 [src/details.rs]: https://github.com/jaygtel/ffxivshop/blob/main/src/details.rs
-[src/vars.rs]: https://github.com/jaygtel/ffxivshop/blob/main/src/vars.rs
 [src/order.rs]: https://github.com/jaygtel/ffxivshop/blob/main/src/order.rs
-[src/basket.rs]: https://github.com/jaygtel/ffxivshop/blob/main/src/basket.rs
-[src/message.rs]: https://github.com/jaygtel/ffxivshop/blob/main/src/message.rs
-[src/tales.rs]: https://github.com/jaygtel/ffxivshop/blob/main/src/tales.rs
 [src/browser.rs]: https://github.com/jaygtel/ffxivshop/blob/main/src/browser.rs
 [src/pages/]: https://github.com/jaygtel/ffxivshop/tree/main/src/pages
 [src/components/]: https://github.com/jaygtel/ffxivshop/tree/main/src/components
 [pages and navigation]: https://github.com/jaygtel/ffxivshop/wiki/Site-design#pages-and-navigation
 [assets/]: https://github.com/jaygtel/ffxivshop/tree/main/assets
+[core/]: https://github.com/jaygtel/ffxivshop/tree/main/core
+[core/src/model.rs]: https://github.com/jaygtel/ffxivshop/blob/main/core/src/model.rs
+[core/src/prices.rs]: https://github.com/jaygtel/ffxivshop/blob/main/core/src/prices.rs
+[core/src/vars.rs]: https://github.com/jaygtel/ffxivshop/blob/main/core/src/vars.rs
+[core/src/basket.rs]: https://github.com/jaygtel/ffxivshop/blob/main/core/src/basket.rs
+[core/src/message.rs]: https://github.com/jaygtel/ffxivshop/blob/main/core/src/message.rs
+[core/src/tales.rs]: https://github.com/jaygtel/ffxivshop/blob/main/core/src/tales.rs
 [tools/]: https://github.com/jaygtel/ffxivshop/tree/main/tools
 [orders/]: https://github.com/jaygtel/ffxivshop/tree/main/orders
 [tales/]: https://github.com/jaygtel/ffxivshop/tree/main/tales
