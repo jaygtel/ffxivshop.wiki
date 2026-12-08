@@ -117,12 +117,12 @@ How prices and "Ask" add up in the order total is on
 
 - [`src/order.rs`][src/order.rs]: the order, saved in the browser, and the
   message it copies
-- [`src/basket.rs`][src/basket.rs]: the sums and checks, which the orders
-  service shares
+- [`core/src/basket.rs`][core/src/basket.rs] (in shop-core): the sums and
+  checks, which the orders service uses too
 - [`src/components/order_slip.rs`][src/components/order_slip.rs]: the order
   panel
-- [`src/message.rs`][src/message.rs]: a message from the contact page and
-  its checks, which the orders service shares
+- [`core/src/message.rs`][core/src/message.rs] (in shop-core): a message from
+  the contact page and its checks, which the orders service uses too
 - [`src/pages/contact.rs`][src/pages/contact.rs]: the contact page
 - [`orders/`][orders/]: the orders service, with the receipt in
   [`receipt.rs`][orders/src/receipt.rs], the message's email in
@@ -138,9 +138,9 @@ How prices and "Ask" add up in the order total is on
 
 [shop.toml]: https://github.com/jaygtel/ffxivshop/blob/main/shop.toml
 [src/order.rs]: https://github.com/jaygtel/ffxivshop/blob/main/src/order.rs
-[src/basket.rs]: https://github.com/jaygtel/ffxivshop/blob/main/src/basket.rs
+[core/src/basket.rs]: https://github.com/jaygtel/ffxivshop/blob/main/core/src/basket.rs
 [src/components/order_slip.rs]: https://github.com/jaygtel/ffxivshop/blob/main/src/components/order_slip.rs
-[src/message.rs]: https://github.com/jaygtel/ffxivshop/blob/main/src/message.rs
+[core/src/message.rs]: https://github.com/jaygtel/ffxivshop/blob/main/core/src/message.rs
 [src/pages/contact.rs]: https://github.com/jaygtel/ffxivshop/blob/main/src/pages/contact.rs
 [orders/]: https://github.com/jaygtel/ffxivshop/tree/main/orders
 [orders/src/receipt.rs]: https://github.com/jaygtel/ffxivshop/blob/main/orders/src/receipt.rs
