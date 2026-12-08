@@ -23,9 +23,10 @@ others and keep their own terms.
 Everything in the repository is under the BSD 3-Clause License, apart from the
 material in the sections below. That covers:
 
-- the Rust application code: [`src/`][src/], [`build.rs`][build.rs], the
-  orders service in [`orders/`][orders/], the tales service in
-  [`tales/`][tales/] and the Cargo files;
+- the Rust application code: [`src/`][src/], [`build.rs`][build.rs], the code
+  the site and its services share in [`core/`][core/], the orders service in
+  [`orders/`][orders/], the tales service in [`tales/`][tales/] and the Cargo
+  files;
 - the JavaScript and development tools:
   [`assets/js/intro.js`][assets/js/intro.js], shop-tools in [`tools/`][tools/],
   the [`Dockerfile`][Dockerfile], [`compose.yaml`][compose.yaml],
@@ -167,6 +168,7 @@ the tales are written, and the MySQL database it keeps them in, both set in
 [docs/README.md]: https://github.com/jaygtel/ffxivshop/blob/main/docs/README.md
 [src/]: https://github.com/jaygtel/ffxivshop/tree/main/src
 [build.rs]: https://github.com/jaygtel/ffxivshop/blob/main/build.rs
+[core/]: https://github.com/jaygtel/ffxivshop/tree/main/core
 [assets/js/intro.js]: https://github.com/jaygtel/ffxivshop/blob/main/assets/js/intro.js
 [tools/]: https://github.com/jaygtel/ffxivshop/tree/main/tools
 [orders/]: https://github.com/jaygtel/ffxivshop/tree/main/orders
