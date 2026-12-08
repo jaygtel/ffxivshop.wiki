@@ -62,7 +62,8 @@ to the site under `environment:` in [`compose.yaml`][compose.yaml].
 - Only names that start with `SHOP_` are read, and whatever they hold is
   published on the page. So never give a real secret a `SHOP_` name.
 - They aren't built into the site. The page fills them in when it opens, with
-  [`src/details.rs`][src/details.rs] and [`src/vars.rs`][src/vars.rs]:
+  [`src/details.rs`][src/details.rs] and
+  [`core/src/vars.rs`][core/src/vars.rs]:
   - on the server, from `/details.json`, which the site's container writes
     from `.env` each time it starts
     ([`deploy/details.sh`][deploy/details.sh]). After changing them, run
@@ -235,7 +236,7 @@ own config. Never copy them into this repository.
 [.dockerignore]: https://github.com/jaygtel/ffxivshop/blob/main/.dockerignore
 [shop.toml]: https://github.com/jaygtel/ffxivshop/blob/main/shop.toml
 [compose.yaml]: https://github.com/jaygtel/ffxivshop/blob/main/compose.yaml
-[src/vars.rs]: https://github.com/jaygtel/ffxivshop/blob/main/src/vars.rs
+[core/src/vars.rs]: https://github.com/jaygtel/ffxivshop/blob/main/core/src/vars.rs
 [src/details.rs]: https://github.com/jaygtel/ffxivshop/blob/main/src/details.rs
 [deploy/details.sh]: https://github.com/jaygtel/ffxivshop/blob/main/deploy/details.sh
 [build.rs]: https://github.com/jaygtel/ffxivshop/blob/main/build.rs
