@@ -26,7 +26,8 @@ latest one, and its notes say what it is instead of how to put it live.
 
 1. In a pull request (see [Making changes][]), set the version in
    [`Cargo.toml`][Cargo.toml], under `[workspace.package]`. It's the version
-   of the site, shop-tools, the orders service and the tales service alike.
+   of the site, shop-core, shop-tools, the orders service and the tales
+   service alike.
    Then bring `Cargo.lock` into line with it, and merge as usual:
 
    ```sh
