@@ -12,7 +12,7 @@ to read more about it.
 | [`deploy/ghost/`][deploy/ghost/] | Ghost and its MySQL database, where you write Tales From Eorzea: their own Compose file and `.env` template, apart from the shop's releases | [Ghost][ghost] |
 | [`.env.example`][.env.example] | template for `.env` (your Discord name and email, the settings for orders and contact messages, the Postmark token and Ghost's Content API key) | [Settings and secrets][] |
 | [`.gitignore`][.gitignore] | keeps `.env`, build output and a few other local files out of git | [Settings and secrets][] |
-| [`.dockerignore`][.dockerignore] | keeps `.env` and other files out of Docker builds | [Settings and secrets][] |
+| [`.dockerignore`][.dockerignore] | keeps `.env`, the screenshots in `docs/images/` and other files out of Docker builds | [Settings and secrets][] |
 | [`.devcontainer/`][.devcontainer/] | dev container settings and setup script | [Developing in the dev container][] |
 | [`.zed/`][.zed/] | Zed project settings and tasks | [Day to day][day to day] |
 | [`.github/workflows/`][.github/workflows/] | the build check GitHub runs on pull requests into `main`, the Release workflow, and the weekly versions check | [Build check][], [Releases][], [Keeping up to date][] |
@@ -44,7 +44,7 @@ to read more about it.
 | [`orders/`][orders/] | the orders service, which emails the orders sent with **Send by email** and the contact page's messages | [The orders service][the orders service] |
 | [`tales/`][tales/] | the tales service, which reads Tales From Eorzea from Ghost for the Tales pages | [The tales service][the tales service] |
 | [`LICENSE`][LICENSE] | the BSD 3-Clause License, which covers the code | [License and credits][] |
-| [`docs/`][docs/] | the [README][docs/README.md], and [`NOTICE.md`][docs/NOTICE.md], which lists what falls under each licence: the code, the artwork and branding, the tales, the fonts, Discord's and X's marks, and the game material | [License and credits][], [Documents][documents] |
+| [`docs/`][docs/] | the [README][docs/README.md], and [`NOTICE.md`][docs/NOTICE.md], which lists what falls under each licence: the code, the artwork and branding, the tales, the fonts, Discord's and X's marks, and the game material; and screenshots of the site for the wiki in [`docs/images/`][docs/images/], such as the footer's in [`docs/images/footer/`][docs/images/footer/] | [License and credits][], [Documents][documents] |
 
 [Editing the shop]: https://github.com/jaygtel/ffxivshop/wiki/Editing-the-shop
 [Adding items]: https://github.com/jaygtel/ffxivshop/wiki/Adding-items
@@ -122,3 +122,5 @@ to read more about it.
 [docs/]: https://github.com/jaygtel/ffxivshop/tree/main/docs
 [docs/README.md]: https://github.com/jaygtel/ffxivshop/blob/main/docs/README.md
 [docs/NOTICE.md]: https://github.com/jaygtel/ffxivshop/blob/main/docs/NOTICE.md
+[docs/images/]: https://github.com/jaygtel/ffxivshop/tree/main/docs/images
+[docs/images/footer/]: https://github.com/jaygtel/ffxivshop/tree/main/docs/images/footer
