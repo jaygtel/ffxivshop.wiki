@@ -123,6 +123,13 @@ The repository's documents live in [`docs/`][docs/]: the
 README on the repository's front page from there, and works out its links
 from `docs/`, so links in it to files outside `docs/` start with `../`.
 
+Screenshots of the site for this wiki go in [`docs/images/`][docs/images/],
+one folder for each part of the site, such as `docs/images/footer/`. A wiki
+page shows one from `main` with its address on GitHub, ending in `?raw=true`,
+so add it to `main` before the page that shows it. `.dockerignore` keeps
+`docs/images/` out of Docker builds, and `NOTICE.md` lists the screenshots as
+the site's design, all rights reserved.
+
 [`LICENSE`][LICENSE] stays at the top level, because that's the only place
 GitHub looks for a licence. Guides go in this wiki rather than in the
 repository.
@@ -148,4 +155,5 @@ repository.
 [docs/]: https://github.com/jaygtel/ffxivshop/tree/main/docs
 [docs/README.md]: https://github.com/jaygtel/ffxivshop/blob/main/docs/README.md
 [docs/NOTICE.md]: https://github.com/jaygtel/ffxivshop/blob/main/docs/NOTICE.md
+[docs/images/]: https://github.com/jaygtel/ffxivshop/tree/main/docs/images
 [LICENSE]: https://github.com/jaygtel/ffxivshop/blob/main/LICENSE
