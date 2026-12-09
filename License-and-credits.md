@@ -55,6 +55,10 @@ Telford's written permission.
 - the emails' pictures in [`assets/img/email/`][assets/img/email/], used in
   the order receipt and the contact page's messages: the emblem, the divider,
   the diamond and the frame's corner pieces, drawn from the pieces above;
+- the screenshots of the site in [`docs/images/`][docs/images/], which show its
+  design, such as the footer in [`docs/images/footer/`][docs/images/footer/].
+  The picture of the newest tale in them is a screenshot of the game, which is
+  Square Enix's (see [below][final fantasy xiv]);
 - the Aether & Allure name, and the brand and visual identity made from it and
   the pieces above.
 
@@ -100,7 +104,9 @@ releases them to the public domain under [CC0 1.0][]. The marks themselves are
 trademarks of their owners: Discord's of Discord Inc., and X's of X Corp.
 Neither the BSD licence nor Jason Telford's copyright covers them. The site
 shows them only to link to the shop's own profiles, and the shop is not
-affiliated with or endorsed by either company.
+affiliated with or endorsed by either company. The footer screenshots in
+[`docs/images/footer/`][docs/images/footer/] show both marks too, and the same
+terms apply to them there.
 
 The footer's other two icons, a profile card for the link to the Lodestone
 and an envelope for the email, are drawn for the shop in the same file. Like
@@ -122,6 +128,8 @@ Telford's copyright covers:
   aren't kept in the repository);
 - screenshots of the game in the tales, which the tales service passes on from
   Ghost (they aren't kept in the repository either);
+- the screenshot of the game shown as the newest tale's picture in the footer
+  screenshots in [`docs/images/footer/`][docs/images/footer/];
 - the [Eorzea Database][Eorzea Database] that item names link to, and its
   tooltips, which load from Square Enix's own servers.
 
@@ -166,6 +174,8 @@ the tales are written, and the MySQL database it keeps them in, both set in
 [LICENSE]: https://github.com/jaygtel/ffxivshop/blob/main/LICENSE
 [docs/NOTICE.md]: https://github.com/jaygtel/ffxivshop/blob/main/docs/NOTICE.md
 [docs/README.md]: https://github.com/jaygtel/ffxivshop/blob/main/docs/README.md
+[docs/images/]: https://github.com/jaygtel/ffxivshop/tree/main/docs/images
+[docs/images/footer/]: https://github.com/jaygtel/ffxivshop/tree/main/docs/images/footer
 [src/]: https://github.com/jaygtel/ffxivshop/tree/main/src
 [build.rs]: https://github.com/jaygtel/ffxivshop/blob/main/build.rs
 [core/]: https://github.com/jaygtel/ffxivshop/tree/main/core
