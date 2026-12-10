@@ -1,8 +1,8 @@
-`.env` holds your shop details that shouldn't live in the code, whether the
-shop takes orders, the settings for orders by email, the contact page and
-Tales From Eorzea, and the project's secrets. Make it from the template,
-[`.env.example`][.env.example], on your computer and on the server, then fill
-in the values:
+`.env` holds your shop details that shouldn't live in the shop's files,
+whether the shop takes orders, the settings for orders by email, the contact
+page and Tales From Eorzea, and the project's secrets. Make it from the
+template, [`.env.example`][.env.example], on your computer and on the server,
+then fill in the values:
 
 ```sh
 cp .env.example .env
@@ -25,9 +25,11 @@ SHOP_DISCORD=your.discord.name
 SHOP_EMAIL=commissions@example.com
 ```
 
-[`shop.toml`][shop.toml] reads them as `${SHOP_DISCORD:-your.discord.name}`
-and `${SHOP_EMAIL:-commissions@example.com}`: the value from `.env`, or the
-example after `:-` when it isn't set.
+`shop.toml`, in your shop folder, reads them as
+`${SHOP_DISCORD:-your.discord.name}` and
+`${SHOP_EMAIL:-commissions@example.com}`: the value from `.env`, or the
+example after `:-` when it isn't set. The sample shop's
+[`shop.toml`][shop.toml] has them:
 
 ```toml
 discord = "${SHOP_DISCORD:-your.discord.name}"
@@ -48,30 +50,26 @@ SHOP_X_PROFILE=https://x.com/your-handle
 SHOP_LODESTONE_PROFILE=https://eu.finalfantasyxiv.com/lodestone/character/your-character-id/
 ```
 
-When an example is used, the build says so with a warning, and a sample
-shop's notice says which details are examples. The live site
+When an example is used, a sample shop's notice says so. The live shop
 (`demo = false`) never shows an example: it leaves out anything `.env`
 doesn't set. Any double-quoted value in `shop.toml` can work the same way,
 with a name of its own that starts with `SHOP_`, as long as it's also passed
-to the site under `environment:` in [`compose.yaml`][compose.yaml].
-`cargo test --workspace` fails until it is.
+to the orders service under `environment:` in
+[`compose.yaml`][compose.yaml].
 
 - These aren't secrets: every visitor sees them on the contact card and in
-  the footer. Keeping them in `.env` keeps them out of the code, GitHub and
-  the images.
+  the footer. Keeping them in `.env` keeps them out of the shop's files,
+  GitHub and the images.
 - Only names that start with `SHOP_` are read, and whatever they hold is
   published on the page. So never give a real secret a `SHOP_` name.
-- They aren't built into the site. The page fills them in when it opens, with
-  [`src/details.rs`][src/details.rs] and
-  [`core/src/vars.rs`][core/src/vars.rs]:
-  - on the server, from `/details.json`, which the site's container writes
-    from `.env` each time it starts
-    ([`deploy/details.sh`][deploy/details.sh]). After changing them, run
-    `docker compose up -d` (see [Updating the site][]);
-  - on your computer, from the values [`build.rs`][build.rs] reads in `.env`,
-    and `trunk serve` rebuilds by itself when you save it.
-- Keep a `.env` on your computer even if you leave the values empty. Without
-  one, every build has to recompile the shop.
+- They aren't built into the site. The orders service fills them in when it
+  starts, with [`core/src/vars.rs`][core/src/vars.rs], and sends them to the
+  page with the rest of the shop:
+  - on the server, it's given them from `.env` (`environment:` in
+    `compose.yaml`). After changing them, run `docker compose up -d` (see
+    [Updating the site][]);
+  - on your computer, the `orders service: save emails to files` task reads
+    `.env` when it starts, so stop it and start it again after a change.
 
 ## Open, busy or closed
 
@@ -85,7 +83,7 @@ SHOP_STATUS_NOTE=Back on 12 February
 
 - Left empty, the shop is open, with no note. A status that isn't `open`,
   `busy` or `closed` counts as closed, so a mistake never opens the shop; the
-  orders service's log and the browser's console say what was wrong.
+  orders service's log says what was wrong.
 - The homepage shows the status, with the note beside it. While the shop is
   busy, everything else works as usual.
 - While it's closed, the wares and prices stay on show, but the **Add**
@@ -95,13 +93,13 @@ SHOP_STATUS_NOTE=Back on 12 February
   instead of **Order Now**. The orders service turns orders away too, so
   nothing gets round the page. The contact page and Request a craft keep
   working.
-- They aren't in [`shop.toml`][shop.toml], so opening and closing the shop
-  needs no new release. On the server, change them in `.env` and run
-  `docker compose up -d` (see [Updating the site][]). On your computer,
-  `trunk serve` shows the shop as your `.env` says.
+- They aren't in `shop.toml`, so opening and closing the shop needs no new
+  release and no change to the shop folder. On the server, change them in
+  `.env` and run `docker compose up -d` (see [Updating the site][]). On your
+  computer, stop the orders service's task and start it again.
 - Like the shop details, every visitor sees them, and they reach the page the
-  same way, through `/details.json`. The orders service is given
-  `SHOP_STATUS` too.
+  same way: the orders service reads them when it starts and sends them with
+  the rest of the shop.
 
 ## Orders by email
 
@@ -212,10 +210,10 @@ POSTMARK_SERVER_TOKEN=your-server-token
 
 - Only the orders service's container is given it, when it starts. It's never
   a build argument, so it never goes into an image or the page.
-- Never put passwords, tokens or keys in `shop.toml` or the code. If you add
-  another secret later, put it in `.env` under a name that doesn't start with
-  `SHOP_`, add its name (without the value) to `.env.example`, and pass it to
-  the container that needs it under `environment:` in `compose.yaml`.
+- Never put passwords, tokens or keys in the shop folder or the code. If you
+  add another secret later, put it in `.env` under a name that doesn't start
+  with `SHOP_`, add its name (without the value) to `.env.example`, and pass
+  it to the container that needs it under `environment:` in `compose.yaml`.
 - `git status` should never list `.env`.
 
 Your Cloudflare Origin certificate and its private key belong with Traefik's
@@ -234,9 +232,6 @@ own config. Never copy them into this repository.
 [.env.example]: https://github.com/jaygtel/ffxivshop/blob/main/.env.example
 [.gitignore]: https://github.com/jaygtel/ffxivshop/blob/main/.gitignore
 [.dockerignore]: https://github.com/jaygtel/ffxivshop/blob/main/.dockerignore
-[shop.toml]: https://github.com/jaygtel/ffxivshop/blob/main/shop.toml
+[shop.toml]: https://github.com/jaygtel/ffxivshop/blob/main/core/tests/sample-shop/shop.toml
 [compose.yaml]: https://github.com/jaygtel/ffxivshop/blob/main/compose.yaml
 [core/src/vars.rs]: https://github.com/jaygtel/ffxivshop/blob/main/core/src/vars.rs
-[src/details.rs]: https://github.com/jaygtel/ffxivshop/blob/main/src/details.rs
-[deploy/details.sh]: https://github.com/jaygtel/ffxivshop/blob/main/deploy/details.sh
-[build.rs]: https://github.com/jaygtel/ffxivshop/blob/main/build.rs
