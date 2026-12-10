@@ -19,7 +19,22 @@ The order panel offers two ways to send it:
 
 If an order can't be sent, the panel says so and suggests copying it for
 Discord instead. To offer only the copy, set `send_by_email = false` under
-`[contact]` in [`shop.toml`][shop.toml] (see [Editing the shop][]).
+`[contact]` in your shop folder's `shop.toml` (see [Editing the shop][]).
+
+## How many
+
+Gear is ordered one at a time, up to 999 of an item, with the **−** and
+**+** buttons. An item that stacks, such as a meal or a potion, is priced
+for one, with "each" under its price, and an order can hold up to 9,999 of
+it:
+
+- when one craft makes several, the item is ordered in whole crafts. An item
+  made 3 at a time says "each · sold in 3s", and **−** and **+** move by 3;
+- the number can be typed as well. It's rounded up to the next whole craft
+  when the buyer leaves the box, and the buyer gets, and pays for, the number
+  the box then shows;
+- a line for more than one of the game's stacks (more than 999 of most
+  items) shows "Ask" in place of an amount, as that's a price to agree.
 
 ## While the shop is closed
 
@@ -46,9 +61,15 @@ their address, and your reply carries the receipt, so that's their copy. A
 buyer who wants a copy straight away can use **Copy for Discord** before they
 send the order.
 
-The orders service works the prices out again itself, from `shop.toml` and
-this week's market prices, so the email always has the shop's own prices,
-whatever the page sent.
+The orders service prices every order itself, from the same shop it sent
+the page, so the email always has the shop's own prices, whatever the page
+sent. Its **Page** row names the version of the shop the buyer's page
+showed, for finding the orders sent from one.
+
+A price can change while a page is open. If the price of something in the
+order isn't what the buyer's page showed, or an item has gone, the order
+isn't sent: the page loads the shop again, keeps the order, and asks the
+buyer to check it and send it again.
 
 ## Keeping it to real orders
 
@@ -58,14 +79,16 @@ whatever the page sent.
   and the shop takes at most 20 a day. Both can be changed (see
   [Settings and secrets][orders by email]).
 - The note can be up to 200 characters, with no links in it.
-- An order can have 1 to 999 of each item.
+- An order can have up to 999 of each item, or 9,999 of one that stacks (see
+  [How many][how many]).
 
 ## Bringing the materials
 
 When a buyer ticks "I'll bring the materials", the lower prices apply, and a
-dashed box under the tick gives the rule: they must bring all the materials,
-not just some, and if they can't, you'll use your own and charge the standard
-price. The copied message and the email both say the buyer agrees to this.
+dashed box under the tick gives the rule: they must bring every material
+except the crystals, which you supply, and if they can't bring them all,
+you'll use your own and charge the standard price. The copied message and
+the email both say the buyer agrees to this.
 
 ## How long it's kept
 
@@ -135,8 +158,8 @@ How prices and "Ask" add up in the order total is on
 [open, busy or closed]: https://github.com/jaygtel/ffxivshop/wiki/Settings-and-secrets#open-busy-or-closed
 [messages settings]: https://github.com/jaygtel/ffxivshop/wiki/Settings-and-secrets#messages-from-the-contact-page
 [the orders service]: https://github.com/jaygtel/ffxivshop/wiki/Hosting-on-your-server#the-orders-service
+[how many]: https://github.com/jaygtel/ffxivshop/wiki/Visitor-orders#how-many
 
-[shop.toml]: https://github.com/jaygtel/ffxivshop/blob/main/shop.toml
 [src/order.rs]: https://github.com/jaygtel/ffxivshop/blob/main/src/order.rs
 [core/src/basket.rs]: https://github.com/jaygtel/ffxivshop/blob/main/core/src/basket.rs
 [src/components/order_slip.rs]: https://github.com/jaygtel/ffxivshop/blob/main/src/components/order_slip.rs

@@ -23,8 +23,8 @@ others and keep their own terms.
 Everything in the repository is under the BSD 3-Clause License, apart from the
 material in the sections below. That covers:
 
-- the Rust application code: [`src/`][src/], [`build.rs`][build.rs], the code
-  the site and its services share in [`core/`][core/], the orders service in
+- the Rust application code: [`src/`][src/], the code the site and its
+  services share in [`core/`][core/], the orders service in
   [`orders/`][orders/], the tales service in [`tales/`][tales/] and the Cargo
   files;
 - the JavaScript and development tools:
@@ -121,8 +121,10 @@ fan site and isn't affiliated with or endorsed by Square Enix.
 The game's material belongs to Square Enix. Neither the BSD licence nor Jason
 Telford's copyright covers:
 
-- the item names, and the IDs, icon numbers, item levels and jobs that
-  shop-tools writes into [`shop.toml`][shop.toml];
+- the item names, and the in-game IDs, Eorzea Database IDs, icon numbers,
+  item levels, jobs, stack sizes and recipe yields that shop-tools writes
+  into the shop folder's item files (`shop-data/stock/`, which isn't kept in
+  the repository);
 - the names of the crafting and gathering jobs, and other game terms;
 - the item icons, which visitors' browsers load from [XIVAPI][XIVAPI] (they
   aren't kept in the repository);
@@ -152,9 +154,12 @@ shop-tools' `prices` command also reads current market board prices from
 [Universalis][Universalis] each time it runs, and keeps none of them. Players
 upload those prices from the game. Universalis's own software is under the MIT
 License, and it states no terms for its price data. The gil prices the command
-writes, into `shop.toml` or into the `prices.json` the site reads on the
-server, are worked out from them and from the recipes in FFXIV Teamcraft's game
-data.
+writes, into the shop folder's item files, are worked out from them and from
+the recipes in FFXIV Teamcraft's game data.
+
+The sample shop in [`core/tests/sample-shop/`][core/tests/sample-shop/],
+which the tests read, is made up: its items aren't in the game, and its
+prices are invented. It is under the BSD licence, like the code it tests.
 
 ## Other software
 
@@ -177,7 +182,6 @@ the tales are written, and the MySQL database it keeps them in, both set in
 [docs/images/]: https://github.com/jaygtel/ffxivshop/tree/main/docs/images
 [docs/images/footer/]: https://github.com/jaygtel/ffxivshop/tree/main/docs/images/footer
 [src/]: https://github.com/jaygtel/ffxivshop/tree/main/src
-[build.rs]: https://github.com/jaygtel/ffxivshop/blob/main/build.rs
 [core/]: https://github.com/jaygtel/ffxivshop/tree/main/core
 [assets/js/intro.js]: https://github.com/jaygtel/ffxivshop/blob/main/assets/js/intro.js
 [tools/]: https://github.com/jaygtel/ffxivshop/tree/main/tools
@@ -204,7 +208,7 @@ the tales are written, and the MySQL database it keeps them in, both set in
 [OFL-Cinzel.txt]: https://github.com/jaygtel/ffxivshop/blob/main/assets/fonts/OFL-Cinzel.txt
 [OFL-Cormorant-Garamond.txt]: https://github.com/jaygtel/ffxivshop/blob/main/assets/fonts/OFL-Cormorant-Garamond.txt
 [OFL-Alegreya-Sans.txt]: https://github.com/jaygtel/ffxivshop/blob/main/assets/fonts/OFL-Alegreya-Sans.txt
-[shop.toml]: https://github.com/jaygtel/ffxivshop/blob/main/shop.toml
+[core/tests/sample-shop/]: https://github.com/jaygtel/ffxivshop/tree/main/core/tests/sample-shop
 [Cargo.lock]: https://github.com/jaygtel/ffxivshop/blob/main/Cargo.lock
 
 [XIVAPI]: https://v2.xivapi.com

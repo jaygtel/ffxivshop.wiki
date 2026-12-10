@@ -13,10 +13,12 @@ four containers:
 
 - **the site** (`aether-allure-site`): nginx serving the built site (see
   [The container][the container]);
-- **the prices service** (`aether-allure-prices`): works out the prices from
-  the market board every week (see [The prices service][the prices service]);
-- **the orders service** (`aether-allure-orders`): emails the orders sent with
-  **Send by email**, and the messages sent from the contact page (see
+- **the prices service** (`aether-allure-prices`): builds the shop's item
+  files, and works out their prices from the market board every week (see
+  [The prices service][the prices service]);
+- **the orders service** (`aether-allure-orders`): reads your shop folder and
+  sends the shop to the page, and emails the orders sent with **Send by
+  email** and the messages sent from the contact page (see
   [The orders service][the orders service]);
 - **the tales service** (`aether-allure-tales`): reads Tales From Eorzea from
   Ghost for the site's Tales pages (see [The tales service][the tales service]).
@@ -26,12 +28,18 @@ joins it too, but only to reach Ghost: Traefik has no route to it. The prices
 and orders services stay on the project's own network, which Compose makes,
 so nothing outside can reach them.
 
+The shop itself isn't in the images. It's your shop folder, `shop-data/`,
+which sits on the server beside [`compose.yaml`][compose.yaml] and `.env`
+(see [The shop folder][the shop folder]).
+
 Ghost, where you write the tales, runs beside them with its database, as a
 Compose project of its own (see [Ghost][ghost]).
 
 ## What you need
 
 - Docker Engine with the Compose plugin, and curl, on the server
+- Your shop folder, made and checked on your computer (see
+  [Editing the shop][] and [Adding items][])
 - Traefik with a file provider (dynamic YAML files), your Origin certificate on
   the `websecure` entry point, and the `traefik_proxy` Docker network
 - In Cloudflare, for aetherandallure.com:
@@ -74,9 +82,21 @@ chmod 600 .env
 Fill in your details and the email settings in `.env` (see
 [Settings and secrets][]). Until you're ready to take orders, set
 `SHOP_STATUS=closed` there too (see
-[Settings and secrets][open, busy or closed]). Then start it:
+[Settings and secrets][open, busy or closed]).
+
+Then copy your shop folder up. From the project folder on your computer:
 
 ```sh
+scp -r shop-data you@your-server:/srv/aether-allure/
+```
+
+Back on the server, let the services use it (see
+[The shop folder][the shop folder]), then start everything:
+
+```sh
+sudo chgrp -R 10001 shop-data
+sudo chmod -R g+rwX,o+rX shop-data
+sudo find shop-data -type d -exec chmod g+s {} +
 docker compose up -d
 ```
 
@@ -84,12 +104,11 @@ Docker pulls the four images from Docker Hub and starts them. Nothing is
 built on the server. If SHOP_DISCORD, SHOP_EMAIL or one of the footer's
 profile links (SHOP_DISCORD_PROFILE, SHOP_X_PROFILE and
 SHOP_LODESTONE_PROFILE) isn't set in `.env`, a sample shop (`demo = true`)
-shows the example from [`shop.toml`][shop.toml] in its place, and a live shop
-(`demo = false`) leaves it out. Either way, the site's log says which: fill
-them in in `.env` and run `docker compose up -d` again. In the same way,
-until `GHOST_CONTENT_API_KEY` is set, the Tales pages say the tales cannot be
-loaded, and the tales service's log says why (see
-[Settings and secrets][tales settings]).
+shows the example from `shop.toml` in its place, and a live shop
+(`demo = false`) leaves it out: fill them in in `.env` and run
+`docker compose up -d` again. Until `GHOST_CONTENT_API_KEY` is set, the
+Tales pages say the tales cannot be loaded, and the tales service's log says
+why (see [Settings and secrets][tales settings]).
 
 The site's container joins your existing `traefik_proxy` network and publishes
 no ports on the server; Traefik reaches it by name through Docker's DNS (this
@@ -105,11 +124,10 @@ Traefik loads it straight away if the file provider has `watch: true`;
 otherwise restart Traefik. To check:
 
 ```sh
-docker compose ps            # the site's STATUS should end in (healthy)
+docker compose ps            # the site's, orders' and tales' STATUS should end in (healthy)
 curl -I https://aetherandallure.com
-docker compose logs site     # which shop details the page was given
-docker compose logs prices   # the prices it worked out
-docker compose logs orders   # should say it's taking orders and messages
+docker compose logs prices   # the item files it built and the prices it worked out
+docker compose logs orders   # how many items are on sale, and that it's taking orders and messages
 docker compose logs tales    # should say it's answering the Tales pages
 ```
 
@@ -121,6 +139,45 @@ docker run --rm --network traefik_proxy busybox wget -qO- http://aether-allure-s
 ```
 
 Later changes go live as described in [Updating the site][].
+
+## The shop folder
+
+`shop-data/` is the live shop: `shop.toml` (the shop's settings),
+`stock.toml` (what's on sale) and a file for each item under `stock/` (see
+[Editing the shop][]). The prices, orders and tales services each have it
+mounted at `/shop-data`. Only the prices service can write to it, and it only
+writes the item files. Nothing in the folder reaches an image or GitHub.
+
+- The three services run as different users (10001 for prices, 10002 for
+  orders, 10003 for tales), and your own account copies `stock.toml` in. So
+  the folder has to let user 10001 write in it, your account write
+  `stock.toml` and `shop.toml`, and everyone read it. The three commands
+  under [First deploy][first deploy] are one way: they give the folder to
+  group 10001, let that group write and everyone read, and make new files
+  and folders keep the group.
+- After the first copy, only `stock.toml` goes up, and nothing needs
+  restarting. `shop.toml` is edited on the server and needs a restart (see
+  [Copying it to the server][copying it to the server]).
+- If the folder is missing when the containers start, Docker makes an empty
+  one, and the orders and tales services can't start without `shop.toml`.
+  Copy the folder up and run `docker compose up -d` again.
+
+### Backing it up
+
+The folder is the live shop and has no history of its own, so put it in the
+server's backups. A copy of it is a whole backup:
+
+```sh
+sudo tar -czpf shop-data-backup.tar.gz shop-data
+```
+
+To put one back, stop the three services, unpack it and start them again:
+
+```sh
+docker compose stop prices orders tales
+sudo tar -xzpf shop-data-backup.tar.gz
+docker compose start prices orders tales
+```
 
 ## The Traefik config
 
@@ -152,15 +209,10 @@ Ghost's routes, for `cms.aetherandallure.com`, are in a file of their own,
 - Browsers keep the build files with hashed names (`.wasm`, `.js`, `.css`) for
   a year and check everything else, including the page itself, on every visit,
   so changes show up straight away
-- Serves `/prices.json` from the prices service's volume. Until that file
-  exists, the site uses the prices in `shop.toml`
-- Each time it starts, writes your Discord name and email, and whether the
-  shop is open, from `.env` into `/details.json` (with
-  [`deploy/details.sh`][deploy/details.sh]), and serves it. The page fills
-  them in from it when it opens (see [Settings and secrets][])
-- Passes `/api/order` and `/api/contact` on to the orders service. If that's
-  down, an order or a message gets an error, and the page says it could not
-  be sent
+- Holds nothing about the shop and is given no settings. The page asks the
+  orders service for the shop each time it opens
+- Passes `/api/shop`, `/api/order` and `/api/contact` on to the orders
+  service. If that's down, the page says the shop cannot be loaded
 - Passes `/tales`, each tale's page (`/tales/<slug>`), their pictures and
   `/api/tales/` on to the tales service, which says for itself how long
   browsers keep what it sends. If that's down, the Tales pages say the tales
@@ -170,21 +222,32 @@ Ghost's routes, for `cms.aetherandallure.com`, are in a file of their own,
 
 ## The prices service
 
-`aether-allure-prices` keeps the site's prices in step with the market board
-(see [Prices from the market board][prices from the market board]). It needs
-nothing set up.
+`aether-allure-prices` keeps the shop folder's item files: their details
+from the game, and their prices from the market board (see
+[Prices from the market board][prices from the market board]). It needs
+nothing set up beyond the folder.
 
-- Runs shop-tools when it starts, so after every update, then every 7 days.
-  Change the `7` in [`compose.yaml`][compose.yaml] to `1` for daily prices
-- Writes `prices.json` to the `prices` volume, which the site serves. If a run
-  fails, it tries again an hour later, and the site keeps the last prices
-- Runs as a non-root user with a read-only filesystem, and only reaches out to
-  Universalis and GitHub (for Teamcraft's recipes)
+- Runs shop-tools when it starts, so after every update, then every 7 days:
+  it brings every item's file up to date with the game's data and works out
+  its prices. Change the `7` in [`compose.yaml`][compose.yaml] to `1` for
+  daily prices
+- In between, looks at `stock.toml` every minute, and builds and prices the
+  file of any new item straight away
+- Writes the item files under `stock/`, and nothing else in the folder. If a
+  run fails, it tries again an hour later, and the shop keeps the prices it
+  has
+- Runs as a non-root user with a read-only filesystem apart from the shop
+  folder, and only reaches out to Universalis and GitHub (for Teamcraft's
+  item data and recipes)
 - `docker compose logs prices` shows what it did
 
 ## The orders service
 
-`aether-allure-orders` takes the orders sent with **Send by email** (see
+`aether-allure-orders` is the shop's backend. It reads your shop folder and
+answers the page with the shop: your details, and everything on sale with
+its prices.
+
+It also takes the orders sent with **Send by email** (see
 [Visitor orders][]), which the site's nginx passes on to it. It emails each one
 through Postmark to your `ORDER_EMAIL_TO`, from your `ORDER_EMAIL_FROM`, with
 replies going to the buyer. Then it tells the page the order's number.
@@ -202,14 +265,23 @@ replies going to the visitor.
   [Settings and secrets][open, busy or closed]), it turns orders away, and
   its log says so when it starts. Messages still go through
 - It's the only container given the Postmark token, and only when it starts
-- Reads this week's prices from the `prices` volume, so the email has the
-  prices the order panel showed
+- Reads the shop folder when it starts, and again within a minute of a
+  change to `stock.toml` or an item file. `shop.toml` and `.env` are read
+  only when it starts. If a new `stock.toml` has a mistake, it keeps the shop
+  it has, and its log says what to fix (see
+  [Editing the shop][mistakes and going live])
+- Prices each order from the same shop it sent the page, so the email has the
+  prices the order panel showed. An order from a page whose prices have
+  changed since isn't sent: the page loads the shop again and asks the buyer
+  to check the order
+- Has a health check, which shows in `docker compose ps` when it has stopped
+  answering
 - Counts orders and messages in memory for their limits, so the counts start
   again when it restarts
 - Runs as a non-root user with a read-only filesystem, and only reaches out to
   Postmark
-- `docker compose logs orders` shows each order and message it sent, and any
-  it turned away
+- `docker compose logs orders` shows the shop each time it's loaded, each
+  order and message it sent, and any it turned away
 
 Two things about Postmark:
 
@@ -231,6 +303,8 @@ title, summary and picture.
   Until `GHOST_CONTENT_API_KEY` is set, the Tales pages say the tales cannot
   be loaded
 - It's the only container given the key
+- Reads the shop's name and the site's address from `shop.toml` in the shop
+  folder when it starts, and nothing else there
 - Reaches Ghost by name on the `traefik_proxy` network, at
   `http://aether-allure-ghost:2368`. Traefik has no route to it, so nothing
   reaches it from outside
@@ -351,6 +425,10 @@ brackets):
 - `docker compose logs ghost` shows Ghost's log.
 
 [Releases]: https://github.com/jaygtel/ffxivshop/wiki/Releases
+[Editing the shop]: https://github.com/jaygtel/ffxivshop/wiki/Editing-the-shop
+[copying it to the server]: https://github.com/jaygtel/ffxivshop/wiki/Editing-the-shop#copying-it-to-the-server
+[mistakes and going live]: https://github.com/jaygtel/ffxivshop/wiki/Editing-the-shop#mistakes-and-going-live
+[Adding items]: https://github.com/jaygtel/ffxivshop/wiki/Adding-items
 [Settings and secrets]: https://github.com/jaygtel/ffxivshop/wiki/Settings-and-secrets
 [open, busy or closed]: https://github.com/jaygtel/ffxivshop/wiki/Settings-and-secrets#open-busy-or-closed
 [secrets]: https://github.com/jaygtel/ffxivshop/wiki/Settings-and-secrets#secrets
@@ -362,20 +440,20 @@ brackets):
 [Visitor orders]: https://github.com/jaygtel/ffxivshop/wiki/Visitor-orders
 [messages from the contact page]: https://github.com/jaygtel/ffxivshop/wiki/Visitor-orders#messages-from-the-contact-page
 [prices from the market board]: https://github.com/jaygtel/ffxivshop/wiki/Adding-items#prices-from-the-market-board
+[first deploy]: https://github.com/jaygtel/ffxivshop/wiki/Hosting-on-your-server#first-deploy
+[the shop folder]: https://github.com/jaygtel/ffxivshop/wiki/Hosting-on-your-server#the-shop-folder
 [the container]: https://github.com/jaygtel/ffxivshop/wiki/Hosting-on-your-server#the-container
 [the prices service]: https://github.com/jaygtel/ffxivshop/wiki/Hosting-on-your-server#the-prices-service
 [the orders service]: https://github.com/jaygtel/ffxivshop/wiki/Hosting-on-your-server#the-orders-service
 [the tales service]: https://github.com/jaygtel/ffxivshop/wiki/Hosting-on-your-server#the-tales-service
 [ghost]: https://github.com/jaygtel/ffxivshop/wiki/Hosting-on-your-server#ghost
 
-[shop.toml]: https://github.com/jaygtel/ffxivshop/blob/main/shop.toml
 [compose.yaml]: https://github.com/jaygtel/ffxivshop/blob/main/compose.yaml
 [deploy/traefik/aether-allure.yml]: https://github.com/jaygtel/ffxivshop/blob/main/deploy/traefik/aether-allure.yml
 [deploy/traefik/cms.yml]: https://github.com/jaygtel/ffxivshop/blob/main/deploy/traefik/cms.yml
 [deploy/ghost]: https://github.com/jaygtel/ffxivshop/tree/main/deploy/ghost
 [Dockerfile]: https://github.com/jaygtel/ffxivshop/blob/main/Dockerfile
 [deploy/nginx.conf]: https://github.com/jaygtel/ffxivshop/blob/main/deploy/nginx.conf
-[deploy/details.sh]: https://github.com/jaygtel/ffxivshop/blob/main/deploy/details.sh
 
 [Postmark]: https://postmarkapp.com
 [releases page]: https://github.com/jaygtel/ffxivshop/releases

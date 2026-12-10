@@ -11,8 +11,8 @@ code, run the tests and built the site (the [Build check][]).
    ```sh
    git switch main
    git pull --ff-only origin main
-   git switch -c feature/real-listings
-   git push -u origin feature/real-listings
+   git switch -c feature/order-note
+   git push -u origin feature/order-note
    ```
 
 2. Work on one file at a time. Commit each file on its own, with a message
@@ -22,7 +22,7 @@ code, run the tests and built the site (the [Build check][]).
    of the pull request into `main` (step 5).
 
    ```sh
-   git add shop.toml
+   git add src/components/order_slip.rs
    git commit
    git push
    ```
@@ -42,7 +42,7 @@ code, run the tests and built the site (the [Build check][]).
    including anything done on the branches you merged in along the way:
 
    ```sh
-   gh pr create --base main --head feature/real-listings
+   gh pr create --base main --head feature/order-note
    ```
 
    When the pull request is merged, those issues close and their cards move
@@ -54,8 +54,8 @@ code, run the tests and built the site (the [Build check][]).
    check alone, not for [Audit][], which doesn't stop a merge:
 
    ```sh
-   gh pr checks feature/real-listings --watch --required
-   gh pr merge feature/real-listings --merge
+   gh pr checks feature/order-note --watch --required
+   gh pr merge feature/order-note --merge
    ```
 
    GitHub then deletes the branch. To add to a pull request that's still
@@ -68,7 +68,7 @@ code, run the tests and built the site (the [Build check][]).
    ```sh
    git switch main
    git pull --ff-only origin main
-   git branch -d feature/real-listings
+   git branch -d feature/order-note
    git fetch --prune origin
    git branch -a
    ```
@@ -85,9 +85,9 @@ make that one from the open branch, push it, and open its pull request back
 into it:
 
 ```sh
-git switch -c fix/price-format feature/real-listings
+git switch -c fix/price-format feature/order-note
 git push -u origin fix/price-format
-gh pr create --base feature/real-listings --head fix/price-format
+gh pr create --base feature/order-note --head fix/price-format
 ```
 
 A pull request can only go into a branch that's on GitHub, which the open
@@ -97,8 +97,8 @@ your copy of the open branch up to date and delete the fix's branch:
 
 ```sh
 gh pr merge fix/price-format --merge
-git switch feature/real-listings
-git pull --ff-only origin feature/real-listings
+git switch feature/order-note
+git pull --ff-only origin feature/order-note
 git branch -d fix/price-format
 git fetch --prune origin
 ```

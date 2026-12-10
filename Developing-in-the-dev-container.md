@@ -24,6 +24,16 @@ containers. To work without it, see [Running it without the container][].
    cp .env.example .env
    ```
 
+5. Make your shop folder, `shop-data/`, which git ignores (see
+   [Editing the shop][]). To start from the sample shop:
+
+   ```sh
+   cp -r core/tests/sample-shop shop-data
+   ```
+
+   Its items are made up, so put your own in before you run shop-tools on it
+   (see [Adding items][]).
+
 The container's settings are in [`.devcontainer/devcontainer.json`][.devcontainer/devcontainer.json],
 and [`.devcontainer/post-create.sh`][.devcontainer/post-create.sh] runs once
 inside it after it's created.
@@ -39,10 +49,10 @@ and Windows). They're set up in [`.zed/tasks.json`][.zed/tasks.json]:
 | `trunk build --release` | Builds the finished site into `dist/` |
 | `cargo test` | Runs the checks (`cargo test --workspace`) |
 | `cargo clippy (site, wasm32)` | Lints the site for the target it ships to |
-| `shop-tools: fill shop.toml` | Looks up IDs, icons and stats for new items (see [Adding items][]) |
-| `shop-tools: write market prices into shop.toml` | Writes the market board's prices into `shop.toml` (see [Prices from the market board][prices from the market board]) |
-| `shop-tools: show market prices in trunk serve` | Writes today's market prices for the page `trunk serve` shows |
-| `orders service: save emails to files` | Runs the orders service, so **Send by email** and the contact page work in `trunk serve` (see below) |
+| `cargo clippy (shop-core, wasm32)` | Lints shop-core as the site uses it, for the same target |
+| `shop-tools: update shop-data` | Builds the files of new items in `shop-data/`, then works out the market board's prices (see [Adding items][] and [Prices from the market board][prices from the market board]) |
+| `shop-tools: check shop-data` | Says what needs fixing in `shop-data/` |
+| `orders service: save emails to files` | Runs the orders service, which gives `trunk serve` the shop from `shop-data/`, and makes **Send by email** and the contact page work (see below) |
 | `tales service` | Runs the tales service, so the Tales pages work in `trunk serve` (see below) |
 | `shop-tools: find selected item` | Searches for the item name you've selected |
 | `leptosfmt: format view! macros` | Formats Leptos `view!` blocks, then everything else |
@@ -54,13 +64,29 @@ warnings. `leptosfmt` isn't run on save because it removes the braces around
 [`.zed/settings.json`][.zed/settings.json], and rustfmt's in
 [`rustfmt.toml`][rustfmt.toml].
 
+## The shop in trunk serve
+
+Nothing about the shop is built into the site: the page asks the orders
+service for it each time it opens. So run the
+`orders service: save emails to files` task next to `trunk serve`, and wait
+for it to say "Answering the page with the shop on 127.0.0.1:8081/api/shop".
+The first time, it builds the service first, which takes a few minutes.
+`trunk serve` passes the page's request on to it (the `[[proxy]]` entries in
+[`Trunk.toml`][Trunk.toml]).
+
+- Without it, the page says the shop cannot be loaded.
+- It reads `shop-data/`, and its log says how many items are on sale and
+  anything in the folder that needs fixing.
+- After you edit `stock.toml`, or shop-tools writes an item file, it has the
+  change within a minute: reload the page to see it.
+- It reads `shop.toml` and `.env` only when it starts, so after changing
+  either, stop the task (ctrl-c) and run it again.
+
 ## Trying orders by email
 
-**Send by email** needs the orders service. Run the
-`orders service: save emails to files` task next to `trunk serve`, and wait
-for it to say "Taking orders on 127.0.0.1:8081/api/order". The first time, it
-builds the service first, which takes a few minutes. `trunk serve` passes the
-order panel's orders on to it (the `[[proxy]]` in [`Trunk.toml`][Trunk.toml]).
+**Send by email** goes to the same task, which says "Taking orders on
+127.0.0.1:8081/api/order" when it starts. `trunk serve` passes the order
+panel's orders on to it, like the page's request for the shop.
 
 It doesn't send anything. It saves each order in `target/emails`, named by its
 order number: the email itself (`.eml`), its HTML and its plain text. Open the
@@ -75,8 +101,8 @@ says "Taking messages on 127.0.0.1:8081/api/contact", and saves each message
 in `target/emails` as `message-` followed by the date, the time and eight
 random characters, such as `message-20261124-1152-3fa9c1d2.html`.
 
-- Without it, Send by email says the order could not be sent, and the contact
-  page says the same of a message.
+- Until `ORDER_EMAIL_FROM` and `ORDER_EMAIL_TO` are set, the order panel says
+  sending by email isn't ready.
 - After changing the orders service's code, stop the task (ctrl-c) and run it
   again.
 - `trunk serve` leaves `target/` alone, so saving an email doesn't reload the
@@ -97,6 +123,8 @@ It reads the published tales from Ghost through
 the live site.
 
 - Without it, the Tales pages say the tales cannot be loaded.
+- It reads the shop's name and the site's address from `shop-data/shop.toml`
+  when it starts.
 - `trunk serve` answers the Tales pages themselves, so there they have no
   link-preview tags of their own. Those only come on the server, where nginx
   passes the pages on to the tales service too.
@@ -179,6 +207,7 @@ docker kill <name>
 
 [Running it without the container]: https://github.com/jaygtel/ffxivshop/wiki/Running-it-without-the-container
 [Settings and secrets]: https://github.com/jaygtel/ffxivshop/wiki/Settings-and-secrets
+[Editing the shop]: https://github.com/jaygtel/ffxivshop/wiki/Editing-the-shop
 [Adding items]: https://github.com/jaygtel/ffxivshop/wiki/Adding-items
 [Making changes]: https://github.com/jaygtel/ffxivshop/wiki/Making-changes
 [Keeping up to date]: https://github.com/jaygtel/ffxivshop/wiki/Keeping-up-to-date

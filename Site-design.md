@@ -47,8 +47,9 @@ floating over a panel of dark glass framed in gold, holding «Master Artisan»,
 the shop's name in shimmering gold, the divider, whether orders are open
 (where the coming-soon page says "Coming soon"), the tagline and status note,
 and an **Order Now** button that opens the shop page (**Browse the Shop**
-while the shop is closed). Its words come from [`shop.toml`][shop.toml]
-(`title`, `name` and `tagline`), and the status and its note from `.env` (see
+while the shop is closed). Its words come from `shop.toml` in your shop
+folder (`title`, `name` and `tagline`, as in the sample shop's
+[`shop.toml`][shop.toml]), and the status and its note from `.env` (see
 [Settings and secrets][open, busy or closed]). On shorter screens (most
 laptops, small phones, phones on their side) it gets more compact, so it
 always fits on one screen. On the shop page, the crafting jobs and their
@@ -116,6 +117,11 @@ every other window. Its pictures are framed in gold, and its galleries, quotes,
 callouts and dividers are drawn in the site's own colours. Sigrid's profile and
 the tales either side of it come at its foot. A tale with spoilers opens behind
 a note, "This tale has spoilers.", until **Show the tale** is chosen.
+
+Everything the pages show about the shop comes from the orders service when
+the site opens (see [The orders service][the orders service]). If it can't
+be reached, the whole site is one window, "The shop cannot be loaded", with
+a **Try again** button that loads the page again.
 
 Moving between pages doesn't reload the site, so the order, the search, the
 sort and a message being written stay as they were, and Back and Forward work
@@ -256,6 +262,7 @@ Where all these files live, and where the build puts them, is on [Assets][].
 [messages from the contact page]: https://github.com/jaygtel/ffxivshop/wiki/Visitor-orders#messages-from-the-contact-page
 [open, busy or closed]: https://github.com/jaygtel/ffxivshop/wiki/Settings-and-secrets#open-busy-or-closed
 [shop details]: https://github.com/jaygtel/ffxivshop/wiki/Settings-and-secrets#shop-details
+[the orders service]: https://github.com/jaygtel/ffxivshop/wiki/Hosting-on-your-server#the-orders-service
 [deploy/nginx.conf]: https://github.com/jaygtel/ffxivshop/blob/main/deploy/nginx.conf
 [assets/scss/base/_custom-properties.scss]: https://github.com/jaygtel/ffxivshop/blob/main/assets/scss/base/_custom-properties.scss
 [assets/scss/]: https://github.com/jaygtel/ffxivshop/tree/main/assets/scss
@@ -270,4 +277,4 @@ Where all these files live, and where the build puts them, is on [Assets][].
 [assets/img/tales-card.png]: https://github.com/jaygtel/ffxivshop/blob/main/assets/img/tales-card.png
 [assets/js/intro.js]: https://github.com/jaygtel/ffxivshop/blob/main/assets/js/intro.js
 [index.html]: https://github.com/jaygtel/ffxivshop/blob/main/index.html
-[shop.toml]: https://github.com/jaygtel/ffxivshop/blob/main/shop.toml
+[shop.toml]: https://github.com/jaygtel/ffxivshop/blob/main/core/tests/sample-shop/shop.toml

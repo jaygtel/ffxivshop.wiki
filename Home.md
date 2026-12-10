@@ -13,11 +13,11 @@ it on your server. Every page is also listed in the sidebar.
 
 | Page | What it covers |
 | --- | --- |
-| [Editing the shop][] | What each part of [`shop.toml`][shop.toml] controls, prices, ready times and going live |
-| [Adding items][] | Looking items up, and setting prices from the market board, with shop-tools |
+| [Editing the shop][] | Your shop folder: what's on sale, ready times and prices, the shop's settings, copying it to the server, and going live |
+| [Adding items][] | Looking items up, building their files, pricing them from the market board and checking the shop folder, with shop-tools |
 | [Settings and secrets][] | `.env`: your Discord name and email, whether the shop is open, the settings for orders by email and the contact page, the Postmark token and Ghost's Content API key |
 | [Item links and icons][] | Eorzea Database links, tooltips, icons and where the item data comes from |
-| [Visitor orders][] | How a visitor's order is kept in their browser, then sent by email or copied for Discord, and how the contact page's messages reach you |
+| [Visitor orders][] | How a visitor's order is kept in their browser, how many of an item it can hold, how it's sent by email or copied for Discord, and how the contact page's messages reach you |
 
 ## Tales From Eorzea
 
@@ -40,8 +40,8 @@ it on your server. Every page is also listed in the sidebar.
 
 | Page | What it covers |
 | --- | --- |
-| [Hosting on your server][] | What the server needs, the first deploy, Traefik, the site, prices, orders and tales containers, and Ghost |
-| [Releases][] | Version numbers, making a release, and what keeps it safe |
+| [Hosting on your server][] | What the server needs, the first deploy, the shop folder and its backups, Traefik, the site, prices, orders and tales containers, and Ghost |
+| [Releases][] | Version numbers, making a release, Docker Hub, and what keeps it safe |
 | [Updating the site][] | Putting a new release live, opening and closing the shop, going back to an earlier one, and the logs |
 
 ## Reference
@@ -74,7 +74,6 @@ it on your server. Every page is also listed in the sidebar.
 [License and credits]: https://github.com/jaygtel/ffxivshop/wiki/License-and-credits
 
 [repository]: https://github.com/jaygtel/ffxivshop
-[shop.toml]: https://github.com/jaygtel/ffxivshop/blob/main/shop.toml
 
 [aetherandallure.com]: https://aetherandallure.com
 [Leptos]: https://leptos.dev

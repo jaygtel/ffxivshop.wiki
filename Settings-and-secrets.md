@@ -52,10 +52,10 @@ SHOP_LODESTONE_PROFILE=https://eu.finalfantasyxiv.com/lodestone/character/your-c
 
 When an example is used, a sample shop's notice says so. The live shop
 (`demo = false`) never shows an example: it leaves out anything `.env`
-doesn't set. Any double-quoted value in `shop.toml` can work the same way,
-with a name of its own that starts with `SHOP_`, as long as it's also passed
-to the orders service under `environment:` in
-[`compose.yaml`][compose.yaml].
+doesn't set, and the browser's console names what was left out. Any
+double-quoted value in `shop.toml` can work the same way, with a name of its
+own that starts with `SHOP_`, as long as it's also passed to the orders
+service under `environment:` in [`compose.yaml`][compose.yaml].
 
 - These aren't secrets: every visitor sees them on the contact card and in
   the footer. Keeping them in `.env` keeps them out of the shop's files,
