@@ -160,7 +160,17 @@ writes the item files. Nothing in the folder reaches an image or GitHub.
   [Copying it to the server][copying it to the server]).
 - If the folder is missing when the containers start, Docker makes an empty
   one, and the orders and tales services can't start without `shop.toml`.
-  Copy the folder up and run `docker compose up -d` again.
+  Docker's folder belongs to root, so your own account can't copy into it.
+  Stop the three services and remove it (`rmdir` only removes a folder with
+  nothing in it):
+
+  ```sh
+  docker compose stop prices orders tales
+  sudo rmdir shop-data
+  ```
+
+  Then copy your folder up, let the services use it and start everything,
+  with the commands under [First deploy][first deploy].
 
 ### Backing it up
 
