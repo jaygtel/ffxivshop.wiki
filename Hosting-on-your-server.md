@@ -268,8 +268,8 @@ replies going to the visitor.
 - Reads the shop folder when it starts, and again within a minute of a
   change to `stock.toml` or an item file. `shop.toml` and `.env` are read
   only when it starts. If a new `stock.toml` has a mistake, it keeps the shop
-  it has, and its log says what to fix (see
-  [Editing the shop][mistakes and going live])
+  it has, and its log says what to fix, then says when the folder can be
+  used again (see [Editing the shop][mistakes and going live])
 - Prices each order from the same shop it sent the page, so the email has the
   prices the order panel showed. An order from a page whose prices have
   changed since isn't sent: the page loads the shop again and asks the buyer
