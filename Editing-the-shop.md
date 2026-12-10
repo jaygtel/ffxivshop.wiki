@@ -146,7 +146,8 @@ needs fixing, file by file (see [Adding items][]). On the server, a mistake
 in what's on sale never takes the shop down:
 
 - if `stock.toml` is wrong, the shop stays as it was, and the orders
-  service's log says what to fix;
+  service's log says what to fix. Once it's put right, the log says the
+  folder can be used again;
 - if one item's file is broken, that item keeps the details it had and shows
   "Ask" until its file is fixed, and every other item is unaffected.
 
