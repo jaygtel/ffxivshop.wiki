@@ -1,8 +1,8 @@
 `.env` holds your shop details that shouldn't live in the shop's files,
 whether the shop takes orders, the settings for orders by email, the contact
-page and Tales From Eorzea, and the project's secrets. Make it from the
-template, [`.env.example`][.env.example], on your computer and on the server,
-then fill in the values:
+page, Tales From Eorzea and the Live page, and the project's secrets. Make it
+from the template, [`.env.example`][.env.example], on your computer and on
+the server, then fill in the values:
 
 ```sh
 cp .env.example .env
@@ -197,19 +197,43 @@ Ghost's own settings, such as its database passwords and its Postmark token,
 aren't in this `.env`. They're in Ghost's own, in Ghost's folder (see
 [Hosting on your server][ghost]).
 
+## Tales From Eorzea: Live
+
+These tell the tales service which YouTube channel the Live page shows, and
+give it the key that reads it (see [Live][]):
+
+```dotenv
+YOUTUBE_CHANNEL=@yourchannel
+YOUTUBE_API_KEY=your-api-key
+```
+
+- `YOUTUBE_CHANNEL` is the channel's handle, as YouTube shows it, with or
+  without its `@`. To show a different channel, change it and run
+  `docker compose up -d` on the server. Nothing is built again.
+- `YOUTUBE_API_KEY` is a Google API key that may use the YouTube Data API v3.
+  [Live][setting it up] says how to make one. It only reads what's public,
+  but it's a secret all the same: only the tales service's container is
+  given it, when it starts, and it never goes into an image or the page.
+- Until both are set, the Live page shows sample content, and the tales
+  service's log says so.
+- The tales service reads these when it starts, so on the server run
+  `docker compose up -d` after changing them.
+
 ## Secrets
 
-The project has one secret, `POSTMARK_SERVER_TOKEN`: the token the orders
-service signs in to Postmark with, for orders and for the contact page's
-messages, used as both its user name and its password. It's on the
-**API Tokens** tab of your server in Postmark.
+The project has two secrets. `YOUTUBE_API_KEY` is described above.
+`POSTMARK_SERVER_TOKEN` is the token the orders service signs in to Postmark
+with, for orders and for the contact page's messages, used as both its user
+name and its password. It's on the **API Tokens** tab of your server in
+Postmark.
 
 ```dotenv
 POSTMARK_SERVER_TOKEN=your-server-token
 ```
 
-- Only the orders service's container is given it, when it starts. It's never
-  a build argument, so it never goes into an image or the page.
+- Only the orders service's container is given the token, when it starts, and
+  only the tales service's the key. Neither is ever a build argument, so
+  neither goes into an image or the page.
 - Never put passwords, tokens or keys in the shop folder or the code. If you
   add another secret later, put it in `.env` under a name that doesn't start
   with `SHOP_`, add its name (without the value) to `.env.example`, and pass
@@ -225,6 +249,8 @@ own config. Never copy them into this repository.
 [trying orders by email]: https://github.com/jaygtel/ffxivshop/wiki/Developing-in-the-dev-container#trying-orders-by-email
 [messages from the contact page]: https://github.com/jaygtel/ffxivshop/wiki/Visitor-orders#messages-from-the-contact-page
 [Tales]: https://github.com/jaygtel/ffxivshop/wiki/Tales
+[Live]: https://github.com/jaygtel/ffxivshop/wiki/Live
+[setting it up]: https://github.com/jaygtel/ffxivshop/wiki/Live#setting-it-up
 [the tales service]: https://github.com/jaygtel/ffxivshop/wiki/Hosting-on-your-server#the-tales-service
 [ghost]: https://github.com/jaygtel/ffxivshop/wiki/Hosting-on-your-server#ghost
 [trying the tales pages]: https://github.com/jaygtel/ffxivshop/wiki/Developing-in-the-dev-container#trying-the-tales-pages
