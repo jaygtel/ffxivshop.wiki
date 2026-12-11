@@ -1,10 +1,11 @@
 The website for **Aether & Allure**, Sigrid Halvorsen's crafting shop in
 FINAL FANTASY XIV, at [aetherandallure.com][aetherandallure.com], and for
-**Tales From Eorzea**, her journal of her journey through Evercold. It's
-written in Rust and compiled to WebAssembly with [Leptos][Leptos], built with
-[Trunk][Trunk], and runs in Docker containers on your own server. The tales
-are written in [Ghost][Ghost], which runs beside it. The code is kept on
-[GitHub][repository].
+**Tales From Eorzea**, her journal of her journey through Evercold, with its
+livestreams on the Live page. It's written in Rust and compiled to
+WebAssembly with [Leptos][Leptos], built with [Trunk][Trunk], and runs in
+Docker containers on your own server. The tales are written in
+[Ghost][Ghost], which runs beside it, and the livestreams are read from
+YouTube. The code is kept on [GitHub][repository].
 
 This wiki explains how to edit the shop, write tales, work on the site and run
 it on your server. Every page is also listed in the sidebar.
@@ -15,7 +16,7 @@ it on your server. Every page is also listed in the sidebar.
 | --- | --- |
 | [Editing the shop][] | Your shop folder: what's on sale, ready times and prices, the shop's settings, copying it to the server, and going live |
 | [Adding items][] | Looking items up, building their files, pricing them from the market board and checking the shop folder, with shop-tools |
-| [Settings and secrets][] | `.env`: your Discord name and email, whether the shop is open, the settings for orders by email and the contact page, the Postmark token and Ghost's Content API key |
+| [Settings and secrets][] | `.env`: your Discord name and email, whether the shop is open, the settings for orders by email and the contact page, the Postmark token, Ghost's Content API key, and the YouTube channel and key |
 | [Item links and icons][] | Eorzea Database links, tooltips, icons and where the item data comes from |
 | [Visitor orders][] | How a visitor's order is kept in their browser, how many of an item it can hold, how it's sent by email or copied for Discord, and how the contact page's messages reach you |
 
@@ -24,6 +25,7 @@ it on your server. Every page is also listed in the sidebar.
 | Page | What it covers |
 | --- | --- |
 | [Tales][] | Writing, previewing and publishing a tale in Ghost, spoilers, and link previews |
+| [Live][] | The Live page: what it shows from your YouTube channel, going live, the channel and key it needs, and the sample content |
 
 ## Working on the site
 
@@ -48,10 +50,10 @@ it on your server. Every page is also listed in the sidebar.
 
 | Page | What it covers |
 | --- | --- |
-| [Site design][] | The look, fonts, logo, icons, hero, intro and link preview images, the pages and the navigation |
+| [Site design][] | The look, fonts, logo, icons, hero, intro and link preview images, the pages, the Live page and the navigation |
 | [Assets][] | Where the site's files live, and where the build puts them |
 | [Project layout][] | What each file and folder in the repository is for |
-| [License and credits][] | Which licence covers the code, the art and branding, the tales, the fonts and the game material |
+| [License and credits][] | Which licence covers the code, the art and branding, the tales, the livestreams, the fonts and the game material |
 
 [Editing the shop]: https://github.com/jaygtel/ffxivshop/wiki/Editing-the-shop
 [Adding items]: https://github.com/jaygtel/ffxivshop/wiki/Adding-items
@@ -59,6 +61,7 @@ it on your server. Every page is also listed in the sidebar.
 [Item links and icons]: https://github.com/jaygtel/ffxivshop/wiki/Item-links-and-icons
 [Visitor orders]: https://github.com/jaygtel/ffxivshop/wiki/Visitor-orders
 [Tales]: https://github.com/jaygtel/ffxivshop/wiki/Tales
+[Live]: https://github.com/jaygtel/ffxivshop/wiki/Live
 [Developing in the dev container]: https://github.com/jaygtel/ffxivshop/wiki/Developing-in-the-dev-container
 [Running it without the container]: https://github.com/jaygtel/ffxivshop/wiki/Running-it-without-the-container
 [Making changes]: https://github.com/jaygtel/ffxivshop/wiki/Making-changes
