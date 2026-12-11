@@ -65,7 +65,10 @@ a time, with an **Older tales** button for the rest.
 A tale's page shows its feature image with its caption, then the tale. At its
 foot come Sigrid's profile and links to the newer and older tales. The
 profile is your staff profile in Ghost (**Settings → Staff**): your name,
-profile picture and bio.
+profile picture and bio. The homepage's Meet Sigrid shows the same profile
+picture, so changing it in Ghost changes it there too, within a quarter of an
+hour. If Ghost can't be reached, the homepage shows the site's own picture
+of her (see [Site design][the homepage]).
 
 ## Spoilers
 
@@ -146,6 +149,7 @@ and has no comments.
 [ghost]: https://github.com/jaygtel/ffxivshop/wiki/Hosting-on-your-server#ghost
 [ghosts settings]: https://github.com/jaygtel/ffxivshop/wiki/Hosting-on-your-server#ghosts-settings
 [hero picture and link preview]: https://github.com/jaygtel/ffxivshop/wiki/Site-design#hero-picture-and-link-preview
+[the homepage]: https://github.com/jaygtel/ffxivshop/wiki/Site-design#the-homepage
 [spoilers]: https://github.com/jaygtel/ffxivshop/wiki/Tales#spoilers
 [link previews]: https://github.com/jaygtel/ffxivshop/wiki/Tales#link-previews
 
