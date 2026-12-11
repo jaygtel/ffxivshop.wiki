@@ -75,14 +75,20 @@ coming-soon page (none of it moves with reduced motion).
 
 ## Pages and navigation
 
-The site has four pages: the homepage, aetherandallure.com, which is the
+The site has five pages: the homepage, aetherandallure.com, which is the
 hero; the shop, aetherandallure.com/shop, with the wares, the order, Request a
 craft and Collection; Tales From Eorzea, aetherandallure.com/tales, Sigrid's
-journal, with each tale on a page of its own (see [Tales][]); and the contact
-page, aetherandallure.com/contact, with a form for sending you a message (see
-[Messages from the contact page][messages from the contact page]). The
-homepage has no navigation bar, so nothing distracts from the hero, and Order
-Now leads to the shop. The footer's Tales and Contact links, on every page,
+journal, with each tale on a page of its own (see [Tales][]); Tales From
+Eorzea: Live, aetherandallure.com/live, her livestreams (see [Live][]); and
+the contact page, aetherandallure.com/contact, with a form for sending you a
+message (see [Messages from the contact page][messages from the contact page]).
+
+The navigation and the footer list four of them: Home, Shop, Tales and Live.
+The contact page isn't listed for now. It's still a page at its own address,
+and the order slip's "send me a message" link leads to it.
+
+The homepage has no navigation bar, so nothing distracts from the hero, and
+Order Now leads to the shop. The footer's Tales and Live links, on every page,
 are the homepage's way to those pages.
 
 Every other page has the navigation bar at the very top, scrolling away with
@@ -104,6 +110,16 @@ the page behind it doesn't scroll while it's open.
 The contact page is one window, "Send me a message", in a narrower column
 than the shop's, with the footer under it. The name and email sit side by
 side where the form is wide enough, and one above the other on phones.
+
+The Live page has its line under its title, then the stream in a window of
+its own: the one that's live, or else the next one scheduled, or else the
+newest one that has ended. Its player sits beside its title and time from
+961px wide, and above them when narrower, and a red-edged "Live" mark shows
+in the window's title while a stream is on air. Beneath it are the playlists,
+as cards set like the tales', and the Shorts, upright, which sit in one row
+that swipes sideways on phones. Each video is its picture and a play button
+until play is pressed, then YouTube's own player. Until a channel is set, the
+page shows sample content under a notice.
 
 The Tales page has Sigrid's line under its title, then a card for each tale,
 newest first, 12 at a time, with an **Older tales** button for the rest. Each
@@ -132,8 +148,14 @@ menu in [`src/components/site_nav.rs`][src/components/site_nav.rs].
 
 1. Add the page's file to `src/pages/`. In `src/pages/mod.rs`, add a `mod`
    and a `pub use` line for it, and add its name and address to `PAGES`,
-   which puts it in the navigation. `PAGES` has its length in its type
-   (`[(&str, &str); 4]`), so raise that number by one.
+   which gives it its name and its browser tab's title. `PAGES` has its
+   length in its type (`[(&str, &str); 5]`), so raise that number by one.
+
+   `MENU`, beside it, is the pages the navigation and the footer list. Only
+   add the page there in place of another: the footer's panels are set out
+   for exactly four pages, so a fifth means setting the footer out again
+   (see `--pages-drop` in
+   [`assets/scss/components/_footer.scss`][assets/scss/components/_footer.scss]).
 2. Add its route to `src/app.rs`, beside the others:
 
    ```rust
@@ -250,6 +272,7 @@ Where all these files live, and where the build puts them, is on [Assets][].
 [License and credits]: https://github.com/jaygtel/ffxivshop/wiki/License-and-credits
 [Assets]: https://github.com/jaygtel/ffxivshop/wiki/Assets
 [Tales]: https://github.com/jaygtel/ffxivshop/wiki/Tales
+[Live]: https://github.com/jaygtel/ffxivshop/wiki/Live
 [link previews]: https://github.com/jaygtel/ffxivshop/wiki/Tales#link-previews
 
 [src/components/sky.rs]: https://github.com/jaygtel/ffxivshop/blob/main/src/components/sky.rs
@@ -267,6 +290,7 @@ Where all these files live, and where the build puts them, is on [Assets][].
 [assets/scss/base/_custom-properties.scss]: https://github.com/jaygtel/ffxivshop/blob/main/assets/scss/base/_custom-properties.scss
 [assets/scss/]: https://github.com/jaygtel/ffxivshop/tree/main/assets/scss
 [assets/scss/pages/]: https://github.com/jaygtel/ffxivshop/tree/main/assets/scss/pages
+[assets/scss/components/_footer.scss]: https://github.com/jaygtel/ffxivshop/blob/main/assets/scss/components/_footer.scss
 [the styles]: https://github.com/jaygtel/ffxivshop/wiki/Assets#the-styles
 [assets/img/logo.svg]: https://github.com/jaygtel/ffxivshop/blob/main/assets/img/logo.svg
 [assets/img/favicon.svg]: https://github.com/jaygtel/ffxivshop/blob/main/assets/img/favicon.svg
