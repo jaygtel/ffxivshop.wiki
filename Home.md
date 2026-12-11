@@ -50,7 +50,7 @@ it on your server. Every page is also listed in the sidebar.
 
 | Page | What it covers |
 | --- | --- |
-| [Site design][] | The look, fonts, logo, icons, hero, intro and link preview images, the pages, the Live page and the navigation |
+| [Site design][] | The look, fonts, logo, icons, the welcome overlay and its intro, the homepage, buttons and fields, link preview images, the pages and the navigation |
 | [Assets][] | Where the site's files live, and where the build puts them |
 | [Project layout][] | What each file and folder in the repository is for |
 | [License and credits][] | Which licence covers the code, the art and branding, the tales, the livestreams, the fonts and the game material |
