@@ -84,12 +84,12 @@ SHOP_STATUS_NOTE=Back on 12 February
 - Left empty, the shop is open, with no note. A status that isn't `open`,
   `busy` or `closed` counts as closed, so a mistake never opens the shop; the
   orders service's log says what was wrong.
-- The homepage shows the status, with the note beside it. While the shop is
-  busy, everything else works as usual.
+- The footer of every page shows the status, with the note beside it. While
+  the shop is busy, everything else works as usual.
 - While it's closed, the wares and prices stay on show, but the **Add**
   buttons are hidden and the order panel says the shop is closed. The shop
   page starts with "Closed for orders." and your note, or "Please check back
-  soon." without one, and the homepage's button says **Browse the Shop**
+  soon." without one, and the homepage's buttons say **Browse the Shop**
   instead of **Order Now**. The orders service turns orders away too, so
   nothing gets round the page. The contact page and Request a craft keep
   working.
