@@ -1,9 +1,10 @@
 The project holds material under different terms. The code is © 2026 Jason
 Telford, released under the [BSD 3-Clause License][LICENSE]. The logos,
 artwork and branding are © 2026 Jason Telford too, but they are **not** under
-that licence: all rights reserved. So are the tales on Tales From Eorzea. The
-fonts, Discord's and X's marks and the FINAL FANTASY XIV material belong to
-others and keep their own terms.
+that licence: all rights reserved. So are the tales on Tales From Eorzea, and
+the livestreams on its Live page. The fonts, Discord's and X's marks and the
+FINAL FANTASY XIV material belong to others and keep their own terms, and the
+Live page's player is YouTube's.
 
 | Material | Terms |
 | --- | --- |
@@ -82,6 +83,32 @@ permission. Screenshots of the game in them are Square Enix's (see
 The tales service in [`tales/`][tales/] only reads the published tales from
 Ghost and passes them on. Its code stays under the BSD licence.
 
+## The livestreams
+
+© Jason Telford. All rights reserved. The livestreams, videos and Shorts on
+the Live page, Tales From Eorzea: Live, with their titles and pictures, are
+kept on the shop's YouTube channel, not in the repository (see [Live][]). The
+BSD 3-Clause License doesn't cover them, and no one may copy, change or reuse
+them without Jason Telford's written permission. The game shown in them is
+Square Enix's (see [below][final fantasy xiv]).
+
+The page only shows the channel's own videos: a playlist with anyone else's
+video in it is left out, so the site never plays other people's work.
+
+The tales service only reads what the channel shows publicly, through
+YouTube's Data API, and passes it on. The Live page plays each video in
+YouTube's own player, which a visitor's browser loads from YouTube when they
+press play, and shows each video's picture from YouTube's servers. The player
+and YouTube's services are YouTube's, under
+[YouTube's own terms][YouTube terms]. YouTube is a trademark of Google LLC.
+The site names YouTube only to say where its videos are kept and to link to
+them, shows none of YouTube's marks, and isn't affiliated with or endorsed by
+YouTube or Google.
+
+The code that reads the channel and shows the page stays under the BSD
+licence. So does the sample content the service sends until a channel is set,
+which is made up.
+
 ## Fonts
 
 Cinzel, Cormorant Garamond and Alegreya Sans, under their own SIL Open Font
@@ -130,6 +157,8 @@ Telford's copyright covers:
   aren't kept in the repository);
 - screenshots of the game in the tales, which the tales service passes on from
   Ghost (they aren't kept in the repository either);
+- the game as it's shown in the livestreams, videos and Shorts on the Live
+  page, which are kept on YouTube;
 - the screenshot of the game shown as the newest tale's picture in the footer
   screenshots in [`docs/images/footer/`][docs/images/footer/];
 - the [Eorzea Database][Eorzea Database] that item names link to, and its
@@ -174,6 +203,7 @@ the tales are written, and the MySQL database it keeps them in, both set in
 [Item links and icons]: https://github.com/jaygtel/ffxivshop/wiki/Item-links-and-icons
 [Adding items]: https://github.com/jaygtel/ffxivshop/wiki/Adding-items
 [Tales]: https://github.com/jaygtel/ffxivshop/wiki/Tales
+[Live]: https://github.com/jaygtel/ffxivshop/wiki/Live
 [final fantasy xiv]: https://github.com/jaygtel/ffxivshop/wiki/License-and-credits#final-fantasy-xiv
 
 [LICENSE]: https://github.com/jaygtel/ffxivshop/blob/main/LICENSE
@@ -219,4 +249,5 @@ the tales are written, and the MySQL database it keeps them in, both set in
 [Asvel]: https://github.com/Asvel/ffxiv-lodestone-item-id
 [Universalis]: https://universalis.app
 [Simple Icons]: https://simpleicons.org
+[YouTube terms]: https://www.youtube.com/t/terms
 [CC0 1.0]: https://creativecommons.org/publicdomain/zero/1.0/
