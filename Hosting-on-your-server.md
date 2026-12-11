@@ -21,7 +21,8 @@ four containers:
   email** and the messages sent from the contact page (see
   [The orders service][the orders service]);
 - **the tales service** (`aether-allure-tales`): reads Tales From Eorzea from
-  Ghost for the site's Tales pages (see [The tales service][the tales service]).
+  Ghost for the site's Tales pages, and a YouTube channel's livestreams for
+  its Live page (see [The tales service][the tales service]).
 
 The site joins Traefik's network, so Traefik can reach it. The tales service
 joins it too, but only to reach Ghost: Traefik has no route to it. The prices
@@ -309,10 +310,21 @@ passes on to it. It also writes each Tales page's own title, description and
 link-preview tags into the site's `index.html`, so a shared tale shows its own
 title, summary and picture.
 
+It also gives the Live page what it shows (see [Live][]): the stream that's
+live, coming next or newest, the channel's own playlists and its Shorts, read
+from YouTube's Data API.
+
 - Its settings come from `.env` (see [Settings and secrets][tales settings]).
   Until `GHOST_CONTENT_API_KEY` is set, the Tales pages say the tales cannot
   be loaded
 - It's the only container given the key
+- The Live page's settings are in `.env` too (see
+  [Settings and secrets][live settings]). Until `YOUTUBE_CHANNEL` and
+  `YOUTUBE_API_KEY` are both set, the Live page shows sample content. It's
+  the only container given that key as well
+- Keeps the stream that leads the Live page for a minute, and the channel,
+  its playlists and its Shorts for a quarter of an hour. If YouTube can't be
+  reached, it keeps showing what it last read, for up to a day
 - Reads the shop's name and the site's address from `shop.toml` in the shop
   folder when it starts, and nothing else there
 - Reaches Ghost by name on the `traefik_proxy` network, at
@@ -328,8 +340,9 @@ title, summary and picture.
   Those answers say `X-Robots-Tag: noindex`, and the pages carry their own
   canonical address, so search engines list the pages instead
 - Runs as a non-root user with a read-only filesystem, and only reaches out to
-  Ghost
-- `docker compose logs tales` shows when it couldn't read the tales, and why
+  Ghost and to YouTube's Data API
+- `docker compose logs tales` shows when it couldn't read the tales or the
+  livestreams, and why, and whether the Live page is showing the sample
 
 ## Ghost
 
@@ -447,6 +460,8 @@ brackets):
 [Updating the site]: https://github.com/jaygtel/ffxivshop/wiki/Updating-the-site
 [Keeping up to date]: https://github.com/jaygtel/ffxivshop/wiki/Keeping-up-to-date
 [Tales]: https://github.com/jaygtel/ffxivshop/wiki/Tales
+[Live]: https://github.com/jaygtel/ffxivshop/wiki/Live
+[live settings]: https://github.com/jaygtel/ffxivshop/wiki/Settings-and-secrets#tales-from-eorzea-live
 [Visitor orders]: https://github.com/jaygtel/ffxivshop/wiki/Visitor-orders
 [messages from the contact page]: https://github.com/jaygtel/ffxivshop/wiki/Visitor-orders#messages-from-the-contact-page
 [prices from the market board]: https://github.com/jaygtel/ffxivshop/wiki/Adding-items#prices-from-the-market-board
