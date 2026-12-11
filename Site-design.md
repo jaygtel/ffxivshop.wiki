@@ -4,10 +4,10 @@ The site is styled like the Aether & Allure coming-soon page: a night sky of
 deep indigo glows with a slow aurora, twinkling stars and motes of aether
 (drawn by [`src/components/sky.rs`][src/components/sky.rs]), and dark glass
 windows framed in gold with gold corner pieces. Headings and labels are set in
-**Cinzel** and the hero's lines in **Cormorant Garamond** italic, the same
-fonts as the coming-soon page. Everything else, the text in the windows
-included, is set in **Alegreya Sans**, which reads easily at small sizes. The
-colours are listed in
+**Cinzel**, buttons included, and the tagline's lines in **Cormorant Garamond**
+italic, the same fonts as the coming-soon page. Everything else, the text in
+the windows included, is set in **Alegreya Sans**, which reads easily at small
+sizes. The colours are listed in
 [`assets/scss/base/_custom-properties.scss`][assets/scss/base/_custom-properties.scss],
 and the rest of the styles are in [`assets/scss/`][assets/scss/] (see
 [The styles][the styles]).
@@ -40,43 +40,46 @@ If the favicon's design changes, remake the ICO too.
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 ```
 
-## The hero
+## The welcome overlay
 
-The homepage is a full-screen hero built like the coming-soon page: the emblem
-floating over a panel of dark glass framed in gold, holding «Master Artisan»,
-the shop's name in shimmering gold, the divider, whether orders are open
-(where the coming-soon page says "Coming soon"), the tagline and status note,
-and an **Order Now** button that opens the shop page (**Browse the Shop**
-while the shop is closed). Its words come from `shop.toml` in your shop
-folder (`title`, `name` and `tagline`, as in the sample shop's
-[`shop.toml`][shop.toml]), and the status and its note from `.env` (see
-[Settings and secrets][open, busy or closed]). On shorter screens (most
-laptops, small phones, phones on their side) it gets more compact, so it
-always fits on one screen. On the shop page, the crafting jobs and their
-levels (`[shop.crafters]`) sit just above the wares window.
+When someone opens the site's own address, aetherandallure.com, a welcome
+covers the page until they press **Enter**. It's built like the coming-soon
+page: the emblem floating over a panel of dark glass framed in gold, holding
+«Master Artisan», the shop's name in shimmering gold, the divider, the tagline
+and the Enter button, with nothing else to press. The site loads behind it,
+out of sight and out of reach, and keyboard focus starts on Enter.
 
-The hero is built in [`src/components/hero.rs`][src/components/hero.rs].
+It shows once in each browser tab: not again on another page, after a reload,
+or on coming back to the homepage. Someone who opens any other address, such
+as aetherandallure.com/shop, has asked for that page, so they get it with no
+overlay, and don't see one later in that tab either. On a short screen the
+overlay gets more compact, so it fits on one screen from 400px tall; shorter
+than that, it scrolls inside itself.
+
+The overlay is written in [`index.html`][index.html], so it's there before
+the site's code has loaded. That means its words are written there too, and
+not read from `shop.toml`: with a name or tagline of your own, change them in
+`index.html` as well. A test keeps its artwork the same as the navigation's
+and the footer's, which is drawn in
+[`src/components/hero.rs`][src/components/hero.rs].
 
 ## The intro
 
-When someone opens the site at its homepage, aetherandallure.com,
-[`assets/js/intro.js`][assets/js/intro.js] plays the
+While the overlay is up, [`assets/js/intro.js`][assets/js/intro.js] plays the
 coming-soon page's intro, about six seconds: the name is written in aether
 fire, glides up into its place while the words around it fade in, then the
 crystal appears and the gold border draws itself. Any click, tap, key or
-scroll skips straight to the finished hero. It doesn't play for visitors who
-prefer reduced motion, or when the homepage opens at a link with a `#`, and if
-the script can't load the hero simply shows finished. Coming back to the
-homepage from another page doesn't play it either: the hero shows finished,
-with keyboard focus on Order Now. Its letter outlines are drawn for the name
-"Aether & Allure"; with another name the hero shows without the intro. The
-emblem's rings turn, its crystal floats and the name shimmers, as on the
-coming-soon page (none of it moves with reduced motion).
+scroll skips straight to the finished overlay, without pressing Enter for the
+visitor. It doesn't play for visitors who prefer reduced motion, and if the
+script can't load, the overlay simply shows finished. Its letter outlines are
+drawn for the name "Aether & Allure". The emblem's rings turn, its crystal
+floats and the name shimmers, as on the coming-soon page (none of it moves
+with reduced motion).
 
 ## Pages and navigation
 
-The site has five pages: the homepage, aetherandallure.com, which is the
-hero; the shop, aetherandallure.com/shop, with the wares, the order, Request a
+The site has five pages: the homepage, aetherandallure.com (see
+[The homepage][the homepage]); the shop, aetherandallure.com/shop, with the wares, the order, Request a
 craft and Collection; Tales From Eorzea, aetherandallure.com/tales, Sigrid's
 journal, with each tale on a page of its own (see [Tales][]); Tales From
 Eorzea: Live, aetherandallure.com/live, her livestreams (see [Live][]); and
@@ -87,25 +90,54 @@ The navigation and the footer list four of them: Home, Shop, Tales and Live.
 The contact page isn't listed for now. It's still a page at its own address,
 and the order slip's "send me a message" link leads to it.
 
-The homepage has no navigation bar, so nothing distracts from the hero, and
-Order Now leads to the shop. The footer's Tales and Live links, on every page,
-are the homepage's way to those pages.
-
-Every other page has the navigation bar at the very top, scrolling away with
-the page: dark glass with a very slight shadow, and a gold line along its foot
-that runs into the emblem's gold ring on each side. The hero's emblem, with all
-its animation, hangs from the middle of the bar. From 961px wide, the shop's
-name, set like the hero's, sits on the left and the page links on the right,
-and the link under the pointer glows very slightly. The name and the emblem
-both lead to the homepage.
+Every page, the homepage included, has the navigation bar at the very top,
+scrolling away with the page: dark glass with a very slight shadow, and a gold
+line along its foot that runs into the emblem's gold ring on each side. The
+overlay's emblem, with all its animation, hangs from the middle of the bar.
+From 961px wide, the shop's name, set like the overlay's, sits on the left and
+the page links on the right, and the link under the pointer glows very
+slightly. The name and the emblem both lead to the homepage.
 
 Narrower than that, the bar holds only the emblem, which opens the menu: a
-panel framed exactly like the hero's, filling the screen below the bar and
+panel framed exactly like the overlay's, filling the screen below the bar and
 holding the name, the divider and the page links. While it's open, the top of
 its frame takes the place of the bar's gold line. On short screens, such as
 phones on their side, it lists the pages side by side, so all four fit.
 Tapping the emblem again, choosing a page or pressing Escape closes it, and
 the page behind it doesn't scroll while it's open.
+
+### The homepage
+
+Under the navigation bar, the homepage is a column of sections, and the
+footer follows them, so nothing the footer holds is repeated:
+
+- **The welcome**: «Master Artisan», the shop's name and the tagline, from
+  `shop.toml` in your shop folder (`title`, `name` and `tagline`, as in the
+  sample shop's [`shop.toml`][shop.toml]), and an **Order Now** button that
+  opens the shop (**Browse the Shop** while the shop is closed).
+- **What I craft**: the crafting jobs and their levels (`[shop.crafters]`),
+  which also sit just above the wares window on the shop page, then a card
+  for each kind of ware that has something on sale. A card opens the shop on
+  that kind's tab.
+- **Featured wares**: up to four wares. For now they are the dearest: the
+  dearest ware of each kind, then the dearest four of those. A ware priced
+  "Ask" is left out. A card opens the shop with a search for that ware.
+- **How to order**: the steps Request a craft lists on the shop page.
+- **Meet Sigrid**: her introduction, in her own words, beside her picture.
+  The picture is the one on her Ghost profile (see [Tales][]); until it
+  arrives, or if it can't be loaded, the site's own
+  [`sigrid.webp`][assets/img/sigrid.webp] shows. Under it are round icons to
+  her Lodestone profile, the YouTube channel and her X profile, each where
+  one is set (see [Settings and secrets][shop details]; the channel is the
+  Live page's), and a button to her tales.
+- **Next stream** or **Live now**: the stream's title and time, with a button
+  to the Live page. It's left out when no stream is live or coming, and
+  until a channel is set.
+- **A closing line**, with Order Now once more.
+
+Sigrid's introduction is written in
+[`src/pages/home.rs`][src/pages/home.rs] (`MEET_SIGRID`), not in `shop.toml`.
+With a shop of your own, write your own there (see [License and credits][]).
 
 The contact page is one window, "Send me a message", in a narrower column
 than the shop's, with the footer under it. The name and email sit side by
@@ -139,6 +171,11 @@ the site opens (see [The orders service][the orders service]). If it can't
 be reached, the whole site is one window, "The shop cannot be loaded", with
 a **Try again** button that loads the page again.
 
+A link can open the shop at a tab or a search:
+aetherandallure.com/shop#housing opens the Housing tab, and
+aetherandallure.com/shop?search=rapier fills the search box with "rapier".
+The homepage's cards use both.
+
 Moving between pages doesn't reload the site, so the order, the search, the
 sort and a message being written stay as they were, and Back and Forward work
 as usual. The pages are in [`src/pages/`][src/pages/], and the bar and the
@@ -170,6 +207,38 @@ menu in [`src/components/site_nav.rs`][src/components/site_nav.rs].
    it in that folder's `_index.scss` with `@use 'about';` (see
    [The styles][the styles]).
 
+## Buttons, fields and icons
+
+Buttons and form fields each have one look across the site, set in one place,
+so they match wherever they are. A part of the site places and sizes them,
+and never restyles them.
+
+- **Buttons** come in two styles. The dark one, gold letters on a faint gold
+  wash, is for the lesser things to do, such as **Add** and **Copy**. The
+  bright one, dark letters on gold in a dark gap and a faint gold ring, is
+  for the main thing to do, such as **Order Now**, **Send by email** and
+  **Member Login**. Either can be large, for a button that stands alone, or
+  round, for an icon in a circle. Every button's letters are Cinzel. A link
+  set as a button has no underline.
+- **Profile icons**, the links to Discord, X, the Lodestone, YouTube and your
+  email, are a third style: a round night disc in a gold ring, with an aether
+  glow under the pointer. They look the same in the footer and on the
+  homepage.
+- **Fields**, every box to type in or choose from, are 42px tall and fully
+  rounded, with the buttons' gold border and a lighter inside than the page
+  behind them. A box for several lines has the same border and inside, with
+  gentler corners.
+
+The buttons and icons are in
+[`assets/scss/components/_buttons.scss`][assets/scss/components/_buttons.scss]
+and the fields in [`assets/scss/base/_forms.scss`][assets/scss/base/_forms.scss].
+The sizes they share are named once, in
+[`assets/scss/abstracts/_controls.scss`][assets/scss/abstracts/_controls.scss].
+To add a button, give it `btn` (and `btn-primary` for the bright style), with
+`btn-large` or `btn-round` if it needs one, and a class of its own only to
+place it. The shop's tabs, the order's quantity steppers and Back to top are
+not buttons in this sense, and keep looks of their own.
+
 ## The footer
 
 Every page ends with the footer, across the whole width of the window, in two
@@ -182,17 +251,18 @@ From 961px wide the upper band has three columns, their first lines level:
 
 - on the left, the pages, the shop's profiles and a **Member Login** button;
 - in the middle, under the emblem, «Master Artisan», the shop's name and
-  divider, the tagline, whether orders are open and the note, as the homepage
-  shows them;
+  divider, the tagline, whether orders are open and the note;
 - on the right, pictures of the four newest tales, each opening its tale,
   with a box to subscribe to the mailing list under them, level with Member
-  Login.
+  Login: the email box, with a round **Subscribe** button, an arrow, beside
+  it.
 
 From 641px to 960px wide, phones on their side included, the columns become
 two panels in one place, with a diamond for each under them. The footer opens
 on the first: the pages, under a **Navigation** heading, and the tales side
 by side, with a fading gold line between them, the profiles beside the email
-box and Member Login beside **Subscribe**. The second panel has the middle
+box and Member Login beside **Subscribe**, here a large button with its word
+under the email box. The second panel has the middle
 column. Swiping either way, with a finger or the mouse, or choosing a diamond
 slides one panel out and the other in, and moving keyboard focus into the
 pages brings the first panel back.
@@ -210,8 +280,9 @@ At both sizes the footer keeps the tallest panel's height, so the page does
 not jump when the panels switch, and with reduced motion they switch without
 sliding.
 
-The profiles are icons in gold rings: Discord, X, your character on the
-Lodestone and your email. The links come from `.env` (see
+The email box is the same rounded field at every width. The profiles are
+icons in gold rings: Discord, X, your character on the Lodestone and your
+email. The links come from `.env` (see
 [Settings and secrets][shop details]), and a profile left empty has no icon
 on the live site. The Discord and X marks are drawn from Simple Icons (see
 [License and credits][]). Member Login and the subscribe box do nothing yet:
@@ -282,14 +353,18 @@ Where all these files live, and where the build puts them, is on [Assets][].
 [src/components/glyphs.rs]: https://github.com/jaygtel/ffxivshop/blob/main/src/components/glyphs.rs
 [src/components/site_nav.rs]: https://github.com/jaygtel/ffxivshop/blob/main/src/components/site_nav.rs
 [src/pages/]: https://github.com/jaygtel/ffxivshop/tree/main/src/pages
+[src/pages/home.rs]: https://github.com/jaygtel/ffxivshop/blob/main/src/pages/home.rs
+[the homepage]: https://github.com/jaygtel/ffxivshop/wiki/Site-design#the-homepage
 [messages from the contact page]: https://github.com/jaygtel/ffxivshop/wiki/Visitor-orders#messages-from-the-contact-page
-[open, busy or closed]: https://github.com/jaygtel/ffxivshop/wiki/Settings-and-secrets#open-busy-or-closed
 [shop details]: https://github.com/jaygtel/ffxivshop/wiki/Settings-and-secrets#shop-details
 [the orders service]: https://github.com/jaygtel/ffxivshop/wiki/Hosting-on-your-server#the-orders-service
 [deploy/nginx.conf]: https://github.com/jaygtel/ffxivshop/blob/main/deploy/nginx.conf
 [assets/scss/base/_custom-properties.scss]: https://github.com/jaygtel/ffxivshop/blob/main/assets/scss/base/_custom-properties.scss
 [assets/scss/]: https://github.com/jaygtel/ffxivshop/tree/main/assets/scss
 [assets/scss/pages/]: https://github.com/jaygtel/ffxivshop/tree/main/assets/scss/pages
+[assets/scss/components/_buttons.scss]: https://github.com/jaygtel/ffxivshop/blob/main/assets/scss/components/_buttons.scss
+[assets/scss/base/_forms.scss]: https://github.com/jaygtel/ffxivshop/blob/main/assets/scss/base/_forms.scss
+[assets/scss/abstracts/_controls.scss]: https://github.com/jaygtel/ffxivshop/blob/main/assets/scss/abstracts/_controls.scss
 [assets/scss/components/_footer.scss]: https://github.com/jaygtel/ffxivshop/blob/main/assets/scss/components/_footer.scss
 [the styles]: https://github.com/jaygtel/ffxivshop/wiki/Assets#the-styles
 [assets/img/logo.svg]: https://github.com/jaygtel/ffxivshop/blob/main/assets/img/logo.svg
@@ -297,6 +372,7 @@ Where all these files live, and where the build puts them, is on [Assets][].
 [assets/img/apple-touch-icon.png]: https://github.com/jaygtel/ffxivshop/blob/main/assets/img/apple-touch-icon.png
 [assets/img/favicon.ico]: https://github.com/jaygtel/ffxivshop/blob/main/assets/img/favicon.ico
 [assets/img/hero.svg]: https://github.com/jaygtel/ffxivshop/blob/main/assets/img/hero.svg
+[assets/img/sigrid.webp]: https://github.com/jaygtel/ffxivshop/blob/main/assets/img/sigrid.webp
 [assets/img/og-card.png]: https://github.com/jaygtel/ffxivshop/blob/main/assets/img/og-card.png
 [assets/img/tales-card.png]: https://github.com/jaygtel/ffxivshop/blob/main/assets/img/tales-card.png
 [assets/js/intro.js]: https://github.com/jaygtel/ffxivshop/blob/main/assets/js/intro.js
