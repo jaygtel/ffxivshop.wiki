@@ -5,7 +5,7 @@ copying, and compiles the styles, as listed in [`index.html`][index.html]:
 | Folder | What's in it |
 | --- | --- |
 | [`assets/fonts/`][assets/fonts/] | the fonts, with their licences |
-| [`assets/img/`][assets/img/] | [`favicon.svg`][assets/img/favicon.svg], [`favicon.ico`][assets/img/favicon.ico], [`apple-touch-icon.png`][assets/img/apple-touch-icon.png], [`og-card.png`][assets/img/og-card.png], [`tales-card.png`][assets/img/tales-card.png], [`logo.svg`][assets/img/logo.svg], [`hero.svg`][assets/img/hero.svg] |
+| [`assets/img/`][assets/img/] | [`favicon.svg`][assets/img/favicon.svg], [`favicon.ico`][assets/img/favicon.ico], [`apple-touch-icon.png`][assets/img/apple-touch-icon.png], [`og-card.png`][assets/img/og-card.png], [`tales-card.png`][assets/img/tales-card.png], [`logo.svg`][assets/img/logo.svg], [`hero.svg`][assets/img/hero.svg], [`sigrid.webp`][assets/img/sigrid.webp] |
 | [`assets/img/email/`][assets/img/email/] | the emails' pictures, for the order receipt and the contact page's messages: the emblem, the divider, the diamond and the frame's corners, as PNG because email programs don't show SVG |
 | [`assets/js/`][assets/js/] | [`intro.js`][assets/js/intro.js] |
 | [`assets/scss/`][assets/scss/] | the styles, written in Sass, which Trunk compiles into the stylesheet (see [The styles][the styles]) |
@@ -33,20 +33,23 @@ in this order, and each folder's `_index.scss` loads its partials in order:
 
 | Folder | What's in it |
 | --- | --- |
-| [`base/`][assets/scss/base/] | the fonts, the colours and sizes (custom properties), the page itself, text, form defaults and accessibility |
+| [`base/`][assets/scss/base/] | the fonts, the colours and sizes (custom properties), the page itself, text, the form fields' one look and accessibility |
 | [`layout/`][assets/scss/layout/] | the night sky behind every page, and the page's column |
-| [`components/`][assets/scss/components/] | one partial for each part of the site, such as the hero, the navigation bar, the windows, the wares, the order slip, the footer and Back to top |
-| [`pages/`][assets/scss/pages/] | what belongs to one page: the shop, contact and Tales pages |
+| [`components/`][assets/scss/components/] | one partial for each part of the site, such as the welcome overlay, the navigation bar, the windows, the buttons, the wares, the order slip, the footer and Back to top |
+| [`pages/`][assets/scss/pages/] | what belongs to one page: the homepage, the shop, contact, Tales and Live pages |
 
 Where two rules set the same property at the same specificity, the later one
-wins, so the order matters. The footer's Member Login and Subscribe override
-the padding of the hero's shared button rule, for one, so the footer loads
-after the hero.
+wins, so the order matters. The buttons' partial loads after the overlay's and
+the footer's, for one, so a rule there that places a button names it with
+`.btn` as well (`.btn.footer-login`) to win.
 
 [`abstracts/`][assets/scss/abstracts/] holds what the partials share, and adds
 no CSS of its own: the screen sizes the layout changes at, each written once as
-a named breakpoint in [`_media.scss`][assets/scss/abstracts/_media.scss], and
-the check for browsers that can fill text with a gradient. A partial loads
+a named breakpoint in [`_media.scss`][assets/scss/abstracts/_media.scss], the
+sizes buttons and fields share in
+[`_controls.scss`][assets/scss/abstracts/_controls.scss] (see
+[Buttons, fields and icons][buttons, fields and icons]), and the check for
+browsers that can fill text with a gradient. A partial loads
 them by name:
 
 ```scss
@@ -101,7 +104,7 @@ apple-touch-icon.png
 assets/
   css/    the stylesheet compiled from assets/scss, with a fingerprint in its name
   fonts/  the fonts, with their licences
-  img/    favicon.svg, og-card.png, tales-card.png, logo.svg, hero.svg, and email/ with the emails' pictures
+  img/    favicon.svg, og-card.png, tales-card.png, logo.svg, hero.svg, sigrid.webp, and email/ with the emails' pictures
   js/     intro.js, and the shop's script and WebAssembly, with fingerprints in their names
 ```
 
@@ -132,6 +135,8 @@ it (see [Hosting on your server][the container]).
 [assets/img/email/]: https://github.com/jaygtel/ffxivshop/tree/main/assets/img/email
 [assets/scss/main.scss]: https://github.com/jaygtel/ffxivshop/blob/main/assets/scss/main.scss
 [assets/scss/abstracts/_media.scss]: https://github.com/jaygtel/ffxivshop/blob/main/assets/scss/abstracts/_media.scss
+[assets/scss/abstracts/_controls.scss]: https://github.com/jaygtel/ffxivshop/blob/main/assets/scss/abstracts/_controls.scss
+[buttons, fields and icons]: https://github.com/jaygtel/ffxivshop/wiki/Site-design#buttons-fields-and-icons
 [assets/img/favicon.svg]: https://github.com/jaygtel/ffxivshop/blob/main/assets/img/favicon.svg
 [assets/img/favicon.ico]: https://github.com/jaygtel/ffxivshop/blob/main/assets/img/favicon.ico
 [assets/img/apple-touch-icon.png]: https://github.com/jaygtel/ffxivshop/blob/main/assets/img/apple-touch-icon.png
@@ -139,6 +144,7 @@ it (see [Hosting on your server][the container]).
 [assets/img/tales-card.png]: https://github.com/jaygtel/ffxivshop/blob/main/assets/img/tales-card.png
 [assets/img/logo.svg]: https://github.com/jaygtel/ffxivshop/blob/main/assets/img/logo.svg
 [assets/img/hero.svg]: https://github.com/jaygtel/ffxivshop/blob/main/assets/img/hero.svg
+[assets/img/sigrid.webp]: https://github.com/jaygtel/ffxivshop/blob/main/assets/img/sigrid.webp
 [assets/js/intro.js]: https://github.com/jaygtel/ffxivshop/blob/main/assets/js/intro.js
 [index.html]: https://github.com/jaygtel/ffxivshop/blob/main/index.html
 [Dockerfile]: https://github.com/jaygtel/ffxivshop/blob/main/Dockerfile
