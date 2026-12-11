@@ -27,8 +27,8 @@ to read more about it.
 | [`src/app.rs`][src/app.rs] | puts the site together: the sky, the navigation bar and the page for the address | [Pages and navigation][pages and navigation] |
 | [`src/display.rs`][src/display.rs] | how the pages show what the shop sends: whether it takes orders, how soon an item is ready, the footer's profile links, and where an item's icon and the Eorzea Database's tooltips come from | [Item links and icons][] |
 | [`src/order.rs`][src/order.rs] | the visitor's order, and the message they copy | [Visitor orders][] |
-| [`src/browser.rs`][src/browser.rs] | small wrappers around the browser features the site uses, reading the shop and the tales and sending orders and messages included | |
-| [`src/pages/`][src/pages/] | the pages: the homepage, the shop, the Tales pages and the contact page | [Pages and navigation][pages and navigation] |
+| [`src/browser.rs`][src/browser.rs] | small wrappers around the browser features the site uses, reading the shop, the tales and the livestreams, and sending orders and messages included | |
+| [`src/pages/`][src/pages/] | the pages: the homepage, the shop, the Tales pages, the Live page and the contact page | [Pages and navigation][pages and navigation] |
 | [`src/components/`][src/components/] | the parts of the pages, the navigation bar included | [Site design][] |
 | [`assets/`][assets/] | the styles (in Sass), fonts, images (the emails' too) and the intro, by type | [Assets][] |
 | [`core/`][core/] | shop-core: the code the site, shop-tools, the orders service and the tales service share, so they read, price and check things the same way | |
@@ -41,12 +41,13 @@ to read more about it.
 | [`core/src/basket.rs`][core/src/basket.rs] | the order's sums and checks, for the order panel and the orders service | [Visitor orders][] |
 | [`core/src/message.rs`][core/src/message.rs] | a message from the contact page and its checks, for the page and the orders service | [Messages from the contact page][messages from the contact page] |
 | [`core/src/tales.rs`][core/src/tales.rs] | a tale and its card, and the Tales pages' addresses and titles, for the pages and the tales service | [Tales][] |
+| [`core/src/live.rs`][core/src/live.rs] | the Live page's addresses, what the tales service sends it, and the only YouTube addresses the page may use, for the page and the tales service | [Live][] |
 | [`core/src/vars.rs`][core/src/vars.rs] | fills in `shop.toml`'s `${SHOP_…}` values, and finds a setting in the environment or `.env` | [Settings and secrets][] |
 | [`tools/`][tools/] | shop-tools: looks items up, builds each item's file from the game's data, checks the shop folder, and works out prices from the market board | [Adding items][], [Prices from the market board][prices from the market board] |
 | [`orders/`][orders/] | the orders service, which reads your shop folder and sends the shop to the page, and emails the orders sent with **Send by email** and the contact page's messages | [The orders service][the orders service] |
-| [`tales/`][tales/] | the tales service, which reads Tales From Eorzea from Ghost for the Tales pages | [The tales service][the tales service] |
+| [`tales/`][tales/] | the tales service, which reads Tales From Eorzea from Ghost for the Tales pages, and a YouTube channel's livestreams for the Live page | [The tales service][the tales service] |
 | [`LICENSE`][LICENSE] | the BSD 3-Clause License, which covers the code | [License and credits][] |
-| [`docs/`][docs/] | the [README][docs/README.md], and [`NOTICE.md`][docs/NOTICE.md], which lists what falls under each licence: the code, the artwork and branding, the tales, the fonts, Discord's and X's marks, and the game material; screenshots of the site for the wiki in [`docs/images/`][docs/images/], such as the footer's in [`docs/images/footer/`][docs/images/footer/]; and the four images' Docker Hub overviews in [`docs/dockerhub/`][docs/dockerhub/], which the Release workflow sends with each full release | [License and credits][], [Documents][documents], [Releases][] |
+| [`docs/`][docs/] | the [README][docs/README.md], and [`NOTICE.md`][docs/NOTICE.md], which lists what falls under each licence: the code, the artwork and branding, the tales, the livestreams, the fonts, Discord's and X's marks, and the game material; screenshots of the site for the wiki in [`docs/images/`][docs/images/], such as the footer's in [`docs/images/footer/`][docs/images/footer/]; and the four images' Docker Hub overviews in [`docs/dockerhub/`][docs/dockerhub/], which the Release workflow sends with each full release | [License and credits][], [Documents][documents], [Releases][] |
 
 [Editing the shop]: https://github.com/jaygtel/ffxivshop/wiki/Editing-the-shop
 [Adding items]: https://github.com/jaygtel/ffxivshop/wiki/Adding-items
@@ -71,6 +72,7 @@ to read more about it.
 [trying orders by email]: https://github.com/jaygtel/ffxivshop/wiki/Developing-in-the-dev-container#trying-orders-by-email
 [trying the tales pages]: https://github.com/jaygtel/ffxivshop/wiki/Developing-in-the-dev-container#trying-the-tales-pages
 [Tales]: https://github.com/jaygtel/ffxivshop/wiki/Tales
+[Live]: https://github.com/jaygtel/ffxivshop/wiki/Live
 [Site design]: https://github.com/jaygtel/ffxivshop/wiki/Site-design
 [Assets]: https://github.com/jaygtel/ffxivshop/wiki/Assets
 [License and credits]: https://github.com/jaygtel/ffxivshop/wiki/License-and-credits
@@ -121,6 +123,7 @@ to read more about it.
 [core/src/basket.rs]: https://github.com/jaygtel/ffxivshop/blob/main/core/src/basket.rs
 [core/src/message.rs]: https://github.com/jaygtel/ffxivshop/blob/main/core/src/message.rs
 [core/src/tales.rs]: https://github.com/jaygtel/ffxivshop/blob/main/core/src/tales.rs
+[core/src/live.rs]: https://github.com/jaygtel/ffxivshop/blob/main/core/src/live.rs
 [core/src/vars.rs]: https://github.com/jaygtel/ffxivshop/blob/main/core/src/vars.rs
 [tools/]: https://github.com/jaygtel/ffxivshop/tree/main/tools
 [orders/]: https://github.com/jaygtel/ffxivshop/tree/main/orders
