@@ -131,6 +131,21 @@ the live site.
 - After changing the tales service's code, stop the task (ctrl-c) and run it
   again.
 
+## Trying the Live page
+
+The Live page needs the tales service too, so run the `tales service` task
+next to `trunk serve`, as for the Tales pages. `trunk serve` passes
+`/api/live` on to it.
+
+- Without `YOUTUBE_CHANNEL` and `YOUTUBE_API_KEY` in `.env`, the page shows
+  sample content, and the task says so when it starts. With both, it shows
+  your channel (see [Live][]).
+- The service reads `.env` only when it starts, so stop the task and run it
+  again after changing either setting.
+- If ctrl-c doesn't stop the task, stop the service from another terminal in
+  the container with `pkill -x shop-tales`.
+- Without the service, the page says the livestreams cannot be loaded.
+
 ## What's in the container
 
 Defined by the `dev` stage of the [`Dockerfile`][Dockerfile], on Debian 13
@@ -215,6 +230,7 @@ docker kill <name>
 [orders by email]: https://github.com/jaygtel/ffxivshop/wiki/Settings-and-secrets#orders-by-email
 [messages from the contact page]: https://github.com/jaygtel/ffxivshop/wiki/Settings-and-secrets#messages-from-the-contact-page
 [tales from eorzea]: https://github.com/jaygtel/ffxivshop/wiki/Settings-and-secrets#tales-from-eorzea
+[Live]: https://github.com/jaygtel/ffxivshop/wiki/Live
 
 [.devcontainer/]: https://github.com/jaygtel/ffxivshop/tree/main/.devcontainer
 [.devcontainer/devcontainer.json]: https://github.com/jaygtel/ffxivshop/blob/main/.devcontainer/devcontainer.json
