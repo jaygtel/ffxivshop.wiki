@@ -11,6 +11,7 @@
 **Tales From Eorzea**
 
 - [Tales][]
+- [Live][]
 
 **Working on the site**
 
@@ -46,6 +47,7 @@
 [Item links and icons]: https://github.com/jaygtel/ffxivshop/wiki/Item-links-and-icons
 [Visitor orders]: https://github.com/jaygtel/ffxivshop/wiki/Visitor-orders
 [Tales]: https://github.com/jaygtel/ffxivshop/wiki/Tales
+[Live]: https://github.com/jaygtel/ffxivshop/wiki/Live
 [Developing in the dev container]: https://github.com/jaygtel/ffxivshop/wiki/Developing-in-the-dev-container
 [Running it without the container]: https://github.com/jaygtel/ffxivshop/wiki/Running-it-without-the-container
 [Making changes]: https://github.com/jaygtel/ffxivshop/wiki/Making-changes
